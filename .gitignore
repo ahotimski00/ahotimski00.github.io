@@ -16,3 +16,7 @@ Thumbs.db
 # Editor
 .vscode/
 .idea/
+
+# Notes for Claude Code: keep local, never publish
+CLAUDE.md
+.claude/
