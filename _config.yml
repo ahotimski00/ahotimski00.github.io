@@ -23,6 +23,17 @@ author:
 include:
   - _pages
 
+# Keep repo notes out of the published site. Listing exclude replaces
+# Jekyll's defaults, so those are repeated here.
+exclude:
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .jekyll-cache
+  - .sass-cache
+
 plugins:
   - jekyll-remote-theme
   - jekyll-feed
