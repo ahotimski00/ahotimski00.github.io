@@ -15,9 +15,15 @@ Open-source libraries and interactive demos that stand on their own outside the 
 
 **A Python library that filters polygons by fractional class coverage of categorical rasters, reading windowed pixels directly from remote Cloud-Optimized GeoTIFFs instead of downloading scenes.** Three concrete use cases (solar siting, tree equity, wildfire risk) demonstrated on public data.
 
-**Live demo:** [cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) - three tabs (solar siting, tree equity, wildfire WUI), each with threshold sliders that re-filter cached coverage fractions in milliseconds.
+<figure class="demo-video" markdown="0">
+  <video width="1280" height="848" poster="/assets/video/cogsieve_demo_poster.png" autoplay muted loop playsinline controls preload="auto" aria-label="Screen recording of the cogsieve demo: zooming into candidate solar parcels in San Diego County, moving the land cover and slope thresholds, then opening the wildfire and tree equity tabs">
+    <source src="/assets/video/cogsieve_demo.mp4" type="video/mp4">
+    <a href="https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/">Open the live demo</a>
+  </video>
+  <figcaption>Recorded walkthrough, 35 seconds. I zoom into candidate solar parcels near Otay Mesa, then move the land cover and slope thresholds, and the funnel counts and map update with each move. The wildfire and tree equity tabs follow.</figcaption>
+</figure>
 
-[![cogsieve interactive solar-siting demo, San Diego County: threshold sliders, funnel stats, suitable parcels on a map](/assets/img/cogsieve_streamlit.png)](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/)
+**Live demo:** [cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) - three tabs (solar siting, tree equity, wildfire WUI), each with threshold sliders that re-filter cached coverage fractions in milliseconds. The hosted app sleeps when nobody is using it, so it may take a minute to wake up.
 
 **Repository:** [github.com/ahotimski00/cogsieve](https://github.com/ahotimski00/cogsieve)
 

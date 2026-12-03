@@ -54,7 +54,7 @@ Geospatial Data Scientist at **The Conservation Fund** with an MS in Remote Sens
 ### [cogsieve](/tools/#cogsieve)
 
 Screening which parcels are mostly forested, buildable, or high-risk usually means downloading whole raster scenes and waiting through slow, artifact-prone zonal stats. cogsieve reads exact fractional class coverage straight from remote Cloud-Optimized GeoTIFFs, so an analyst can funnel a county's parcels through several suitability screens in seconds and hand planners a defensible shortlist the same day. Three runnable demos on public data: solar siting, tree equity, wildfire risk.
-**Open source (MIT), CI-tested, 30x faster than the standard pure-Python zonal-stats workflow.** [Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) · [GitHub](https://github.com/ahotimski00/cogsieve)
+**Open source (MIT), CI-tested, 30x faster than the standard pure-Python zonal-stats workflow.** [Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) (may take a minute to wake up) · [GitHub](https://github.com/ahotimski00/cogsieve)
 `Python` `rasterio` `geopandas` `exactextract` `COG` `Streamlit`
 
 ---
