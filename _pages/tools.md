@@ -4,6 +4,7 @@ title: "Tools"
 permalink: /tools/
 author_profile: true
 toc: true
+toc_sticky: true
 toc_label: "Tools"
 toc_icon: "wrench"
 ---
