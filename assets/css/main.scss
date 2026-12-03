@@ -486,6 +486,20 @@ pre code {
   .pd-seam         { fill: none; stroke: $dark; stroke-width: 3.2; stroke-dasharray: 7 4; }
 }
 
+// ── Text size: the theme scales body text up to 22px on wide screens;
+// cap it at 18px from the large breakpoint up.
+@media (min-width: 64em) {
+  html {
+    font-size: 18px;
+  }
+}
+
+// ── Home page width: the theme reserves a 300px right column for a
+// sidebar the home page never uses, so give that space to the content.
+.layout--home #main .archive {
+  padding-right: 0;
+}
+
 // ── Project rows (home page): preview image beside each project ──
 .project-row {
   display: flex;
