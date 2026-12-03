@@ -20,3 +20,6 @@ Thumbs.db
 # Notes for Claude Code: keep local, never publish
 CLAUDE.md
 .claude/
+
+# Draft posts: Jekyll never publishes them, but the repo is public
+_drafts/

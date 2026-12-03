@@ -3,7 +3,9 @@ layout: single
 title: "Writing"
 permalink: /writing/
 author_profile: true
+sitemap: false
 ---
+{% comment %}TODO(Al): Writing is hidden (out of the nav and the sitemap) until it's fixed. To bring it back, add Writing to _data/navigation.yml and remove sitemap: false here and in each post under _posts/.{% endcomment %}
 
 Half field notes, half opinions on maps, data, and geospatial workflows.
 

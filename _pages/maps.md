@@ -3,6 +3,7 @@ layout: single
 title: "Maps"
 permalink: /maps/
 author_profile: true
+sitemap: false
 ---
 
 A selection of maps produced through project work and coursework. Interactive embeds will be added as projects are published publicly. Static outputs are shown below.
@@ -11,15 +12,15 @@ A selection of maps produced through project work and coursework. Interactive em
 
 ## Timberland Ownership, West Virginia
 
-Maps produced from the Land Ownership Change Detection project showing parent LLC ownership patterns across WV counties.
+Maps produced from the land ownership and boundary change detection project showing parent LLC ownership patterns across WV counties.
 
 *See the [Projects page](/projects/#land-ownership) for full project context and the interactive image carousel.*
 
 ---
 
-## Urban Growth in Fire Hazard Severity Zones, LA County
+## Urban growth in LA County's Very High Fire Hazard Severity Zones
 
-Land cover classification maps showing urban expansion within CAL FIRE fire hazard severity zones from 2007 to 2025.
+Land cover classification maps showing urban expansion within CAL FIRE Very High Fire Hazard Severity Zones across 17 years of Landsat (2007-2024).
 
 *Classified using Random Forest on Landsat imagery in Google Earth Engine.*
 

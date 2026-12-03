@@ -1,0 +1,26 @@
+<svg viewBox="0 0 400 312" role="img" aria-labelledby="pd-sf-title pd-sf-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="pd-sf-title">Salesforce to ArcGIS Online sync</title>
+  <desc id="pd-sf-desc">Salesforce, read only, feeds a scheduled one-way sync. Proposed matches between Salesforce records and map features go to human review. Attributes then update on the ArcGIS Online project layers. The sync cannot delete features.</desc>
+  <defs>
+    <marker id="pd-ah-sf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pd-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="pd-box pd-source" x="10" y="8" width="240" height="50" rx="8"/>
+  <text class="pd-title" x="130" y="30" text-anchor="middle">Salesforce (CRM)</text>
+  <text class="pd-sub" x="130" y="47" text-anchor="middle">read only</text>
+  <path class="pd-arrow" d="M130,59 V94" marker-end="url(#pd-ah-sf)"/>
+  <text class="pd-sub" x="138" y="81">scheduled, one way</text>
+  <rect class="pd-box" x="10" y="96" width="240" height="50" rx="8"/>
+  <text class="pd-title" x="130" y="118" text-anchor="middle">Proposed matches</text>
+  <text class="pd-sub" x="130" y="135" text-anchor="middle">records to map features</text>
+  <path class="pd-arrow" d="M251,121 H277" marker-end="url(#pd-ah-sf)"/>
+  <rect class="pd-box pd-person" x="280" y="96" width="110" height="50" rx="8"/>
+  <text class="pd-title" x="335" y="126" text-anchor="middle">Human review</text>
+  <path class="pd-arrow" d="M130,147 V172" marker-end="url(#pd-ah-sf)"/>
+  <rect class="pd-box" x="10" y="174" width="240" height="50" rx="8"/>
+  <text class="pd-title" x="130" y="196" text-anchor="middle">Attribute updates</text>
+  <text class="pd-sub" x="130" y="213" text-anchor="middle">Salesforce to project layers</text>
+  <path class="pd-arrow" d="M130,225 V250" marker-end="url(#pd-ah-sf)"/>
+  <rect class="pd-box pd-result" x="10" y="252" width="240" height="52" rx="8"/>
+  <text class="pd-title pd-on-dark" x="130" y="274" text-anchor="middle">ArcGIS Online project layers</text>
+  <text class="pd-sub pd-on-dark" x="130" y="292" text-anchor="middle">sync can't delete features</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg viewBox="0 0 400 396" role="img" aria-labelledby="pd-farm-title pd-farm-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="pd-farm-title">Farmland easement screening pipeline</title>
+  <desc id="pd-farm-desc">Regrid parcels are filtered to 20 to 300 acres. Those parcels, the USDA SSURGO soils service and the NLCD land-cover service feed per-county screens that run one process per county with checkpoint, resume and retries. QA checks run before release. The result is a ready-to-use data layer in ArcGIS Online, shown in a web map with Arcade pop-ups and charts.</desc>
+  <defs>
+    <marker id="pd-ah-farm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pd-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="pd-box pd-source" x="10" y="8" width="120" height="50" rx="8"/>
+  <text class="pd-title" x="70" y="30" text-anchor="middle">Regrid</text>
+  <text class="pd-sub" x="70" y="47" text-anchor="middle">parcels</text>
+  <rect class="pd-box pd-source" x="140" y="8" width="120" height="50" rx="8"/>
+  <text class="pd-title" x="200" y="30" text-anchor="middle">USDA SSURGO</text>
+  <text class="pd-sub" x="200" y="47" text-anchor="middle">soils service</text>
+  <rect class="pd-box pd-source" x="270" y="8" width="120" height="50" rx="8"/>
+  <text class="pd-title" x="330" y="30" text-anchor="middle">NLCD</text>
+  <text class="pd-sub" x="330" y="47" text-anchor="middle">land-cover service</text>
+  <path class="pd-arrow" d="M70,59 V84" marker-end="url(#pd-ah-farm)"/>
+  <rect class="pd-box" x="10" y="86" width="120" height="50" rx="8"/>
+  <text class="pd-title" x="70" y="108" text-anchor="middle">Keep parcels</text>
+  <text class="pd-sub" x="70" y="125" text-anchor="middle">20-300 acres</text>
+  <path class="pd-arrow" d="M70,137 V162" marker-end="url(#pd-ah-farm)"/>
+  <path class="pd-arrow" d="M200,59 V162" marker-end="url(#pd-ah-farm)"/>
+  <path class="pd-arrow" d="M330,59 V162" marker-end="url(#pd-ah-farm)"/>
+  <rect class="pd-box" x="10" y="164" width="380" height="66" rx="8"/>
+  <text class="pd-title" x="200" y="186" text-anchor="middle">Per-county screens</text>
+  <text class="pd-sub" x="200" y="204" text-anchor="middle">soils and land cover, one process per county</text>
+  <text class="pd-sub" x="200" y="220" text-anchor="middle">checkpoint and resume, retries</text>
+  <path class="pd-arrow" d="M200,231 V256" marker-end="url(#pd-ah-farm)"/>
+  <rect class="pd-box pd-check" x="10" y="258" width="380" height="50" rx="8"/>
+  <text class="pd-title" x="200" y="280" text-anchor="middle">QA checks before release</text>
+  <text class="pd-sub" x="200" y="297" text-anchor="middle">e.g. a service defaulting to an older NLCD year</text>
+  <path class="pd-arrow" d="M200,309 V334" marker-end="url(#pd-ah-farm)"/>
+  <rect class="pd-box pd-result" x="10" y="336" width="380" height="52" rx="8"/>
+  <text class="pd-title pd-on-dark" x="200" y="358" text-anchor="middle">Ready-to-use layer in ArcGIS Online</text>
+  <text class="pd-sub pd-on-dark" x="200" y="376" text-anchor="middle">web map with Arcade pop-ups and charts</text>
+</svg>

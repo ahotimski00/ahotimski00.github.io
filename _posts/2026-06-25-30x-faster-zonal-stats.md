@@ -3,6 +3,7 @@ title: "30x faster zonal stats with cloud-native COGs and exactextract"
 date: 2026-06-25
 author: Al Hotimski
 layout: single
+sitemap: false
 ---
 
 Most working GIS code runs about 30 times slower than it has to.
