@@ -1,0 +1,40 @@
+<svg viewBox="0 0 400 484" role="img" aria-labelledby="pd-ai-title pd-ai-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="pd-ai-title">How a staff request becomes a reviewed draft</title>
+  <desc id="pd-ai-desc">A staff member makes a GIS request in plain language. Claude Code handles it by calling tested tcf_gis_utils functions, which carry guardrails including read-only access, delete protection, secrets hidden in logs, projects from templates, usage logging, and tests with a release script. The output is a draft map, analysis or web map, which an analyst reviews.</desc>
+  <defs>
+    <marker id="pd-ah-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pd-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="pd-box pd-person" x="50" y="8" width="300" height="52" rx="8"/>
+  <text class="pd-title" x="200" y="30" text-anchor="middle">Staff request</text>
+  <text class="pd-sub" x="200" y="48" text-anchor="middle">a GIS request in plain language</text>
+  <path class="pd-arrow" d="M200,61 V86" marker-end="url(#pd-ah-ai)"/>
+  <rect class="pd-box pd-source" x="50" y="88" width="300" height="52" rx="8"/>
+  <text class="pd-title" x="200" y="110" text-anchor="middle">Claude Code</text>
+  <text class="pd-sub" x="200" y="128" text-anchor="middle">AI agent with no access to credentials</text>
+  <path class="pd-arrow" d="M200,141 V166" marker-end="url(#pd-ah-ai)"/>
+  <rect class="pd-box" x="10" y="168" width="380" height="148" rx="8"/>
+  <text class="pd-title" x="200" y="190" text-anchor="middle">tcf_gis_utils</text>
+  <text class="pd-sub" x="200" y="208" text-anchor="middle">tested Python/ArcPy functions</text>
+  <rect class="pd-note" x="24" y="218" width="352" height="86" rx="6"/>
+  <text class="pd-label" x="38" y="237">GUARDRAILS</text>
+  <circle class="pd-dot" cx="40" cy="254" r="2.5"/>
+  <text class="pd-item" x="48" y="258">Read-only access</text>
+  <circle class="pd-dot" cx="40" cy="272" r="2.5"/>
+  <text class="pd-item" x="48" y="276">Secrets hidden in logs</text>
+  <circle class="pd-dot" cx="40" cy="290" r="2.5"/>
+  <text class="pd-item" x="48" y="294">Projects from templates</text>
+  <circle class="pd-dot" cx="214" cy="254" r="2.5"/>
+  <text class="pd-item" x="222" y="258">Delete protection</text>
+  <circle class="pd-dot" cx="214" cy="272" r="2.5"/>
+  <text class="pd-item" x="222" y="276">Usage logging</text>
+  <circle class="pd-dot" cx="214" cy="290" r="2.5"/>
+  <text class="pd-item" x="222" y="294">Tests + release script</text>
+  <path class="pd-arrow" d="M200,317 V342" marker-end="url(#pd-ah-ai)"/>
+  <rect class="pd-box" x="50" y="344" width="300" height="52" rx="8"/>
+  <text class="pd-title" x="200" y="366" text-anchor="middle">Draft map, analysis or web map</text>
+  <text class="pd-sub" x="200" y="384" text-anchor="middle">on the organization's templates</text>
+  <path class="pd-arrow" d="M200,397 V422" marker-end="url(#pd-ah-ai)"/>
+  <rect class="pd-box pd-person" x="50" y="424" width="300" height="52" rx="8"/>
+  <text class="pd-title" x="200" y="446" text-anchor="middle">Analyst review</text>
+  <text class="pd-sub" x="200" y="464" text-anchor="middle">a person checks the draft</text>
+</svg>

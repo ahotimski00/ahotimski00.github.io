@@ -5,7 +5,7 @@ permalink: /about/
 author_profile: true
 ---
 
-My work focuses on crafting data systems for complex ownership structures, spatial change over time, climate-related risk.
+Geospatial Data Scientist at The Conservation Fund. I build data systems and analytical models that make sense of a landscape: land ownership, urban growth, fire risk, and conservation opportunity. Currently working on GIS agents. MS in Remote Sensing and Geospatial Sciences from Boston University.
 
 Outside of work I enjoy painting with watercolors, reading, and teaching friends to play pickleball.
 
@@ -23,9 +23,10 @@ Coursework: Advanced GIS, Remote Sensing, Data Structures, Python Programming, S
 
 **The Conservation Fund**, Geospatial Data Scientist *(Internship Jun-Dec 2025, Full-time Mar 2026-Present)*
 
-- Built automated USDA NRCS ACEP easement eligibility screening tool; reduced analysis time from 20+ hours to 10 minutes, projecting $12,000/year in savings
+- Built an ArcPy pipeline that screened 1,462,204 parcels across 482 counties in 5 states for farmland easement suitability, and published the 425,956 suitable parcels as a ready-to-use ArcGIS Online layer. Site selection went from up to 25 hours to about 10 minutes, saving an estimated 300 staff hours a year.
+- Built a scheduled one-way sync in-house that updates our ArcGIS Online project layers from Salesforce. It only reads from Salesforce, can't delete features and sends proposed matches to a person for review. Moving to production.
+- Built an agentic GIS pipeline: a Claude-based agent plans each map or analysis request and calls `tcf_gis_utils`, a Python/ArcPy tool layer I wrote, to produce branded maps, analyses and web maps. Turnaround went from months to about a day. Leading the GIS team's adoption of AI tools.
 - Designed geodatabase tracking land parcelization, boundary changes, and ownership transfers; built custom fuzzy-matching package to resolve owner name inconsistencies at scale; reduced manual QA by 93%
-- Integrating Salesforce with ArcGIS Online to automate spatial layer sync and replace manual project intake workflows
 - Applied CCDC in Google Earth Engine across ~20,000 acres for historical forest disturbance and carbon accounting
 
 **PLACES Lab, Boston University**, Research Assistant *(May-Aug 2025)*
@@ -39,17 +40,15 @@ Coursework: Advanced GIS, Remote Sensing, Data Structures, Python Programming, S
 **Girls Who Code**, Instructor *(2020-2021)*
 Taught introductory programming to students from underrepresented communities.
 
-**Boston Housing Authority**, Volunteer *(Ongoing)*
-Contributed to Urban Heat Vulnerability research identifying heat exposure risk at BHA properties.
+**Boston Housing Authority**, Volunteer *(2024-2025)*
 
-**Family Service of the Lehigh Valley**, Volunteer *(Ongoing)*
+**Family Service of the Lehigh Valley**, Volunteer *(2025-2026)*
 
 ---
 
 ## Approach
 
-My work emphasizes:
-- **Clear problem framing**: defining what question the data actually answers
-- **Transparency**: documenting assumptions and data limitations explicitly
-- **Scalability**: building systems that can be rerun and extended, not one-off analyses
-- **Domain knowledge**: treating subject-matter expertise as a core modeling input, so LLC-filing quirks shape the matching rules and soil-program thresholds shape the screens
+- Clear problem framing
+- Transparency and documentation
+- Scalability
+- Domain knowledge

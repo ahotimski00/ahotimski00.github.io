@@ -432,6 +432,127 @@ pre code {
   &:hover { color: $purple-hover; }
 }
 
+// ── Process diagrams (inline SVG from _includes/diagrams/) ───────
+// Drawn top-to-bottom at a 400-unit width so the text stays legible
+// on phones; capped on desktop so it doesn't outsize body text.
+.process-diagram {
+  display: block;              // override minimal-mistakes' flex figure
+  margin: 1.5rem auto 2rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    margin: 0 auto;
+    font-family: $sans-serif;
+  }
+
+  figcaption {
+    max-width: 520px;
+    margin: 0.6rem auto 0;
+    font-size: 0.85rem;
+    color: rgba(28,28,28,0.6);
+    font-style: italic;
+    text-align: center;
+  }
+
+  .pd-box    { fill: rgba(255,255,255,0.8); stroke: $purple; stroke-width: 1.5; }
+  .pd-source { fill: rgba(142,124,195,0.16); }
+  .pd-person { stroke: $dark; stroke-width: 2; }
+  .pd-check  { stroke: $dark; stroke-dasharray: 5 4; }
+  .pd-result { fill: $purple; }
+  .pd-note   { fill: none; stroke: $purple; stroke-width: 1.2; stroke-dasharray: 4 3; }
+
+  .pd-title    { font-size: 14px; font-weight: 500; fill: $dark; }
+  .pd-title-sm { font-size: 13px; font-weight: 500; fill: $dark; }
+  .pd-sub      { font-size: 12px; font-weight: 400; fill: rgba(28,28,28,0.68); }
+  .pd-item     { font-size: 12px; font-weight: 400; fill: $dark; }
+  .pd-label    { font-size: 11px; font-weight: 500; fill: $purple-hover; letter-spacing: 0.08em; }
+  .pd-on-dark  { fill: #fff; }
+  .pd-dot      { fill: $purple; }
+
+  .pd-arrow     { fill: none; stroke: rgba(28,28,28,0.5); stroke-width: 1.5; }
+  .pd-arrowhead { fill: rgba(28,28,28,0.5); }
+
+  // Schematic map shapes (habitat crediting diagram)
+  .pd-hab-interior { fill: #5f4f9a; }
+  .pd-hab-edge     { fill: $purple; }
+  .pd-hab-near     { fill: rgba(142,124,195,0.42); }
+  .pd-hab-far      { fill: rgba(142,124,195,0.16); }
+  .pd-outline      { fill: none; stroke: $dark; stroke-width: 1.6; }
+  .pd-protected    { fill: rgba(28,28,28,0.05); }
+  .pd-hatch-line   { stroke: rgba(28,28,28,0.28); stroke-width: 1.4; }
+  .pd-seam         { fill: none; stroke: $dark; stroke-width: 3.2; stroke-dasharray: 7 4; }
+}
+
+// ── Project rows (home page): preview image beside each project ──
+.project-row {
+  display: flex;
+  flex-direction: row-reverse;   // image on the right, text on the left
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+
+  .project-row__thumb {
+    flex: 0 0 32%;
+    max-width: 260px;
+    margin: 0.35rem 0 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 6px;
+    background: rgba(142,124,195,0.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+
+    a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      object-fit: cover;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0.5rem;
+    }
+  }
+
+  .project-row__thumb--contain img {
+    object-fit: contain;
+  }
+
+  .project-row__body {
+    flex: 1 1 0;
+    min-width: 0;
+
+    h3:first-child {
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .project-row__thumb {
+      flex-basis: auto;
+      width: 100%;
+      max-width: none;
+    }
+  }
+}
+
 // ── Demo video (Tools page): recorded walkthrough of a live app ──
 .demo-video {
   display: block;              // override minimal-mistakes' flex figure

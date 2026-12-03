@@ -4,7 +4,9 @@ author_profile: true
 title: "Al Hotimski"
 excerpt: "Geospatial Data Scientist"
 ---
-Geospatial Data Scientist at **The Conservation Fund** with an MS in Remote Sensing and Geospatial Sciences (Environmental Data Science). I build data systems and analytical models that make sense of the landscape: land ownership, urban growth, fire risk, and conservation opportunity. The tools I have shipped at TCF have cut analysis time from 20+ hours to 10 minutes and reduced manual QA workloads by 93%.
+Geospatial Data Scientist at The Conservation Fund. I build data systems and analytical models that make sense of a landscape: land ownership, urban growth, fire risk, and conservation opportunity. Currently working on GIS agents. MS in Remote Sensing and Geospatial Sciences from Boston University.
+
+Outside of work I enjoy painting with watercolors, reading, and teaching friends to play pickleball.
 
 ---
 
@@ -15,9 +17,9 @@ Geospatial Data Scientist at **The Conservation Fund** with an MS in Remote Sens
 <div class="feature__item">
     <div class="archive__item">
       <div class="archive__item-body">
-        <h2 class="archive__item-title">Geospatial Analysis</h2>
+        <h2 class="archive__item-title">Geospatial Data Engineering</h2>
         <div class="archive__item-excerpt">
-          <p>Land cover classification, change detection, and spatial data modeling. ArcGIS Pro and arcpy (custom Python toolboxes), ArcGIS Online, QGIS, Google Earth Engine, geopandas, rasterio. Recent: 17 years of Landsat across LA County's fire hazard zones.</p>
+          <p>Python ETL pipelines that run unattended across hundreds of counties, with parallel processing, checkpoint and resume, retry queues, and QA checks before release. Entity resolution and fuzzy matching, SQL and relational databases, cloud-native formats (COG, STAC, GeoParquet), and tested code with pytest and GitHub Actions CI.</p>
         </div>
       </div>
     </div>
@@ -26,9 +28,9 @@ Geospatial Data Scientist at **The Conservation Fund** with an MS in Remote Sens
 <div class="feature__item">
     <div class="archive__item">
       <div class="archive__item-body">
-        <h2 class="archive__item-title">Machine Learning</h2>
+        <h2 class="archive__item-title">Remote Sensing &amp; ML</h2>
         <div class="archive__item-excerpt">
-          <p>Supervised classification, time-series change detection (CCDC), and fuzzy entity resolution applied to spatial and environmental data. scikit-learn, pandas, geopandas.</p>
+          <p>Land cover classification and change detection with Landsat, Google Earth Engine, Random Forest, and CCDC time-series analysis, checked with design-based accuracy assessment. Zonal statistics and fractional raster coverage with rasterio and exactextract; scikit-learn for supervised classification.</p>
         </div>
       </div>
     </div>
@@ -37,9 +39,9 @@ Geospatial Data Scientist at **The Conservation Fund** with an MS in Remote Sens
 <div class="feature__item">
     <div class="archive__item">
       <div class="archive__item-body">
-        <h2 class="archive__item-title">Conservation Tech</h2>
+        <h2 class="archive__item-title">ArcGIS Solutions</h2>
         <div class="archive__item-excerpt">
-          <p>End-to-end pipelines for land trusts and conservation orgs. USDA NRCS ACEP grant screening that replaces manual Web Soil Survey queries with one regional run. LLC-resolved parcel ownership and boundary change tracking across Southeast U.S. timberland.</p>
+          <p>ArcGIS Online hosted feature layers and web maps with Arcade pop-ups and charts, built for non-technical teams. ArcPy automation and Python toolboxes in ArcGIS Pro, ArcGIS REST services, geodatabase design, and Salesforce integration.</p>
         </div>
       </div>
     </div>
@@ -51,13 +53,84 @@ Geospatial Data Scientist at **The Conservation Fund** with an MS in Remote Sens
 
 ## Projects
 
-### [cogsieve](/tools/#cogsieve)
+<div class="project-row" markdown="1">
+<div class="project-row__thumb project-row__thumb--diagram process-diagram" markdown="0"><a href="/projects/#ai-assisted-gis" tabindex="-1" aria-hidden="true">{% include diagrams/ai-assisted-gis.svg %}</a></div>
+<div class="project-row__body" markdown="1">
 
-Screening which parcels are mostly forested, buildable, or high-risk usually means downloading whole raster scenes and waiting through slow, artifact-prone zonal stats. cogsieve reads exact fractional class coverage straight from remote Cloud-Optimized GeoTIFFs, so an analyst can funnel a county's parcels through several suitability screens in seconds and hand planners a defensible shortlist the same day. Three runnable demos on public data: solar siting, tree equity, wildfire risk.
-**Open source (MIT), CI-tested, 30x faster than the standard pure-Python zonal-stats workflow.** [Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) (may take a minute to wake up) · [GitHub](https://github.com/ahotimski00/cogsieve)
-`Python` `rasterio` `geopandas` `exactextract` `COG` `Streamlit`
+### [Agentic GIS pipeline](/projects/#ai-assisted-gis)
+
+I built an agentic GIS pipeline at The Conservation Fund. Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each one into steps, pulls data from ArcGIS Online, Salesforce and the web, and produces branded maps, analyses and web maps from templates. A deterministic Python tool layer I wrote does the spatial work, so the outputs are consistent and checkable. Non-coding GIS staff can use it too.
+**Turnaround went from months to about a day.**
+`Python` `ArcPy` `ArcGIS Online` `Claude Code` `Salesforce`
+
+</div>
+</div>
 
 ---
+
+<div class="project-row" markdown="1">
+<div class="project-row__thumb" markdown="0"><a href="/projects/#farm-parcel" tabindex="-1" aria-hidden="true"><img src="/assets/img/wff_arcgis_screenshot.png" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
+
+### [Screening 1.4 million parcels for USDA farmland easements](/projects/#farm-parcel)
+
+I built an ArcGIS Pro Python pipeline that screened 1,462,204 parcels of 20-300 acres across 482 counties in 5 states against live USDA SSURGO soils and NLCD land-cover services. I published the 425,956 suitable parcels as a ready-to-use ArcGIS Online layer, with Arcade pop-ups and charts in a web map, so staff no longer run the analysis themselves. Each county runs unattended in its own process, with retries, a checkpoint to resume from and QA checks before release.
+**Site selection went from up to 25 hours by hand to about 10 minutes. That saves an estimated 300 staff hours a year.**
+`Python` `ArcPy` `ArcGIS Online` `Arcade` `SSURGO` `NLCD`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
+<div class="project-row__thumb project-row__thumb--diagram process-diagram" markdown="0"><a href="/projects/#salesforce-sync" tabindex="-1" aria-hidden="true">{% include diagrams/salesforce-sync.svg %}</a></div>
+<div class="project-row__body" markdown="1">
+
+### [Salesforce → ArcGIS Online sync](/projects/#salesforce-sync)
+
+I built a scheduled one-way sync, in-house, that updates our project layers in ArcGIS Online from project records in Salesforce. It only reads from Salesforce, can't delete map features and sends proposed matches to a person for review.
+**Moving to production.**
+`Salesforce` `ArcGIS Online` `Data sync` `Testing`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
+<div class="project-row__thumb project-row__thumb--diagram process-diagram" markdown="0"><a href="/projects/#habitat-credits" tabindex="-1" aria-hidden="true">{% include diagrams/habitat-credits.svg %}</a></div>
+<div class="project-row__body" markdown="1">
+
+### [Habitat mitigation credit estimator](/projects/#habitat-credits)
+
+I built an ArcGIS Pro toolbox that Conservation Fund staff use to estimate the mitigation credits a potential project could generate. It classifies every acre of the property into a crediting type: habitat interior takes priority, followed by edge zones and then distance from habitat. The tool also handles protected-land seams and writes a gap report each run.
+**It saves an estimated 108 staff hours a year.**
+`ArcGIS Pro` `Geoprocessing`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
+<div class="project-row__thumb" markdown="0"><a href="/tools/#cogsieve" tabindex="-1" aria-hidden="true"><img src="/assets/video/cogsieve_demo_poster.png" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
+
+### [cogsieve](/tools/#cogsieve)
+
+I wrote cogsieve to find which parcels are mostly forested, buildable or high-risk without downloading whole raster scenes. It reads only the pixels it needs from rasters stored in the cloud and measures each parcel's exact coverage, so a county's parcels can go through several screens in seconds. The demos run on public data for solar siting, tree equity and wildfire risk.
+**Open source (MIT) and 30x faster than rasterstats, the usual pure-Python tool, in my benchmark.** [Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) (may take a minute to wake up) · [GitHub](https://github.com/ahotimski00/cogsieve)
+`Python` `rasterio` `geopandas` `exactextract` `COG` `Streamlit`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
+<div class="project-row__thumb project-row__thumb--contain" markdown="0"><a href="/tools/#parcel-lineage" tabindex="-1" aria-hidden="true"><img src="/assets/img/parcel_lineage_hamilton_map.png" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
 
 ### [parcel-lineage](/tools/#parcel-lineage)
 
@@ -65,28 +138,50 @@ An open-source library that reconciles messy county parcel owner names into thei
 **Open source (MIT), typed and tested. On real Adirondack data, it collapses 711 raw owner strings to surface the largest true timberland holders.** [GitHub](https://github.com/ahotimski00/parcel-lineage)
 `Python` `rapidfuzz` `pandas` `ArcGIS REST` `Entity Resolution`
 
+</div>
+</div>
+
 ---
 
-### [Land Ownership and Boundary Change Detection](/projects/#land-ownership)
+<div class="project-row" markdown="1">
+<div class="project-row__thumb" markdown="0"><a href="/projects/#land-ownership" tabindex="-1" aria-hidden="true"><img src="/assets/img/TCF10.jpg" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
+
+### [Land ownership and boundary change detection](/projects/#land-ownership)
 
 An automated pipeline that resolves LLC ownership structures in county parcel records and detects ownership and boundary changes between time-stamped snapshots using spatial overlay analysis and symmetric difference.
 **93% reduction in manual QA review. Longitudinal ownership intelligence across the Southeast U.S.**
 `Python` `SQL` `Data Harmonization` `Relational DB` `Spatial Overlay` `ReGrid`
 
----
-
-### [ACEP Easement Eligibility Screening Tool](/projects/#farm-parcel)
-
-Conservation staff were spending 20+ hours manually checking each farm parcel's ACEP easement eligibility, county by county in Web Soil Survey, a bottleneck on every grant cycle. I built an ArcGIS Pro Python toolbox (arcpy) that screens whole regions against live USDA SSURGO and NLCD services and returns a ranked, field-ready shortlist.
-**Analysis time: 20+ hours to 10 minutes. Projected $12,000/yr savings.**
-`Python` `arcpy` `ArcGIS Pro` `REST APIs` `SSURGO` `NLCD`
+</div>
+</div>
 
 ---
 
-### [Urban Growth in Fire Hazard Zones](/projects/#fire-hazard)
+<div class="project-row" markdown="1">
+<div class="project-row__thumb" markdown="0"><a href="/projects/#fire-hazard" tabindex="-1" aria-hidden="true"><img src="/assets/img/fhsz_classification_output.jpg" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
 
-In California, a Very High fire hazard designation triggers stricter wildfire building codes, so the map decides which new homes are built to that standard. Development expanded into LA County's very high zones during the years the maps went unrevised, much of it before the designation applied. The classification maps ~16,600 ha of it; a full Olofsson accuracy assessment corrects that to ~5,700 ha.
+### [Urban growth in LA County's Very High Fire Hazard Severity Zones](/projects/#fire-hazard)
+
+In California, a Very High Fire Hazard Severity Zone designation triggers stricter wildfire building codes, so the map decides which new homes are built to that standard. Development expanded into LA County's Very High zones during the years the maps went unrevised, much of it before the designation applied. Across 17 years of Landsat (2007-2024), the classification maps ~16,600 ha of it; a full Olofsson accuracy assessment corrects that to ~5,700 ha.
 `GEE` `Random Forest` `Landsat` `Accuracy Assessment`
+
+</div>
+</div>
+
+---
+
+## How I use AI in production work
+
+- The LLM plans and orchestrates. A deterministic, tested tool layer does the spatial work, so the same inputs always give the same outputs.
+- Scheduled production pipelines run without an LLM in the loop.
+- Connections to systems of record are read-only and delete-protected, and credentials never enter the model's context.
+- Tools ship with tests and a release script, and usage logs hide secrets.
+- A person reviews proposed matches and drafts before they're used.
+- I use Claude Code to write and test code.
+
+More in the [agentic GIS pipeline case study](/projects/#ai-assisted-gis).
 
 ---
 
@@ -94,11 +189,20 @@ In California, a Very High fire hazard designation triggers stricter wildfire bu
 
 | Domain | Tools |
 | --- | --- |
-| Languages | Python, R, SQL, JavaScript, Bash |
-| ML & Analysis | scikit-learn, supervised classification, fuzzy matching, data harmonization, entity resolution, time-series, change detection (CCDC) |
-| Data Engineering | pandas, NumPy, relational databases, ETL pipelines, Git |
-| GIS & Remote Sensing | ArcGIS Pro, QGIS, Google Earth Engine (cloud-native), geopandas, shapely, rasterio, Landsat |
-| Visualization | Power BI, ArcGIS Online, matplotlib |
+| ArcGIS | ArcGIS Pro, ArcPy, Python toolboxes (.pyt), ModelBuilder, ArcGIS Online, ArcGIS Enterprise, hosted feature layers, web maps, Arcade, ArcGIS REST services, Survey123, file geodatabases, geodatabase design |
+| Languages | Python, SQL, R, JavaScript, Bash |
+| Python geospatial | geopandas, shapely, rasterio, GDAL, exactextract, pyarrow, pystac-client, contextily, pydeck |
+| Python data | pandas, NumPy, scikit-learn, rapidfuzz, requests, Typer, matplotlib, Streamlit |
+| Remote sensing | Google Earth Engine, Landsat 5 and 8, land cover classification, change detection, CCDC time series, Random Forest, accuracy assessment (Olofsson et al.), zonal statistics |
+| Data engineering | ETL pipelines, parallel processing, checkpoint and resume, retry queues, QA/QC, relational databases, data harmonization, entity resolution, fuzzy matching, record linkage |
+| Cloud-native geospatial | Cloud-Optimized GeoTIFF (COG), STAC, Microsoft Planetary Computer, GeoParquet, GeoJSON |
+| Integration and AI | Salesforce integration, Claude Code, MCP (Model Context Protocol) servers, AI guardrails for non-technical users |
+| Testing and DevOps | pytest, GitHub Actions CI, mypy, ruff, Git, GitHub, release scripts |
+| Data sources | Regrid, USDA SSURGO, Web Soil Survey, NLCD, USGS LCMAP, USGS 3DEP, MTBS, CAL FIRE FHSZ |
+| Other GIS | QGIS |
+| Visualization | ArcGIS Online, Power BI, matplotlib, Streamlit, map production |
+| Professional | Requirements gathering, technical writing, staff training and onboarding |
+| Training | Esri: Managing Geospatial Data in ArcGIS (instructor-led), Introduction to Data Engineering. AWS Certified Cloud Practitioner (in progress) |
 
 ---
 

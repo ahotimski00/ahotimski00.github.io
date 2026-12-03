@@ -13,7 +13,7 @@ Open-source libraries and interactive demos that stand on their own outside the 
 
 ## cogsieve
 
-**A Python library that filters polygons by fractional class coverage of categorical rasters, reading windowed pixels directly from remote Cloud-Optimized GeoTIFFs instead of downloading scenes.** Three concrete use cases (solar siting, tree equity, wildfire risk) demonstrated on public data.
+**cogsieve is a Python library for screening parcels and other polygons by how much of their area falls in a given raster class.** It reads only the pixels it needs from remote Cloud-Optimized GeoTIFFs, so it never downloads a full scene. I built demos on public data for solar siting, tree equity and wildfire risk.
 
 <figure class="demo-video" markdown="0">
   <video width="1280" height="848" poster="/assets/video/cogsieve_demo_poster.png" autoplay muted loop playsinline controls preload="auto" aria-label="Screen recording of the cogsieve demo: zooming into candidate solar parcels in San Diego County, moving the land cover and slope thresholds, then opening the wildfire and tree equity tabs">
@@ -23,39 +23,33 @@ Open-source libraries and interactive demos that stand on their own outside the 
   <figcaption>Recorded walkthrough, 35 seconds. I zoom into candidate solar parcels near Otay Mesa, then move the land cover and slope thresholds, and the funnel counts and map update with each move. The wildfire and tree equity tabs follow.</figcaption>
 </figure>
 
-**Live demo:** [cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) - three tabs (solar siting, tree equity, wildfire WUI), each with threshold sliders that re-filter cached coverage fractions in milliseconds. The hosted app sleeps when nobody is using it, so it may take a minute to wake up.
+**Live demo:** [cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) has a tab for each demo. The threshold sliders re-filter coverage fractions that are already cached, so results update in milliseconds. The hosted app sleeps when nobody is using it, so it may take a minute to wake up.
 
 **Repository:** [github.com/ahotimski00/cogsieve](https://github.com/ahotimski00/cogsieve)
 
 **Stack:** Python · rasterio · geopandas · exactextract · pystac-client · Planetary Computer · Streamlit · pytest · GitHub Actions
 
-**What it does:** Given a GeoDataFrame of polygons and a categorical raster (NLCD-style land cover, slope class, burn severity, etc.), compute the exact fractional pixel coverage per class per polygon, then filter polygons by a per-class threshold. Chain multiple screens to build a funnel. One declarative `CoverageScreen` dataclass carries the configuration for a stage, and the same primitive serves different domain questions just by changing the class codes and thresholds.
+**What it does:** You pass in a GeoDataFrame of polygons and a categorical raster, such as land cover, slope class or burn severity. cogsieve computes the exact share of each polygon that falls in each class and keeps the polygons that meet a per-class threshold. Screens chain into a funnel, and each one is set up by a single `CoverageScreen` dataclass.
 
-**Why it is fast:** Three design choices stack:
+**Speed:** On a single LCMAP land cover screen, cogsieve finishes in 10.7 seconds and `rasterstats`, the usual pure-Python tool, takes 320 seconds. That makes cogsieve 30x faster, measured back to back on the same machine against the same Planetary Computer COG. A two-screen funnel over 25,000 San Diego County parcels (buildable land cover from USGS LCMAP, then slope from USGS 3DEP elevation) runs end to end in 12 seconds.
 
-- **Exact fractional coverage** via `exactextract` (C++), instead of the standard rasterize-then-intersect workflow that produces edge artifacts and intermediate vector data.
-- **COG windowed reads over HTTP** via rasterio's `/vsicurl/` driver: screens against a 30 GB CONUS LCMAP raster fetch only the tiles intersecting each parcel's bounding box, no scene download.
-- **Funnel pipeline with content-addressed caching:** the second screen only sees parcels that survived the first, and per-stage GeoParquet caches make re-runs essentially free.
+**Demo results:**
 
-A two-screen funnel against 25,000 San Diego County parcels (USGS LCMAP buildable + 3DEP-derived slope) runs end-to-end in 12 seconds. On the same single-screen LCMAP workload, cogsieve completes in 10.7 seconds; `rasterstats` (the standard pure-Python alternative) takes 320 seconds. **cogsieve is 30x faster**, measured back-to-back on the same machine against the same Planetary Computer COG.
+- Solar siting, San Diego County: buildable land cover and low slope leave 113 utility-scale candidates out of 25,000 parcels.
+- Tree equity, Los Angeles County: low canopy in an urban setting marks 6,213 of 6,591 block groups as priority planting areas.
+- Wildfire WUI (wildland-urban interface), San Diego County: a screen for any MTBS burn severity finds 45 parcels in the 2007 Witch Fire perimeter.
 
-**Three demo domains, all on public data:**
+**Approach:**
 
-- **Solar siting** (San Diego County): buildable land cover + low slope → 113 utility-scale candidates from 25,000 parcels.
-- **Tree equity** (LA County): low canopy + urban context → 6,213 priority planting block groups from 6,591.
-- **Wildfire WUI** (San Diego County): MTBS burn-severity touch → 45 parcels in the 2007 Witch Fire perimeter.
+I used `exactextract` for the coverage math. The textbook zonal statistics workflow vectorizes the raster, intersects it with the polygons and sums the area of each fragment. That miscounts pixels on polygon edges, because a pixel half inside the polygon is either counted whole or dropped, and it builds large intermediate vector tables along the way. `exactextract` computes each pixel's exact fractional overlap in C++, which gives cleaner numbers with less code.
 
-**Approach:** 
+I read rasters remotely as Cloud-Optimized GeoTIFFs. The LCMAP and MTBS rasters cover the continental U.S. and run to tens of gigabytes each (LCMAP is about 30 GB). The usual workflow downloads the scene, clips it locally and then runs the analysis. cogsieve uses GDAL's `/vsicurl/` driver through rasterio to send HTTP range requests for only the tiles that overlap each polygon's bounding box, so even a statewide screen pulls tens of megabytes.
 
-*Use exact fractional pixel coverage instead of rasterize-then-intersect.* The textbook zonal-stats workflow vectorizes the raster, intersects with input polygons, then sums area per fragment. It introduces edge artifacts at polygon boundaries (a pixel half-inside the polygon either gets counted entirely or discarded) and produces large intermediate vector tables. `exactextract` computes each pixel's exact fractional intersection analytically in C++. Cleaner numbers with less code.
+Each screen is one frozen `CoverageScreen` dataclass that holds the raster URL, pass classes, track classes, threshold and an `invert` flag. Solar siting looks for parcels with high buildable land cover and tree equity looks for block groups with low canopy cover, and the only difference between the two is the class codes and the flag. That kept the wildfire and tree equity demos to a few hundred lines each, with no changes to the engine.
 
-*Read remote rasters as Cloud-Optimized GeoTIFFs, do not download scenes.* The LCMAP and MTBS rasters used here are tens of gigabytes each, CONUS-wide. Naive workflows download the scene, clip locally, then analyze. cogsieve uses GDAL's `/vsicurl/` driver to issue HTTP range requests for only the tiles that intersect each polygon's bounding box. A state-wide screen pulls tens of megabytes over the wire, not gigabytes.
+The pipeline caches each screen's per-polygon coverage fractions in a content-addressed GeoParquet file, keyed by polygon hash, screen name, classes and threshold. A re-run with the same inputs replays from the cache, and each screen in a funnel only sees the polygons that passed the one before. In the Streamlit demo, moving a slider reuses the cached fractions and only recomputes a true/false filter, which is why the map responds right away.
 
-*Treat the screen as a config object, not a function.* One frozen `CoverageScreen` dataclass holds the raster URL, pass classes, track classes, threshold, and an `invert` flag. The same primitive serves "find parcels with high cropland coverage" (solar) and "find blocks with low canopy coverage" (tree equity) just by changing the class codes and the flag. Made adding the wildfire and tree-equity demos take a few hundred lines each instead of redoing the engine.
-
-*Cache aggressively at stage boundaries.* The pipeline writes each screen's per-polygon coverage fractions to a content-addressed GeoParquet keyed by (polygon hash, screen name, classes, threshold). Re-runs with the same inputs replay from cache. The Streamlit demo above demonstrates the payoff: changing thresholds re-uses the cached fractions and only recomputes a boolean, which is why slider moves feel instant.
-
-*Engineering bar: typed Python (mypy), ruff-linted, hermetic pytest fixtures (no network in tests), GitHub Actions CI on Python 3.11 and 3.12, MIT-licensed, no proprietary dependencies.* The non-obvious choice was making the tests hermetic against a synthetic 4-quadrant raster fixture instead of pulling real data: it means CI runs in under a second and contributors don't need network access or USDA accounts to verify a change.
+The code is typed with mypy and linted with ruff, and CI runs on GitHub Actions for Python 3.11 and 3.12. It's MIT licensed with no proprietary dependencies. The tests run against a synthetic four-quadrant raster and never touch the network, so CI finishes in under a second and a contributor can check a change without network access.
 
 ---
 

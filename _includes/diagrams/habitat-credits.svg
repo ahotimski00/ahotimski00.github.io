@@ -1,0 +1,39 @@
+<svg viewBox="0 0 400 366" role="img" aria-labelledby="pd-hab-title pd-hab-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="pd-hab-title">Habitat mitigation crediting, illustrated with made-up shapes</title>
+  <desc id="pd-hab-desc">A made-up rectangular mitigation property containing a habitat patch. Every acre gets one crediting type by fixed priority: habitat interior first, then the edge zone, then distance-from-habitat bands. Adjacent protected land shares a boundary with the property, marked as the protected-land seam. Each run classifies every acre and writes a gap report.</desc>
+  <defs>
+    <clipPath id="pd-clip-hab"><rect x="24" y="24" width="272" height="182"/></clipPath>
+    <pattern id="pd-hatch-hab" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="pd-hatch-line" x1="0" y1="0" x2="0" y2="7"/></pattern>
+  </defs>
+  <rect class="pd-protected" x="296" y="46" width="92" height="140"/>
+  <rect fill="url(#pd-hatch-hab)" x="296" y="46" width="92" height="140"/>
+  <text class="pd-sub" x="342" y="112" text-anchor="middle">Protected</text>
+  <text class="pd-sub" x="342" y="127" text-anchor="middle">land</text>
+  <g clip-path="url(#pd-clip-hab)">
+    <rect class="pd-hab-far" x="24" y="24" width="272" height="182"/>
+    <path class="pd-hab-near" transform="translate(157 115) scale(1.7) translate(-157 -115)" d="M98,98 C104,64 162,58 192,78 C226,100 216,144 186,158 C150,175 102,163 94,133 C90,118 94,108 98,98 Z"/>
+    <path class="pd-hab-edge" d="M98,98 C104,64 162,58 192,78 C226,100 216,144 186,158 C150,175 102,163 94,133 C90,118 94,108 98,98 Z"/>
+    <path class="pd-hab-interior" d="M118,103 C123,82 158,78 178,92 C199,108 193,134 174,143 C150,154 121,147 115,128 C112,118 114,110 118,103 Z"/>
+  </g>
+  <rect class="pd-outline" x="24" y="24" width="272" height="182"/>
+  <path class="pd-seam" d="M296,46 V186"/>
+  <text class="pd-label" x="14" y="240">CREDITING PRIORITY</text>
+  <rect class="pd-hab-interior" x="14" y="251" width="16" height="11" rx="2"/>
+  <text class="pd-item" x="38" y="261">1. Habitat interior</text>
+  <rect class="pd-hab-edge" x="14" y="271" width="16" height="11" rx="2"/>
+  <text class="pd-item" x="38" y="281">2. Edge zone</text>
+  <rect class="pd-hab-near" x="14" y="291" width="8" height="11"/>
+  <rect class="pd-hab-far" x="22" y="291" width="8" height="11"/>
+  <text class="pd-item" x="38" y="301">3. Distance from habitat</text>
+  <rect class="pd-outline" x="214" y="251" width="16" height="11"/>
+  <text class="pd-item" x="238" y="261">Mitigation property</text>
+  <rect class="pd-protected" x="214" y="271" width="16" height="11"/>
+  <rect fill="url(#pd-hatch-hab)" x="214" y="271" width="16" height="11"/>
+  <text class="pd-item" x="238" y="281">Protected land</text>
+  <path class="pd-seam" d="M214,296.5 H230"/>
+  <text class="pd-item" x="238" y="301">Protected-land seam</text>
+  <rect class="pd-box pd-result" x="10" y="318" width="186" height="40" rx="8"/>
+  <text class="pd-title-sm pd-on-dark" x="103" y="343" text-anchor="middle">Every acre classified</text>
+  <rect class="pd-box pd-check" x="204" y="318" width="186" height="40" rx="8"/>
+  <text class="pd-title-sm" x="297" y="343" text-anchor="middle">Gap report, every run</text>
+</svg>

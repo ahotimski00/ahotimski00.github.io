@@ -8,18 +8,112 @@ toc_label: "Projects"
 toc_icon: "map"
 ---
 
-## Land Ownership and Boundary Change Detection {#land-ownership}
+## Agentic GIS pipeline {#ai-assisted-gis}
+
+**I built an agentic GIS pipeline at The Conservation Fund: an LLM orchestrator over a deterministic geospatial tool layer, connected to our systems of record.** Turnaround on map and analysis requests went from months to about a day, and GIS staff who don't code can use it as well.
+
+**Status:** Rolling out to staff.
+
+**Tools:** Python · ArcPy · ArcGIS Online · Salesforce · Claude Code
+
+**How it works:** Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each request into steps, pulls data through tool integrations with ArcGIS Online, Salesforce and the web, and produces branded maps, analyses and web maps from the organization's templates. The agent handles the planning, and `tcf_gis_utils`, the deterministic Python/ArcPy tool layer I wrote, does the spatial work. The same inputs always give the same outputs, so every draft is consistent and can be checked.
+
+**Guardrails:** Connections to systems of record are read-only and delete-protected. Credentials never enter the model's context, and the logs hide secrets. Every project starts from the organization's templates, and an analyst reviews each draft before it's used. The tool layer has tests, a release script and usage logging.
+
+**Rollout:** I'm the only coder on my GIS team, and I'm leading the team's adoption of AI tools. I've demoed the pipeline to 2 teams and written an onboarding guide for staff.
+
+{% comment %}TODO(Al): once the usage logs have data, add adoption and hours-saved numbers here and on the home card.{% endcomment %}
+
+<figure class="process-diagram">
+{% include diagrams/ai-assisted-gis.svg %}
+<figcaption>A person makes the request and a person reviews the draft.</figcaption>
+</figure>
+
+---
+
+## Screening 1.4 million parcels for USDA farmland easements {#farm-parcel}
+
+**I built an ArcGIS Pro Python pipeline that screens farm parcels for easement suitability across 482 counties in 5 states, and published the results as a ready-to-use ArcGIS Online layer so staff no longer run the analysis themselves.** Site selection went from up to 25 hours by hand to about 10 minutes.
+
+**Tools:** Python (ArcPy) · ArcGIS Pro · ArcGIS Online · Arcade · ArcGIS REST services · Regrid · USDA SSURGO · NLCD
+
+*Source code is internal to The Conservation Fund. The design is described below, and I can walk through the code on request.*
+
+**Outcomes:**
+- **1,462,204 parcels** of 20-300 acres screened across **482 counties in 5 states**, with **425,956** found suitable
+- **Site selection takes about 10 minutes instead of up to 25 hours by hand**, saving an estimated 300 staff hours a year
+- QA caught a land-cover service defaulting to an older NLCD year before release
+
+**Problem:** Screening farm parcels for USDA's Agricultural Conservation Easement Program means checking each parcel's soils and land cover against program thresholds. Staff checked potential project parcels by hand in Web Soil Survey, and this site selection process could take up to 25 hours.
+
+**What I Built:**
+
+A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-cover services and runs every county unattended.
+
+*1. Parcels*: Regrid parcels, kept to 20-300 acres.
+
+*2. Per-county screens*: SSURGO gives each parcel's share of prime farmland and farmland of statewide importance. NLCD gives its share of agricultural land cover such as pasture, crops and grassland.
+
+*3. Unattended runs*: each county runs in its own process with retries, and a checkpoint lets an interrupted run resume.
+
+*4. QA before release*: checks run before anything is published. One caught a land-cover service that was defaulting to an older NLCD year.
+
+*5. Publishing*: a ready-to-use data layer in ArcGIS Online, shown in a web map with Arcade pop-ups and charts.
+
+<figure class="process-diagram">
+{% include diagrams/farmland-screening.svg %}
+<figcaption>Process diagram of the screening pipeline.</figcaption>
+</figure>
+
+---
+
+## Salesforce → ArcGIS Online sync {#salesforce-sync}
+
+**I built a scheduled one-way sync, in-house, that updates our project layers in ArcGIS Online from project records in Salesforce.**
+
+**Status:** Moving to production.
+
+**Tools:** Salesforce · ArcGIS Online {% comment %}TODO(Al): add the language and libraries used (Python? ArcGIS API for Python?).{% endcomment %}
+
+**How it works:** The sync only reads from Salesforce and can't delete map features. It proposes which map feature each Salesforce record belongs to, and a person reviews those matches. It's tested, it picks up where it left off after a failure, and it logs what it changes.
+
+<figure class="process-diagram">
+{% include diagrams/salesforce-sync.svg %}
+<figcaption>Process diagram of the sync.</figcaption>
+</figure>
+
+---
+
+## Habitat mitigation credit estimator {#habitat-credits}
+
+**I built an ArcGIS Pro toolbox that Conservation Fund staff use to estimate the mitigation credits a potential project could generate.** It classifies every acre of the property into a crediting type, and it saves an estimated 108 staff hours a year.
+
+**Tools:** ArcGIS Pro {% comment %}TODO(Al): is it a Python toolbox (ArcPy)? Add if so.{% endcomment %}
+
+**How it works:**
+- Each acre gets one crediting type by fixed priority. Habitat interior comes first, then edge zones, then distance from habitat.
+- It handles protected-land seams. {% comment %}TODO(Al): one line on what the seam handling does.{% endcomment %}
+- Every run writes a gap report. {% comment %}TODO(Al): what the gap report checks.{% endcomment %}
+
+<figure class="process-diagram">
+{% include diagrams/habitat-credits.svg %}
+<figcaption>Made-up shapes for illustration, not a real property.</figcaption>
+</figure>
+
+---
+
+## Land ownership and boundary change detection {#land-ownership}
 
 **Tools:** Python (arcpy) · ArcGIS Pro · Relational Database · ReGrid · Data Harmonization
 
 **Outcomes:**
-- **93% reduction** in per-state-per-month QA review effort (from ~2 analyst-weeks down to under a day, on the recurring monthly Regrid refresh that drives the pipeline)
+- **93% reduction** in QA review effort per state run (from ~2 analyst-weeks down to under a day)
 - Enabled analysis and outreach at the parent-company level rather than the shell LLC level
 - Produced a versioned, longitudinal record of ownership and parcel geometry changes across the Southeast U.S.
 
 **Core Objective:** Systematically monitor tax parcel data to detect ownership changes and boundary modifications, including partial sell-offs. These changes serve as indicators of areas of strategic interest for acquisitions, conservation planning, and market analysis.
 
-**Context:** The timberland industry relies heavily on multi-tiered LLC structures, making it difficult to identify who actually controls large contiguous forest blocks. This system was built to cut through that complexity and detect the ownership and land fragmentation trends that matter most to conservation: who is acquiring land, who is selling it off in pieces, and how fast the landscape is changing. Configured to run on an automated, recurring basis and currently focused on the Southeast U.S., where timber harvesting pressures and forest loss are most acute. The pipeline is state-scoped by design and can be run against any geography where ReGrid data is available.
+**Context:** The timberland industry relies heavily on multi-tiered LLC structures, making it difficult to identify who actually controls large contiguous forest blocks. This system was built to cut through that complexity and detect the ownership and land fragmentation trends that matter most to conservation: who is acquiring land, who is selling it off in pieces, and how fast the landscape is changing. It currently focuses on the Southeast U.S., where timber harvesting pressures and forest loss are most acute. The pipeline is state-scoped by design and can be run against any geography where ReGrid data is available.
 
 **Problem:** Tax parcel ownership records are filed inconsistently across counties: the same company appears under dozens of name variants (e.g., "Company IIX", "Conpany IX"), and multi-tiered LLC structures obscure the true controlling entity. Manually resolving these records and detecting meaningful changes between snapshots was slow and error-prone at scale.
 
@@ -83,60 +177,21 @@ A structured geodatabase pipeline that processes raw parcel data (ReGrid) into a
 
 ---
 
-## ACEP Easement Eligibility Screening Tool {#farm-parcel}
-
-**Tools:** Python (arcpy) · ArcGIS Pro · ReGrid · USDA SSURGO · USDA NLCD · REST APIs
-
-*Source code is internal to The Conservation Fund. The pipeline architecture, the `WorkingFarmsFund.pyt` toolbox structure, the sequential SSURGO and NLCD raster filters, and the checkpoint/resume design are described in detail below. Sanitized screenshots and a workflow diagram are included. Walkthrough or code review available on request.*
-
-**Problem:** Identifying which farm parcels qualify for USDA NRCS ACEP (Agricultural Conservation Easement Program) grants requires cross-referencing soil classification and land cover data against program eligibility thresholds: a process that previously required manual Web Soil Survey queries county by county, taking 20+ analyst hours per screening run.
-
-**What I Built:**
-
-An ArcGIS Pro Python toolbox (`WorkingFarmsFund.pyt`) that automates regional parcel screening for ACEP eligibility at scale. The pipeline runs two sequential raster filters against live USDA map services, with configurable thresholds and checkpoint saving so interrupted runs resume from the last completed stage rather than starting over.
-
-*1. SSURGO Soil Screen*: clips the USDA SSURGO farmland classification raster to each parcel and calculates the percentage of prime farmland and statewide-importance farmland coverage. Parcels below the configured threshold are excluded.
-
-*2. NLCD Land Cover Screen*: clips the USDA National Land Cover Database raster and calculates agricultural land coverage (pasture, crops, grassland) per parcel. Parcels below the ag land threshold are excluded.
-
-The output feature class includes per-parcel acreage and percentage breakdowns for every SSURGO and NLCD category, giving field staff the data needed to prioritize landowner outreach without any manual GIS work.
-
-Parcel input is flexible: the tool accepts a ReGrid REST feature service, a local shapefile, or any feature class, and auto-detects state and county fields when a ReGrid layer is present.
-
-![ACEP Eligibility Screener in ArcGIS Pro](/assets/img/wff_arcgis_screenshot.png)
-
-**Pipeline diagram:**
-
-![Tool workflow diagram](/assets/img/wff_diagram.png)
-
-**Outcomes:**
-- **Analysis time: 20+ hours → 10 minutes**
-- **Projected $12,000/year in analyst time savings** at monthly execution cadence
-- Replaced manual Web Soil Survey workflows with a single parameterized tool run
-- Enabled faster, evidence-based response to landowner inquiries and grant cycles
-
-**Future Work:**
-- Post-screening enrichment via the USDA Soil Data Access (SDA) API to append richer tabular soil attributes (NCCPI productivity scores, land capability class, drainage class, erodibility) directly to the output feature class
-- Raster-layer-agnostic architecture to support other screening programs beyond ACEP
-- QGIS-compatible implementation to remove the ArcGIS Pro license dependency for land trusts and partner organizations that use open-source GIS
-
----
-
-## Urban Growth in Fire Hazard Severity Zones, LA County {#fire-hazard}
+## Urban growth in LA County's Very High Fire Hazard Severity Zones {#fire-hazard}
 
 **MS Capstone Project · CAS EE 644 · Boston University · Spring 2025**
 
 **Tools:** Google Earth Engine · Landsat 5 / Landsat 8 · Random Forest · CAL FIRE FHSZ · ArcGIS Pro
 
-**Key Finding:** New development expanded into LA County's very high fire hazard zones during the 14 years the maps went unrevised, and much of it predates the hazard designation meant to restrict it. The classification maps roughly 16,600 ha of new development; a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction of the finding is clear, the magnitude is not, and separating the two is the point.
+**Key Finding:** New development expanded into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised, and much of it predates the hazard designation meant to restrict it. The classification maps roughly 16,600 ha of new development; a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction of the finding is clear, the magnitude is not, and separating the two is the point.
 
-**Context:** In early 2025, CAL FIRE released the first comprehensive update to its Local Responsibility Area (LRA) Fire Hazard Severity Zone (FHSZ) maps since 2011, a roughly 14-year gap during which wildfire frequency and severity rose dramatically. The 2025 Eaton Fire and the 2017 Tubbs Fire both occurred in areas the prior maps underestimated. This project was designed to characterize what land cover change actually happened inside those very high hazard zones during the years the maps went unchanged.
+**Context:** In early 2025, CAL FIRE released the first comprehensive update to its Local Responsibility Area (LRA) Fire Hazard Severity Zone (FHSZ) maps since 2011, a roughly 14-year gap during which wildfire frequency and severity rose dramatically. The 2025 Eaton Fire and the 2017 Tubbs Fire both occurred in areas the prior maps underestimated. This project was designed to characterize what land cover change actually happened inside those Very High zones during the years the maps went unchanged.
 
 **Study Area:** The union of the 2007 and 2025 CAL FIRE LRA "Very High" FHSZ boundaries in Los Angeles County (9.6 million residents, the most populous U.S. county). Total study area: **168,490 hectares**.
 
 **Methodology:**
 
-*Imagery and Compositing*: Landsat 5 imagery (2007) and Landsat 8 imagery (2024) were accessed via Google Earth Engine. Each sensor produced a year-long annual composite incorporating cloud and cloud shadow masking, quality pixel selection, and max-NDVI pixel selection to best represent vegetation type and seasonal variation.
+*Imagery and Compositing*: The study covers 17 years of Landsat (2007-2024). Landsat 5 imagery (2007) and Landsat 8 imagery (2024) were accessed via Google Earth Engine. Each sensor produced a year-long annual composite incorporating cloud and cloud shadow masking, quality pixel selection, and max-NDVI pixel selection to best represent vegetation type and seasonal variation.
 
 *Classification Schema*: A 9-class two-date change detection schema was designed to distinguish stable land cover from conversion to developed land, with three dedicated development conversion classes to isolate where and from what cover type new development occurred:
 
@@ -158,7 +213,7 @@ Parcel input is flexible: the tool accepts a ReGrid REST feature service, a loca
 
 - The map flags ~16,600 ha of new development across the three conversion classes, but that is a raw mapped area. The accuracy assessment below adjusts it to ~5,700 ha, with wide uncertainty.
 - The largest raw conversion class, **Bare to Developed** (~12,000 ha mapped), carries a user's accuracy of only 0.12, so most of that area is commission error; its accuracy-adjusted estimate is closer to ~2,000 ha.
-- New development, wherever it landed, concentrated around **Santa Clarita**, exactly where the 2025 FHSZ update expanded the very high zones: development and hazard designation have tracked together.
+- New development, wherever it landed, concentrated around **Santa Clarita**, exactly where the 2025 FHSZ update expanded the Very High zones: development and hazard designation have tracked together.
 - **Rolling Hills** (southern LA County) showed the largest FHSZ loss between maps, where the 2025 update reclassified established developed areas downward.
 - The stable classes classified reliably (Stable Developed, Stable Herbaceous, and Stable Tree all with strong accuracy); the weakness is concentrated in the rare development-conversion classes.
 
@@ -168,9 +223,9 @@ Parcel input is flexible: the tool accepts a ReGrid REST feature service, a loca
 
 ![Per-class accuracy with 95% confidence intervals](/assets/img/fhsz_per_class_accuracy.png)
 
-**Key Takeaway:** Communities now living in very high fire hazard zones were largely developed before the hazard designation existed or was enforced. That lag between land cover change and official hazard zoning is a structural gap in municipal planning and insurance regulation.
+**Key Takeaway:** Communities now living in Very High Fire Hazard Severity Zones were largely developed before the hazard designation existed or was enforced. That lag between land cover change and official hazard zoning is a structural gap in municipal planning and insurance regulation.
 
-**Hazard is not risk: the 2025 Palisades fire.** This classification can see where and when development happened, but not whether a building can survive a fire. After the January 2025 Palisades fire, blocks inside the very high hazard zone burned while individual homes came through intact. Two neighbors make the point: a house built in 1951 survived while its neighbor built in 2006 burned. The older house had been updated with modern fire-resistant materials; the newer one was built to code but not hardened to the same standard. Owners can retrofit their own homes, but system-wide change usually waits on a top-down fire code, which is defined by the FHSZ map. The absence of a parcel-level risk layer (the kind property insurers now build) is keenly felt, as hazard layers are not updated frequently enough to capture a fast-changing environment.
+**Hazard is not risk: the 2025 Palisades fire.** This classification can see where and when development happened, but not whether a building can survive a fire. After the January 2025 Palisades fire, blocks inside the Very High zone burned while individual homes came through intact. Two neighbors make the point: a house built in 1951 survived while its neighbor built in 2006 burned. The older house had been updated with modern fire-resistant materials; the newer one was built to code but not hardened to the same standard. Owners can retrofit their own homes, but system-wide change usually waits on a top-down fire code, which is defined by the FHSZ map. The absence of a parcel-level risk layer (the kind property insurers now build) is keenly felt, as hazard layers are not updated frequently enough to capture a fast-changing environment.
 
 ![Post-fire aerial of the Palisades burn zone, with boxes marking homes that survived amid destroyed blocks](/assets/img/fhsz_burn_context.png)
 
