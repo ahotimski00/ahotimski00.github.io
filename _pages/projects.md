@@ -192,9 +192,12 @@ The map outlines that newer land, and each organization's panel says whether its
 
 **Live demo:** [ahotimski00.github.io/restoration-site-explorer](https://ahotimski00.github.io/restoration-site-explorer/) · **Code:** [github.com/ahotimski00/restoration-site-explorer](https://github.com/ahotimski00/restoration-site-explorer) (MIT)
 
-<figure>
-  <img src="/assets/img/restoration_site_explorer.png" alt="Restoration Site Explorer: New Jersey covered in green hexagons shaded by restoration opportunity score, with a sidebar of filters for score, converted area, protection status and converted land type, and a score legend">
-  <figcaption>All 7,247 sites with the filters open. Darker green means a higher restoration opportunity score.</figcaption>
+<figure class="demo-video" markdown="0">
+  <video width="1920" height="1080" poster="/assets/video/restoration_site_explorer_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of Restoration Site Explorer with captions: the statewide map and score legend, filtering by land type and protection status, raising the minimum score, the summary charts, picking a top site and reading why it was flagged, and the Ask the assistant panel">
+    <source src="/assets/video/restoration_site_explorer_demo.mp4" type="video/mp4">
+    <a href="/assets/video/restoration_site_explorer_demo.mp4">Download the walkthrough video</a>
+  </video>
+  <figcaption>Captioned walkthrough, 61 seconds: the score legend, filters, charts, a top site and why it was flagged, and the assistant panel.</figcaption>
 </figure>
 
 **Stack:** React · TypeScript · ArcGIS Maps SDK for JavaScript · Chart.js · Python · H3 · cogsieve
@@ -211,6 +214,11 @@ The map outlines that newer land, and each organization's panel says whether its
 **Scoring:** A hexagon becomes a site if at least 25% of it is converted land (cropland, pasture, barren ground or developed open space), no more than 40% is developed, and forest or wetland covers at least 15% of it or 25% of its six neighbors. The score weights the converted share (0.45), the forest and wetland share of the neighbors (0.40) and the wetland share of the hexagon and its neighbors (0.15), rescaled to 0-100. More land to restore, a better connection to existing habitat and signs of wet soils all raise it.
 
 **The web app:** a static Vite, React and strict TypeScript site with no backend.
+
+<figure>
+  <a href="https://ahotimski00.github.io/restoration-site-explorer/"><img src="/assets/img/restoration_site_explorer.png" alt="Open the live Restoration Site Explorer. Screenshot: New Jersey covered in green hexagons shaded by restoration opportunity score, with a sidebar of filters and a score legend"></a>
+  <figcaption>All 7,247 sites with the filters open. Darker green means a higher score. Click the picture to open the live app.</figcaption>
+</figure>
 
 *1. Map and charts that agree*: the map filters with an SQL where clause on the client, and the charts filter with a TypeScript function. A test evaluates the generated SQL and checks that both pick the same sites across filter combinations.
 
@@ -402,7 +410,7 @@ function scrollCarousel(id, direction) {
   // The arrows step through the pictures of one project only: each picture
   // belongs to the nearest project heading (h2) above it.
   var images = Array.prototype.slice.call(document.querySelectorAll('.page__content img, .carousel img'))
-    .filter(function (img) { return !img.closest('#lightbox'); });
+    .filter(function (img) { return !img.closest('#lightbox') && !img.closest('a'); });
   var headings = Array.prototype.slice.call(document.querySelectorAll('.page__content h2'));
   var items = [];
   var gallery = [];
