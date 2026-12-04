@@ -7,6 +7,7 @@ toc: true
 toc_sticky: true
 toc_label: "Tools"
 toc_icon: "wrench"
+classes: toc-left
 ---
 Open-source libraries and interactive demos that stand on their own outside the longer case studies on the [Projects](/projects/) page.
 
