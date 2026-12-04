@@ -399,16 +399,29 @@ function scrollCarousel(id, direction) {
   const prevBtn  = document.getElementById('lightbox-prev');
   const nextBtn  = document.getElementById('lightbox-next');
 
+  // The arrows step through the pictures of one project only: each picture
+  // belongs to the nearest project heading (h2) above it.
+  var images = Array.prototype.slice.call(document.querySelectorAll('.page__content img, .carousel img'))
+    .filter(function (img) { return !img.closest('#lightbox'); });
+  var headings = Array.prototype.slice.call(document.querySelectorAll('.page__content h2'));
+  var items = [];
   var gallery = [];
   var current = 0;
 
-  function buildGallery() {
-    gallery = [];
-    document.querySelectorAll('.page__content img, .carousel img').forEach(function (img) {
+  function sectionOf(img) {
+    var section = -1;
+    headings.forEach(function (h, i) {
+      if (h.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING) section = i;
+    });
+    return section;
+  }
+
+  function buildItems() {
+    items = images.map(function (img) {
       var fig = img.closest('figure');
       var capEl = fig && fig.querySelector('figcaption');
       var caption = capEl ? capEl.textContent.trim() : (img.alt || '');
-      gallery.push({ src: img.src, caption: caption });
+      return { src: img.src, caption: caption, section: sectionOf(img) };
     });
   }
 
@@ -424,7 +437,9 @@ function scrollCarousel(id, direction) {
   }
 
   function open(index) {
-    show(index);
+    var clicked = items[index];
+    gallery = items.filter(function (item) { return item.section === clicked.section; });
+    show(gallery.indexOf(clicked));
     overlay.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
@@ -435,9 +450,9 @@ function scrollCarousel(id, direction) {
     document.body.style.overflow = '';
   }
 
-  buildGallery();
+  buildItems();
 
-  document.querySelectorAll('.page__content img, .carousel img').forEach(function (img, i) {
+  images.forEach(function (img, i) {
     img.addEventListener('click', function () { open(i); });
   });
 
