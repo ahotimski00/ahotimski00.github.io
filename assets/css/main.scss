@@ -60,6 +60,26 @@ $global-line-height: 1.6    !default;
 
 }
 
+// ── Pinned menu bar: the masthead stays at the top while scrolling.
+// The bar is 4rem tall, so sticky sidebars and in-page link targets
+// sit 5rem down to stay clear of it.
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+@media (min-width: 64em) {
+  .sidebar.sticky,
+  .sidebar__right.sticky {
+    top: 5rem;
+  }
+}
+
 // Nav dropdown must be outside .masthead for specificity
 .greedy-nav .hidden-links {
   background-color: $dark !important;

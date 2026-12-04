@@ -95,11 +95,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 - Each acre gets one crediting type by fixed priority. Habitat interior comes first, then edge zones, then distance from habitat.
 - It handles protected-land seams. {% comment %}TODO(Al): one line on what the seam handling does.{% endcomment %}
 - Every run writes a gap report. {% comment %}TODO(Al): what the gap report checks.{% endcomment %}
-
-<figure class="process-diagram">
-{% include diagrams/habitat-credits.svg %}
-<figcaption>Made-up shapes for illustration, not a real property.</figcaption>
-</figure>
+{% comment %}Figure removed for now: _includes/diagrams/habitat-credits.svg. Re-add once the section is expanded.{% endcomment %}
 
 ---
 
