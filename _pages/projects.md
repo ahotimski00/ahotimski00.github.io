@@ -115,6 +115,46 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 ---
 
+## Trail Extractor {#trail-extractor}
+
+**I built a web map that finds every OpenStreetMap trail inside an area, clips the trails to the exact boundary and exports them as GeoJSON, a shapefile or KML.** It's for land trust and conservation staff planning trail access and recreation on their properties. Everything runs in the browser with no backend, so an uploaded boundary never leaves the computer.
+
+**Live demo:** [ahotimski00.github.io/trail-extractor](https://ahotimski00.github.io/trail-extractor/) · **Code:** [github.com/ahotimski00/trail-extractor](https://github.com/ahotimski00/trail-extractor) (MIT)
+
+**Stack:** React · TypeScript · ArcGIS Maps SDK for JavaScript · Calcite · Turf · Chart.js · shpjs · proj4 · JSZip · Vitest
+
+**What's in it:**
+- **Three ways to set the area:** draw a polygon or rectangle with a live area readout, upload a zipped shapefile (reprojected in the browser from its .prj), or upload GeoJSON. A file with several polygons can be used merged or one polygon at a time. Searches are capped at 2,500 km² (965 mi²).
+- Paths, footways, bridleways, cycleways and steps from OpenStreetMap, with tracks as an option, each labeled with the hiking routes it belongs to
+- A map styled by trail type with a popup for each trail (surface, access, difficulty, routes and a link to the OpenStreetMap record), and a stats panel with total length in miles or km, segment and named-trail counts, and charts of length by type and by surface
+- Filters by trail type or named trails only. The map, the stats and the downloads all use the same filtered list.
+- Downloads as GeoJSON, a zipped shapefile or KML, with the boundary if you want it. Each file carries the OpenStreetMap license.
+
+**Sources:** Trail data from OpenStreetMap contributors (ODbL), queried live through the public Overpass API. The sample boundary is Acadia National Park from the National Park Service (public domain), saved in UTM zone 19N so the upload has to reproject it.
+
+**Sample run:** On the Acadia boundary the app finds 766 trail segments, 187 miles of trail and 159 named trails across Mount Desert Island, Schoodic Peninsula and Isle au Haut. A segment is one OpenStreetMap way and one trail is often several, so the named-trail count merges ways that share a name.
+
+**The web app:** a static Vite, React 19 and strict TypeScript site with no backend and 105 Vitest tests. The geometry, query, upload and export code never imports React or the map SDK, so the tests run it in Node.
+
+<figure>
+  <a href="https://ahotimski00.github.io/trail-extractor/"><img src="/assets/img/trail_extractor.png" alt="Open the live Trail Extractor. Screenshot: trails on Mount Desert Island in Acadia National Park drawn in orange, blue and pink by trail type, next to a panel showing 187 miles of trail, 766 segments, 159 named trails and a bar chart of length by trail type"></a>
+  <figcaption>The Acadia National Park boundary after a search, with trails styled by type next to the stats panel. Click the picture to open the live app.</figcaption>
+</figure>
+
+*1. A shapefile writer of its own*: the app writes the .shp, .shx and .dbf bytes itself, with multipart lines for trails the boundary cuts in two, UTF-8 attributes capped at 254 bytes without splitting a character, and 10-character field names made unique. Each zip also gets .prj and .cpg files and a README with the license and the full field names. Tests read the output back with shpjs.
+
+*2. Clipping at the property line*: Overpass gets the boundary simplified to 200 vertices and grown outward by the simplification tolerance, so no trail near the edge is missed. The app then cuts each trail at the exact boundary and recomputes its length, so totals count only what's inside.
+
+*3. A busy public server*: the Overpass API runs on volunteer servers and searches can take 30 to 60 seconds at peak times. The app sends one request at a time, makes up to three attempts with waits of 2 and 4 seconds, honors Retry-After and can be cancelled at any point, including between attempts. A newer search or a changed area cancels the old one, and a late result for a replaced area is dropped. The basemap has a fallback too: if the ArcGIS key is missing or rejected, the map switches to OpenStreetMap tiles and says so.
+
+*4. One list behind the map, stats and downloads*: all app state lives in one React reducer. The filtered trail list is computed once and passed to the map, the charts and the download section, so a filter change updates all three at once. The ArcGIS map only draws that state and never keeps any of its own.
+
+*5. More than color*: the trail colors come from the Okabe-Ito palette, checked for color vision deficiency, and each trail type also has its own dash pattern. Drawing needs a pointer, so keyboard users can set the area by uploading a file and reach each named trail through a list under the charts.
+
+**What it can't tell you:** OpenStreetMap completeness varies. Some trails are missing, some mapped paths are informal or closed, and tags like surface and access are often blank, so the results are a starting inventory to check on the ground. Lengths are computed on a sphere, within about half a percent of an ellipsoidal calculation: close enough for trail planning, not survey grade.
+
+---
+
 ## Conservation Network Map: Maine {#conservation-network}
 
 **I built an interactive map of Maine's conservation organizations: where they hold land, how big they are, and how they connect to each other, to funders and to federal, state and tribal governments.** Every link on the map is a public record, and every record links back to its source. It covers organizations and public bodies only. No person names are collected or shown.
@@ -199,6 +239,47 @@ The map outlines that newer land, and each organization's panel says whether its
   </div>
   <button class="carousel-btn right" onclick="scrollCarousel('carousel3', 1)">&#10095;</button>
 </div>
+
+---
+
+## chm-3dep: canopy height from USGS 3DEP lidar {#canopy-height}
+
+**I wrote chm-3dep, a Python command-line tool that turns a boundary file into a 1 m canopy height map and a forest structure summary from free USGS 3DEP lidar.** I ran it on the Smithsonian Conservation Biology Institute (SCBI) in Front Royal, Virginia, and compared the result with the global canopy height maps from Meta and WRI and from ETH Zurich. At this site, Meta's newest map reads 9 m short in the tallest forest and ETH's reads 13 to 15 m too tall over fields and young stands.
+
+**Live map:** [ahotimski00.github.io/chm-3dep](https://ahotimski00.github.io/chm-3dep/) · **Code:** [github.com/ahotimski00/chm-3dep](https://github.com/ahotimski00/chm-3dep) (MIT)
+
+<figure>
+  <a href="https://ahotimski00.github.io/chm-3dep/"><img src="/assets/img/chm_3dep_scbi_canopy_height.png" alt="Open the live chm-3dep map. Canopy height map of the Smithsonian Conservation Biology Institute: the property outline filled with 1 m lidar heights, pale in open fields and pasture and dark green in forest over 35 m, with a 1 km scale bar and a 0 to 45 m color bar"></a>
+  <figcaption>Canopy height at SCBI from the December 2020 survey, in 1 m cells. Pale areas are fields and pasture, and the darkest green is forest over 35 m. Click the picture to open the live map.</figcaption>
+</figure>
+
+**Stack:** Python · PDAL · rasterio · geopandas · scikit-image · pystac · OpenLayers · pytest
+
+**Results at SCBI:**
+- **1,239 ha** mapped from 73 million lidar points (5.9 per m²) in about 25 minutes on an 8-core laptop
+- 60% canopy cover, counting 1 m cells taller than 2 m, and a 95th percentile height of 34.4 m
+- About 95,000 tree tops with crown outlines, plus height and cover statistics for every hectare
+- 38 ha of new canopy and 35 ha of canopy loss between the 2011 and 2020 surveys. New canopy is mostly old fields filling in, and loss follows clearings and forest edges.
+
+**Checking the global maps:** I sampled 2,000 random 10 m blocks and compared each product with the 95th percentile of the lidar heights in the block, the fair scale for maps made from satellite imagery.
+- Meta/WRI canopy height v2 reads 4.3 m short on average (r = 0.94). It's close where vegetation is under 5 m but 9.1 m short in stands 25 m and taller. Once crowns close, satellite imagery has little texture or shadow left to measure height from.
+- ETH Global Canopy Height 2020 reads 8.5 m too tall on average, and 13 to 15 m too tall over fields and young stands, but is close to the lidar in stands 25 m and taller. Its 10 m pixels, trained on 25 m footprints from NASA's GEDI space lidar, spread forest height into open ground nearby.
+
+**Sources:** USGS 3DEP lidar from 2020 and 2011 (public domain), the SCBI outline from PAD-US, FEMA's USA Structures building footprints, and the Meta/WRI and ETH canopy height maps (CC BY 4.0). All of it is public.
+
+**The web map:** a static OpenLayers page that reads the canopy height and change Cloud-Optimized GeoTIFFs directly, with no tile server. `chm stac` also writes a STAC catalog describing every output file, with flight dates and projection.
+
+*1. Download only what's under the boundary*: 3DEP point clouds sit on AWS as Entwine Point Tiles, an octree of small compressed files. chm-3dep copies only the nodes under the boundary. The octree index lists every node's point count, so the tool knows the download size before any points move and stops above 2 GB unless told otherwise. The SCBI download was 1.0 GB.
+
+*2. Height above the ground under each point*: instead of subtracting a ground raster from a surface raster, PDAL measures each point's height above a triangle mesh of nearby ground points. On slopes, that avoids the error from a cell's tallest point sitting uphill of where its ground value was taken. Tiles overlap by 20 m, so the mesh sees ground on both sides of every seam.
+
+*3. Filling pits without rounding off gaps*: a cell reads too low when the laser slips between branches. A cell more than 2 m below all but two of its eight neighbors takes their median (6% of cells at SCBI). Requiring nearly all the neighbors to be taller keeps the corners of real canopy gaps, which a plain median filter would round off.
+
+*4. Buildings aren't trees*: this survey doesn't classify buildings, so they're set to 0 m using FEMA's footprints. The NEON research tower at SCBI needed its own mask, after it showed up as a 52 m tree.
+
+*5. Tests on real points*: 47 tests run in about 15 seconds. Two of them build a 200 m square of real 3DEP points stored in the repo, once as a single tile and once split into four, to check that tile seams don't show.
+
+**What it can't tell you:** The 2020 survey was flown in winter with the leaves off, so more pulses reach the ground and canopy cover reads low. Meta's maps show 70 to 71% cover against the lidar's 60%, and part of that gap is the missing leaves. The lidar (2020) and Meta's imagery (2018) are two years apart. Tree tops are canopy trees seen from above, not checked against field plots. The sparser 2011 survey biases change toward growth, so change is mapped on 5 m cells with a 200 m² minimum patch.
 
 ---
 
