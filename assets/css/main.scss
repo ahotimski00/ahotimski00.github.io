@@ -584,4 +584,67 @@ pre code {
   figcaption {
     margin-top: 0.6rem;
   }
+
+  // GIF-style playback: no browser controls, only a small corner button
+  // that shows on hover or keyboard focus, and stays visible when paused.
+  .demo-video__frame {
+    position: relative;
+  }
+
+  .demo-video__toggle {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(28,28,28,0.62);
+    color: #fff;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+
+    svg {
+      width: 0.9rem;
+      height: 0.9rem;
+      fill: currentColor;
+    }
+
+    &:hover {
+      background: rgba(28,28,28,0.8);
+    }
+
+    &:focus-visible {
+      opacity: 1;
+      outline: 2px solid $purple;
+      outline-offset: 2px;
+    }
+  }
+
+  .demo-video__icon-play {
+    display: none;
+  }
+
+  .demo-video__frame:hover .demo-video__toggle,
+  .demo-video__frame.is-paused .demo-video__toggle {
+    opacity: 1;
+  }
+
+  .demo-video__frame.is-paused {
+    .demo-video__icon-pause { display: none; }
+    .demo-video__icon-play { display: block; }
+  }
+
+  // Touch screens have no hover, so keep the button faintly visible there.
+  @media (hover: none) {
+    .demo-video__toggle {
+      opacity: 0.75;
+    }
+  }
 }

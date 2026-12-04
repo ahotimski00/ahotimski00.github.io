@@ -17,10 +17,39 @@ Open-source libraries and interactive demos that stand on their own outside the 
 **cogsieve is a Python library for screening parcels and other polygons by how much of their area falls in a given raster class.** It reads only the pixels it needs from remote Cloud-Optimized GeoTIFFs, so it never downloads a full scene. I built demos on public data for solar siting, tree equity and wildfire risk.
 
 <figure class="demo-video" markdown="0">
-  <video width="1280" height="848" poster="/assets/video/cogsieve_demo_poster.png" autoplay muted loop playsinline controls preload="auto" aria-label="Screen recording of the cogsieve demo: zooming into candidate solar parcels in San Diego County, moving the land cover and slope thresholds, then opening the wildfire and tree equity tabs">
-    <source src="/assets/video/cogsieve_demo.mp4" type="video/mp4">
-    <a href="https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/">Open the live demo</a>
-  </video>
+  <div class="demo-video__frame">
+    <video width="1280" height="848" poster="/assets/video/cogsieve_demo_poster.png" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the cogsieve demo: zooming into candidate solar parcels in San Diego County, moving the land cover and slope thresholds, then opening the wildfire and tree equity tabs">
+      <source src="/assets/video/cogsieve_demo.mp4" type="video/mp4">
+      <a href="https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/">Open the live demo</a>
+    </video>
+    <button type="button" class="demo-video__toggle" aria-label="Pause the demo video" aria-pressed="false">
+      <svg class="demo-video__icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+      <svg class="demo-video__icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.5.86l9-5.5a1 1 0 0 0 0-1.72l-9-5.5A1 1 0 0 0 4 2.5z"/></svg>
+    </button>
+  </div>
+  <script>
+  (function () {
+    var frame = document.currentScript.previousElementSibling;
+    var video = frame.querySelector('video');
+    var button = frame.querySelector('.demo-video__toggle');
+    function sync() {
+      var paused = video.paused;
+      frame.classList.toggle('is-paused', paused);
+      button.setAttribute('aria-pressed', String(paused));
+      button.setAttribute('aria-label', paused ? 'Play the demo video' : 'Pause the demo video');
+    }
+    button.addEventListener('click', function () {
+      if (video.paused) { video.play(); } else { video.pause(); }
+    });
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+    sync();
+  })();
+  </script>
   <figcaption>Recorded walkthrough, 35 seconds. I zoom into candidate solar parcels near Otay Mesa, then move the land cover and slope thresholds, and the funnel counts and map update with each move. The wildfire and tree equity tabs follow.</figcaption>
 </figure>
 
