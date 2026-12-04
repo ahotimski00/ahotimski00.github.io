@@ -110,6 +110,14 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 {% comment %}TODO(Al): add the repository link (github.com/ahotimski00/conservation-network-map, MIT) once the repo is public.{% endcomment %}
 {% comment %}TODO(Al): add a "Live demo" link here and on the home card once the GitHub Pages build is deployed.{% endcomment %}
 
+<figure class="demo-video" markdown="0">
+  <video width="1920" height="1080" poster="/assets/video/conservation_network_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of the Conservation Network Map with captions: searching for an organization, opening its side panel and ego view, replaying links and land by year, the federal money Sankey, the data-sharing panel, the sortable table and the About the data sources">
+    <source src="/assets/video/conservation_network_demo.mp4" type="video/mp4">
+    <a href="/assets/video/conservation_network_demo.mp4">Download the walkthrough video</a>
+  </video>
+  <figcaption>Captioned walkthrough, 74 seconds: search, the side panel and ego view, year replay, federal money, data sharing, the table and the sources.</figcaption>
+</figure>
+
 **Stack:** TypeScript · Vite · sigma.js · graphology · MapLibre GL JS · d3-sankey · Python · httpx · polars · geopandas · rapidfuzz · networkx · pytest
 
 **What's in it (December 2026 build):**
@@ -179,6 +187,41 @@ The map outlines that newer land, and each organization's panel says whether its
   </div>
   <button class="carousel-btn right" onclick="scrollCarousel('carousel3', 1)">&#10095;</button>
 </div>
+
+---
+
+## Restoration Site Explorer {#restoration-sites}
+
+**I built an interactive ArcGIS map of 7,247 candidate ecological restoration sites in New Jersey, scored from 2024 NLCD land cover and tagged with PAD-US protection status.** Each site is a hexagon of about 74 ha where converted land sits next to forest or wetland. The filters, map and charts update together, and every site comes with a plain-English summary of why it was flagged.
+
+**Live demo:** [ahotimski00.github.io/restoration-site-explorer](https://ahotimski00.github.io/restoration-site-explorer/) · **Code:** [github.com/ahotimski00/restoration-site-explorer](https://github.com/ahotimski00/restoration-site-explorer) (MIT)
+
+{% comment %}TODO(Al): add the screenshot or demo GIF here once docs/screenshot.png and docs/demo.gif exist in the restoration-site-explorer repo.{% endcomment %}
+
+**Stack:** React · TypeScript · ArcGIS Maps SDK for JavaScript · Chart.js · Python · H3 · cogsieve
+
+**What's in it:**
+- **7,247 candidate sites** out of 27,389 H3 hexagons covering the state, each colored by a 0-100 restoration opportunity score
+- Filters for score, minimum converted area, PAD-US GAP protection status and main converted land type
+- A details panel with each site's land cover breakdown, protection status and a short "why this site" summary built from its attributes
+
+**Sources:** USGS Annual NLCD 2024 land cover (30 m Cloud-Optimized GeoTIFF), PAD-US 4.1 for New Jersey and the 2024 Census boundary files. All of it is public.
+
+**The pipeline:** Python grids New Jersey into H3 resolution-8 hexagons, with areas computed in an equal-area projection (EPSG:5070). It reads the state's piece of the national NLCD raster from the cloud in one windowed read, about 15 seconds, instead of one request per hexagon. [cogsieve](/tools/#cogsieve) then gives each hexagon its exact share of every land cover class, counting partial pixels by area.
+
+**Scoring:** A hexagon becomes a site if at least 25% of it is converted land (cropland, pasture, barren ground or developed open space), no more than 40% is developed, and forest or wetland covers at least 15% of it or 25% of its six neighbors. The score weights the converted share (0.45), the forest and wetland share of the neighbors (0.40) and the wetland share of the hexagon and its neighbors (0.15), rescaled to 0-100. More land to restore, a better connection to existing habitat and signs of wet soils all raise it.
+
+**The web app:** a static Vite, React and strict TypeScript site with no backend.
+
+*1. Map and charts that agree*: the map filters with an SQL where clause on the client, and the charts filter with a TypeScript function. A test evaluates the generated SQL and checks that both pick the same sites across filter combinations.
+
+*2. React owns the state*: the ArcGIS map view is created once and treated as a view of React state. Filters, highlights and zooms go down into the map, and clicks come back up as events. The 4.3 MB of site data downloads once and is shared by the map and the charts.
+
+*3. Keyboard and screen reader access*: hexagons drawn on a canvas can't take keyboard focus, so a Top sites list is the keyboard path to selecting one. Each chart has a text description of its values, the filtered count is announced to screen readers, and zoom animation is skipped when reduced motion is set.
+
+*4. A slot for an assistant*: a collapsed "Ask the assistant" panel sits on a typed interface. An assistant would see the current filters, the selected site and the visible sites, and could act only through typed actions (set filters, select a site) that the app checks and tests. Nothing is connected yet and no model is called.
+
+**What the score can't show:** Land cover is not land condition. "Converted" says nothing about soils, hydrology or whether a farm is in use. Ownership, cost and feasibility aren't included, hexagons aren't project boundaries, and the weights are a judgment call, not fit to restoration outcomes. GAP 4 protection includes farmland easements that block development but don't protect habitat.
 
 ---
 
