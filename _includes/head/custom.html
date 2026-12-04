@@ -1,3 +1,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  // Section links (table of contents and in-page links) scroll so the heading
+  // clears the pinned menu bar. The theme's own smooth scroll uses a fixed
+  // 20px offset; native scrolling honors scroll-padding-top in main.scss.
+  window.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('.toc a[href^="#"], .page__content a[href^="#"]');
+    if (!link || link.hash.length < 2) return;
+    var target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    history.pushState(null, '', link.hash);
+  }, true);
+</script>
