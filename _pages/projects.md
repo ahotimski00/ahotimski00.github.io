@@ -121,6 +121,14 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 **Live demo:** [ahotimski00.github.io/trail-extractor](https://ahotimski00.github.io/trail-extractor/) · **Code:** [github.com/ahotimski00/trail-extractor](https://github.com/ahotimski00/trail-extractor) (MIT)
 
+<figure class="demo-video" markdown="0">
+  <video width="1920" height="1080" poster="/assets/video/trail_extractor_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of Trail Extractor with captions: uploading the Acadia National Park boundary, the trail search sped up, the trail statistics, hiding bridleways with a filter, opening Beehive Trail from the named-trail list, and the download buttons">
+    <source src="/assets/video/trail_extractor_demo.mp4" type="video/mp4">
+    <a href="/assets/video/trail_extractor_demo.mp4">Download the walkthrough video</a>
+  </video>
+  <figcaption>Captioned walkthrough, 41 seconds: uploading a boundary, the search, the statistics, a filter, one trail's details and the downloads.</figcaption>
+</figure>
+
 **Stack:** React · TypeScript · ArcGIS Maps SDK for JavaScript · Calcite · Turf · Chart.js · shpjs · proj4 · JSZip · Vitest
 
 **What's in it:**
