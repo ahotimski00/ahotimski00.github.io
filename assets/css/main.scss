@@ -731,3 +731,17 @@ pre code {
     }
   }
 }
+
+// ── Left profile column (all pages): narrower contents, so there's clear
+// space between it and the main text. The main text doesn't move.
+@media (min-width: 64em) {
+  .sidebar {
+    padding-right: 1rem;
+  }
+}
+
+@media (min-width: 80em) {
+  .sidebar {
+    padding-right: 2rem;
+  }
+}
