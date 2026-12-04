@@ -196,7 +196,10 @@ The map outlines that newer land, and each organization's panel says whether its
 
 **Live demo:** [ahotimski00.github.io/restoration-site-explorer](https://ahotimski00.github.io/restoration-site-explorer/) · **Code:** [github.com/ahotimski00/restoration-site-explorer](https://github.com/ahotimski00/restoration-site-explorer) (MIT)
 
-{% comment %}TODO(Al): add the screenshot or demo GIF here once docs/screenshot.png and docs/demo.gif exist in the restoration-site-explorer repo.{% endcomment %}
+<figure>
+  <img src="/assets/img/restoration_site_explorer.png" alt="Restoration Site Explorer: New Jersey covered in green hexagons shaded by restoration opportunity score, with a sidebar of filters for score, converted area, protection status and converted land type, and a score legend">
+  <figcaption>All 7,247 sites with the filters open. Darker green means a higher restoration opportunity score.</figcaption>
+</figure>
 
 **Stack:** React · TypeScript · ArcGIS Maps SDK for JavaScript · Chart.js · Python · H3 · cogsieve
 
