@@ -54,21 +54,6 @@ Outside of work I enjoy painting with watercolors, reading, and teaching friends
 ## Projects
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb project-row__thumb--diagram process-diagram" markdown="0"><a href="/projects/#ai-assisted-gis" tabindex="-1" aria-hidden="true">{% include diagrams/ai-assisted-gis.svg %}</a></div>
-<div class="project-row__body" markdown="1">
-
-### [Agentic GIS pipeline](/projects/#ai-assisted-gis)
-
-I built an agentic GIS pipeline at The Conservation Fund. Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each one into steps, pulls data from ArcGIS Online, Salesforce and the web, and produces branded maps, analyses and web maps from templates. A deterministic Python tool layer I wrote does the spatial work, so the outputs are consistent and checkable. Non-coding GIS staff can use it too.
-**Turnaround went from months to about a day.**
-`Python` `ArcPy` `ArcGIS Online` `Claude Code` `Salesforce`
-
-</div>
-</div>
-
----
-
-<div class="project-row" markdown="1">
 <div class="project-row__thumb" markdown="0"><a href="/projects/#farm-parcel" tabindex="-1" aria-hidden="true"><img src="/assets/img/wff_arcgis_screenshot.png" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
@@ -84,14 +69,14 @@ I built an ArcGIS Pro Python pipeline that screened 1,462,204 parcels of 20-300 
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb project-row__thumb--diagram process-diagram" markdown="0"><a href="/projects/#salesforce-sync" tabindex="-1" aria-hidden="true">{% include diagrams/salesforce-sync.svg %}</a></div>
+<div class="project-row__thumb" markdown="0"><a href="/tools/#cogsieve" tabindex="-1" aria-hidden="true"><img src="/assets/video/cogsieve_demo_poster.png" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
-### [Salesforce → ArcGIS Online sync](/projects/#salesforce-sync)
+### [cogsieve](/tools/#cogsieve)
 
-I built a scheduled one-way sync, in-house, that updates our project layers in ArcGIS Online from project records in Salesforce. It only reads from Salesforce, can't delete map features and sends proposed matches to a person for review.
-**Moving to production.**
-`Salesforce` `ArcGIS Online` `Data sync` `Testing`
+I wrote cogsieve to find which parcels are mostly forested, buildable or high-risk without downloading whole raster scenes. It reads only the pixels it needs from rasters stored in the cloud and measures each parcel's exact coverage, so a county's parcels can go through several screens in seconds. The demos run on public data for solar siting, tree equity and wildfire risk.
+**Open source (MIT) and 30x faster than rasterstats, the usual pure-Python tool, in my benchmark.** [Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) (may take a minute to wake up) · [GitHub](https://github.com/ahotimski00/cogsieve)
+`Python` `rasterio` `geopandas` `exactextract` `COG` `Streamlit`
 
 </div>
 </div>
@@ -99,29 +84,14 @@ I built a scheduled one-way sync, in-house, that updates our project layers in A
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb project-row__thumb--diagram process-diagram" markdown="0"><a href="/projects/#habitat-credits" tabindex="-1" aria-hidden="true">{% include diagrams/habitat-credits.svg %}</a></div>
+<div class="project-row__thumb project-row__thumb--diagram process-diagram" markdown="0"><a href="/projects/#ai-assisted-gis" tabindex="-1" aria-hidden="true">{% include diagrams/ai-assisted-gis.svg %}</a></div>
 <div class="project-row__body" markdown="1">
 
-### [Habitat mitigation credit estimator](/projects/#habitat-credits)
+### [Agentic GIS pipeline](/projects/#ai-assisted-gis)
 
-I built an ArcGIS Pro toolbox that Conservation Fund staff use to estimate the mitigation credits a potential project could generate. It classifies every acre of the property into a crediting type: habitat interior takes priority, followed by edge zones and then distance from habitat. The tool also handles protected-land seams and writes a gap report each run.
-**It saves an estimated 108 staff hours a year.**
-`ArcGIS Pro` `Geoprocessing`
-
-</div>
-</div>
-
----
-
-<div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#conservation-network" tabindex="-1" aria-hidden="true"><img src="/assets/img/conservation_network_overview.png" alt="" loading="lazy"></a></div>
-<div class="project-row__body" markdown="1">
-
-### [Conservation Network Map: Maine](/projects/#conservation-network)
-
-I built an interactive map of how Maine's conservation organizations connect to each other, to funders and to governments, using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests and matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Organizations only, no person names.
-**476 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% to 99.0% name-matching precision on held-out and hand-labeled checks.** {% comment %}TODO(Al): add "Open source (MIT)" and the GitHub link once the repo is public.{% endcomment %}
-`TypeScript` `MapLibre` `sigma.js` `D3` `Python` `Entity Resolution`
+I built an agentic GIS pipeline at The Conservation Fund. Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each one into steps, pulls data from ArcGIS Online, Salesforce and the web, and produces branded maps, analyses and web maps from templates. A deterministic Python tool layer I wrote does the spatial work, so the outputs are consistent and checkable. Non-coding GIS staff can use it too.
+**Turnaround went from months to about a day.**
+`Python` `ArcPy` `ArcGIS Online` `Claude Code` `Salesforce`
 
 </div>
 </div>
@@ -144,14 +114,14 @@ I built an interactive ArcGIS map of 7,247 candidate ecological restoration site
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/tools/#cogsieve" tabindex="-1" aria-hidden="true"><img src="/assets/video/cogsieve_demo_poster.png" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#conservation-network" tabindex="-1" aria-hidden="true"><img src="/assets/img/conservation_network_overview.png" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
-### [cogsieve](/tools/#cogsieve)
+### [Conservation Network Map: Maine](/projects/#conservation-network)
 
-I wrote cogsieve to find which parcels are mostly forested, buildable or high-risk without downloading whole raster scenes. It reads only the pixels it needs from rasters stored in the cloud and measures each parcel's exact coverage, so a county's parcels can go through several screens in seconds. The demos run on public data for solar siting, tree equity and wildfire risk.
-**Open source (MIT) and 30x faster than rasterstats, the usual pure-Python tool, in my benchmark.** [Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) (may take a minute to wake up) · [GitHub](https://github.com/ahotimski00/cogsieve)
-`Python` `rasterio` `geopandas` `exactextract` `COG` `Streamlit`
+I built an interactive map of how Maine's conservation organizations connect to each other, to funders and to governments, using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests and matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Organizations only, no person names.
+**476 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% to 99.0% name-matching precision on held-out and hand-labeled checks.** {% comment %}TODO(Al): add "Open source (MIT)" and the GitHub link once the repo is public.{% endcomment %}
+`TypeScript` `MapLibre` `sigma.js` `D3` `Python` `Entity Resolution`
 
 </div>
 </div>
@@ -182,6 +152,36 @@ An open-source library that reconciles messy county parcel owner names into thei
 An automated pipeline that resolves LLC ownership structures in county parcel records and detects ownership and boundary changes between time-stamped snapshots using spatial overlay analysis and symmetric difference.
 **93% reduction in manual QA review. Longitudinal ownership intelligence across the Southeast U.S.**
 `Python` `SQL` `Data Harmonization` `Relational DB` `Spatial Overlay` `ReGrid`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
+<div class="project-row__thumb project-row__thumb--diagram process-diagram" markdown="0"><a href="/projects/#salesforce-sync" tabindex="-1" aria-hidden="true">{% include diagrams/salesforce-sync.svg %}</a></div>
+<div class="project-row__body" markdown="1">
+
+### [Salesforce → ArcGIS Online sync](/projects/#salesforce-sync)
+
+I built a scheduled one-way sync, in-house, that updates our project layers in ArcGIS Online from project records in Salesforce. It only reads from Salesforce, can't delete map features and sends proposed matches to a person for review.
+**Moving to production.**
+`Salesforce` `ArcGIS Online` `Data sync` `Testing`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
+{% comment %}Thumbnail removed for now: diagrams/habitat-credits.svg. Re-add once the project write-up is expanded.{% endcomment %}
+<div class="project-row__body" markdown="1">
+
+### [Habitat mitigation credit estimator](/projects/#habitat-credits)
+
+I built an ArcGIS Pro toolbox that Conservation Fund staff use to estimate the mitigation credits a potential project could generate. It classifies every acre of the property into a crediting type: habitat interior takes priority, followed by edge zones and then distance from habitat. The tool also handles protected-land seams and writes a gap report each run.
+**It saves an estimated 108 staff hours a year.**
+`ArcGIS Pro` `Geoprocessing`
 
 </div>
 </div>
