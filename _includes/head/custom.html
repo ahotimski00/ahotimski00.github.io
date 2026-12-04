@@ -16,4 +16,24 @@
     target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     history.pushState(null, '', link.hash);
   }, true);
+
+  // Pages with the toc-left class: on wide screens, move the contents box
+  // under the profile in the left column (styles in main.scss); move it back
+  // on narrow screens, where the theme shows it above the text.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!document.body.classList.contains('toc-left')) return;
+    var toc = document.querySelector('.page__content .sidebar__right');
+    var left = document.querySelector('.sidebar.sticky, .sidebar');
+    if (!toc || !left) return;
+    var home = document.createComment('toc home');
+    toc.parentNode.insertBefore(home, toc);
+    var wide = window.matchMedia('(min-width: 64em)');
+    function place() {
+      if (wide.matches) { left.appendChild(toc); }
+      else { home.parentNode.insertBefore(toc, home.nextSibling); }
+    }
+    place();
+    if (wide.addEventListener) { wide.addEventListener('change', place); }
+    else { wide.addListener(place); }
+  });
 </script>

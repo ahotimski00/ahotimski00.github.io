@@ -7,6 +7,7 @@ toc: true
 toc_sticky: true
 toc_label: "Projects"
 toc_icon: "map"
+classes: toc-left
 ---
 
 ## Screening 1.4 million parcels for USDA farmland easements {#farm-parcel}

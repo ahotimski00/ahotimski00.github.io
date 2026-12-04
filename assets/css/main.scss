@@ -673,3 +673,46 @@ pre code {
     }
   }
 }
+
+// ── Projects page (body class toc-left): the contents box moves under the
+// profile in the left column (see _includes/head/custom.html), the text
+// takes over the freed right column, and pictures, carousels and videos
+// keep the width they had before.
+@media (min-width: 64em) {
+  .toc-left .page {
+    padding-right: 0;
+  }
+
+  .toc-left .page__content {
+    > figure,
+    > .carousel-wrapper,
+    > p > img,
+    > p > a > img {
+      max-width: calc(100% - 200px);
+    }
+  }
+
+  .toc-left .sidebar.sticky {
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+
+  .toc-left .sidebar .sidebar__right {
+    position: static;
+    float: none;
+    width: auto;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+}
+
+@media (min-width: 80em) {
+  .toc-left .page__content {
+    > figure,
+    > .carousel-wrapper,
+    > p > img,
+    > p > a > img {
+      max-width: calc(100% - 300px);
+    }
+  }
+}
