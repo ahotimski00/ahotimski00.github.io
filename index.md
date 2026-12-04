@@ -114,6 +114,21 @@ I built an ArcGIS Pro toolbox that Conservation Fund staff use to estimate the m
 ---
 
 <div class="project-row" markdown="1">
+<div class="project-row__thumb" markdown="0"><a href="/projects/#conservation-network" tabindex="-1" aria-hidden="true"><img src="/assets/img/conservation_network_overview.png" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
+
+### [Conservation Network Map: Maine](/projects/#conservation-network)
+
+I built an interactive map of how Maine's conservation organizations connect to each other, to funders and to governments, using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests and matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Organizations only, no person names.
+**476 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% to 99.0% name-matching precision on held-out and hand-labeled checks.** {% comment %}TODO(Al): add "Open source (MIT)" and the GitHub link once the repo is public.{% endcomment %}
+`TypeScript` `MapLibre` `sigma.js` `D3` `Python` `Entity Resolution`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
 <div class="project-row__thumb" markdown="0"><a href="/tools/#cogsieve" tabindex="-1" aria-hidden="true"><img src="/assets/video/cogsieve_demo_poster.png" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
