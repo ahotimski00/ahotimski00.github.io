@@ -103,6 +103,85 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 ---
 
+## Conservation Network Map: Maine {#conservation-network}
+
+**I built an interactive map of Maine's conservation organizations: where they hold land, how big they are, and how they connect to each other, to funders and to federal, state and tribal governments.** Every link on the map is a public record, and every record links back to its source. It covers organizations and public bodies only. No person names are collected or shown.
+
+{% comment %}TODO(Al): add the repository link (github.com/ahotimski00/conservation-network-map, MIT) once the repo is public.{% endcomment %}
+{% comment %}TODO(Al): add a "Live demo" link here and on the home card once the GitHub Pages build is deployed.{% endcomment %}
+
+**Stack:** TypeScript · Vite · sigma.js · graphology · MapLibre GL JS · d3-sankey · Python · httpx · polars · geopandas · rapidfuzz · networkx · pytest
+
+**What's in it (December 2026 build):**
+- **476 organizations and public bodies**, with **3,969 evidence records** behind **1,099 collaboration links**
+- **12,851 conserved parcels** from the state's Maine Conserved Lands layer
+- **$581M in federal conservation awards** (FY2015 to FY2026) and **1,851 itemized grants** from IRS filings (tax years 2018 to 2025)
+
+**Sources:** IRS Form 990 e-file XML and the IRS Business Master File, USAspending.gov awards and subawards, Maine Conserved Lands, PAD-US 4.1, and the Maine Land Trust Network and Land Trust Accreditation Commission directories. All of it is public.
+
+**The web app:** a static Vite and TypeScript site with no backend.
+
+*1. Linked network and map*: a force-directed sigma.js network sits beside a MapLibre parcel map. Clicking an organization lights up its partners in the graph and its land on the map, and the side panel lists every link with its source record. Node color is sector, node area is annual budget and line width is dollars or number of records.
+
+*2. Ego view and year slider*: the ego view puts one organization in the center with its direct partners on a ring. The year slider filters links and parcels by year, or steps through the years with Play.
+
+*3. Federal money*: a d3 Sankey follows prime awards from agency to program to recipient to place of performance. It uses prime awards only, so subaward dollars are never counted twice.
+
+*4. Accessible tables*: every organization and every link is also in sortable, filterable tables that work from the keyboard, with CSV download, so none of the data is locked inside a canvas. The page has a skip link and a screen-reader live region, follows the system dark mode and reduced-motion settings, and keeps the selection in the URL so a view can be shared as a link.
+
+**Reading IRS filings without downloading them:** The IRS publishes 990 XML only in monthly zips of 70 MB to 3.7 GB. The pipeline reads each zip's central directory once through HTTP range requests (asking the server for only part of a file), then fetches single filings. Pulling 1,869 returns costs a few hundred MB of index files plus small reads, instead of tens of gigabytes. It also handles Deflate64-compressed members and batches split across sibling archives.
+
+**Entity resolution:** Federal awards and parcel records carry no EIN (the IRS tax ID), so the pipeline matches their names against the national IRS Business Master File. It normalizes names, pulls candidates from an inverted index by their rarest word, and scores them with rarity-weighted token overlap, rapidfuzz similarity and location agreement. Generic words count for little, so "Kennebunk Land Trust" never matches "Kittery Land Trust". Scores fall into auto-accept, review and reject bands, and only auto-accepted and hand-reviewed matches reach the map.
+
+| Check | Precision at the auto-accept threshold |
+|---|---|
+| 1,902 Schedule I recipients whose EIN the filer reported (EIN hidden, matched by name and address) | 97.4% (84.6% coverage) |
+| Same, matched with only a state hint, like parcel holders | 97.7% |
+| Same, conservation organizations only | 98.2% |
+| Hand-labeled sample of auto-accepted name-only matches (parcels, PAD-US, USAspending, directories) | 97 of 98 decided (99.0%) |
+| Hand-labeled sample of review-band matches | 15 of 22 (68%), so that band stays off the map until reviewed |
+
+Most of the remaining misses in the automatic check are filer mistakes, such as a transposed EIN on the return, or several IRS entities sharing one name.
+
+**Data-sharing finding:** PAD-US 4.1, the national protected-areas inventory, records which shared dataset each of its records came from. In Maine the largest contributors are TNC Secured Areas (4,702 records), Maine Conserved Lands (4,404 records, from a 2021 snapshot) and the National Conservation Easement Database (2,707 records, some dating back to 2011). Comparing PAD-US with the current state layer shows:
+- **498 parcels (about 174,500 acres) acquired since 2022** are in the state layer but likely not yet in PAD-US. 422 of them are held by nonprofits.
+- **14 of 96 organizations** that hold land in the state layer aren't named as a holder anywhere in PAD-US (about 14,000 acres, from a name-level comparison).
+
+The map outlines that newer land, and each organization's panel says whether its newer land is likely missing from the national inventory.
+
+**Network analysis:** networkx computes degree, betweenness and Louvain clusters (with a fixed seed) on the collaboration links. A bridge score, betweenness times the number of other clusters among an organization's partners, picks out the organizations that tie clusters together. Coalition listings and dataset links are drawn but kept out of the metrics, so a directory doesn't show up as a hub.
+
+**What the records can't show:** Most partnerships never appear in a filing or dataset. 176 of 287 core Maine conservation organizations have no recorded link, and 120 of those file only a 990-N postcard with no financial data. The app labels them "no recorded link", which means no public record, not no relationship. An About panel gives each source's as-of date, the matching precision and the known gaps.
+
+**Privacy:** The 990 parser reads an allow-list of XML elements and never touches officer, compensation or individual-grant sections. Grants to individuals are dropped, and holder names that look like a person's are never matched, stored or logged.
+
+**Optional text extraction:** A separate command, outside the default build and off unless someone supplies an API key, sends listed public web pages to the Anthropic API and gets back partner organizations as structured output. A link is kept only if its supporting quote appears word for word in the page. These links show on the map as "from text, unverified" until a person accepts or rejects each one.
+
+<div class="carousel-wrapper">
+  <button class="carousel-btn left" onclick="scrollCarousel('carousel3', -1)">&#10094;</button>
+  <div class="carousel" id="carousel3">
+    <figure>
+      <img src="/assets/img/conservation_network_overview.png" alt="Conservation Network Map overview: a force-directed network of Maine conservation organizations colored by sector, beside a map of Maine with conserved parcels shaded by holder type, and a summary panel listing the most connected organizations and the bridges between clusters">
+      <figcaption>The default view: the network on the left, conserved parcels on the map, and the most connected organizations and bridges in the summary panel.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/img/conservation_network_selected_org.png" alt="Maine Coast Heritage Trust selected: its partners are highlighted in the network with links drawn to each one, its parcels are outlined on the map, and the side panel shows its budget, mapped acres and a list of grants with links to the IRS Schedule I records">
+      <figcaption>Selecting an organization highlights its partners and its land. Each link in the side panel cites its source record.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/img/conservation_network_federal_money.png" alt="Sankey diagram of federal conservation awards in Maine flowing from agencies such as NOAA, U.S. Fish and Wildlife Service and USDA Forest Service, through programs, to recipient organizations and place of performance">
+      <figcaption>Federal money: prime awards from agency to program to recipient to place of performance.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/img/conservation_network_data_sharing.png" alt="Data sharing panel listing the datasets that feed PAD-US in Maine with record counts and source years, next to a map where parcels conserved since 2022 and likely missing from PAD-US are outlined, and a list of the holders with the most such parcels">
+      <figcaption>Data sharing: which datasets feed PAD-US in Maine, and the land conserved since 2022 that likely hasn't reached it yet.</figcaption>
+    </figure>
+  </div>
+  <button class="carousel-btn right" onclick="scrollCarousel('carousel3', 1)">&#10095;</button>
+</div>
+
+---
+
 ## Land ownership and boundary change detection {#land-ownership}
 
 **Tools:** Python (arcpy) · ArcGIS Pro · Relational Database · ReGrid · Data Harmonization
