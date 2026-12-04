@@ -114,6 +114,21 @@ I built an interactive ArcGIS map of 7,247 candidate ecological restoration site
 ---
 
 <div class="project-row" markdown="1">
+<div class="project-row__thumb" markdown="0"><a href="/projects/#trail-extractor" tabindex="-1" aria-hidden="true"><img src="/assets/img/trail_extractor.png" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
+
+### [Trail Extractor](/projects/#trail-extractor)
+
+I built a web map that finds every OpenStreetMap trail inside a property boundary, for land trust and conservation staff planning trail access. It takes a drawn area, a zipped shapefile or GeoJSON, queries the Overpass API, clips the trails to the exact boundary and maps them with filters and length charts. Downloads come as GeoJSON, a shapefile or KML, and uploaded files never leave the browser.
+**Open source (MIT), with 105 tests. On the Acadia National Park boundary it finds 766 trail segments, 187 miles and 159 named trails.** [Live demo](https://ahotimski00.github.io/trail-extractor/) · [GitHub](https://github.com/ahotimski00/trail-extractor)
+`React` `TypeScript` `ArcGIS Maps SDK for JavaScript` `OpenStreetMap` `Overpass API` `Turf`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
 <div class="project-row__thumb" markdown="0"><a href="/projects/#conservation-network" tabindex="-1" aria-hidden="true"><img src="/assets/img/conservation_network_overview.png" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
@@ -122,6 +137,21 @@ I built an interactive ArcGIS map of 7,247 candidate ecological restoration site
 I built an interactive map of how Maine's conservation organizations connect to each other, to funders and to governments, using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests and matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Organizations only, no person names.
 **476 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% to 99.0% name-matching precision on held-out and hand-labeled checks.** {% comment %}TODO(Al): add "Open source (MIT)" and the GitHub link once the repo is public.{% endcomment %}
 `TypeScript` `MapLibre` `sigma.js` `D3` `Python` `Entity Resolution`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
+<div class="project-row__thumb project-row__thumb--contain" markdown="0"><a href="/projects/#canopy-height" tabindex="-1" aria-hidden="true"><img src="/assets/img/chm_3dep_scbi_canopy_height.png" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
+
+### [chm-3dep: canopy height from USGS 3DEP lidar](/projects/#canopy-height)
+
+I wrote a Python command-line tool that turns a boundary file into a 1 m canopy height map and forest structure summary from free USGS 3DEP lidar and PDAL. It reads only the lidar under the boundary, measures every point's height above the ground beneath it and masks buildings. It writes Cloud-Optimized GeoTIFFs, per-hectare statistics, tree tops and crowns, and a change map between surveys. I ran it on 1,239 ha at the Smithsonian Conservation Biology Institute in Virginia and compared it with two global canopy height maps.
+**Open source (MIT), with 47 tests. Meta's newest global map reads 9 m short in the tallest forest there, and ETH's reads 13 to 15 m too tall over fields and young stands.** [Live map](https://ahotimski00.github.io/chm-3dep/) · [GitHub](https://github.com/ahotimski00/chm-3dep)
+`Python` `PDAL` `rasterio` `geopandas` `scikit-image` `STAC` `OpenLayers`
 
 </div>
 </div>
