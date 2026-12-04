@@ -402,6 +402,11 @@ pre code {
   cursor: zoom-in;
 }
 
+// Linked images go to their link, not the picture viewer
+.page__content a img {
+  cursor: pointer;
+}
+
 // ── Carousel component ────────────────────────────────────────────
 .carousel-wrapper {
   position: relative;
