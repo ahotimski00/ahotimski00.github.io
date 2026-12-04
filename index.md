@@ -129,6 +129,21 @@ I built an interactive map of how Maine's conservation organizations connect to 
 ---
 
 <div class="project-row" markdown="1">
+<div class="project-row__thumb" markdown="0"><a href="/projects/#restoration-sites" tabindex="-1" aria-hidden="true"><img src="/assets/img/restoration_site_explorer.png" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
+
+### [Restoration Site Explorer](/projects/#restoration-sites)
+
+I built an interactive ArcGIS map of 7,247 candidate ecological restoration sites in New Jersey, scored from 2024 NLCD land cover and tagged with PAD-US protection status. A Python pipeline grids the state into H3 hexagons and uses cogsieve to measure each one's exact land cover. The React and TypeScript app has filters, charts that update with them and a plain-English explanation for every site.
+**Open source (MIT). A test checks that the map and the charts always select the same sites.** [Live demo](https://ahotimski00.github.io/restoration-site-explorer/) · [GitHub](https://github.com/ahotimski00/restoration-site-explorer)
+`React` `TypeScript` `ArcGIS Maps SDK for JavaScript` `Chart.js` `Python` `H3` `cogsieve`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
 <div class="project-row__thumb" markdown="0"><a href="/tools/#cogsieve" tabindex="-1" aria-hidden="true"><img src="/assets/video/cogsieve_demo_poster.png" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
