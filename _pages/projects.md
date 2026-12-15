@@ -23,6 +23,14 @@ classes: toc-left
 - **Site selection takes about 10 minutes instead of up to 25 hours by hand**, saving an estimated 300 staff hours a year
 - QA caught a land-cover service defaulting to an older NLCD year before release
 
+<figure class="process-diagram">
+{% include diagrams/farmland-screening.svg %}
+<figcaption>Process diagram of the screening pipeline.</figcaption>
+</figure>
+
+<details class="deep-dive" markdown="1">
+<summary>How it's built</summary>
+
 **Problem:** Screening farm parcels for USDA's Agricultural Conservation Easement Program means checking each parcel's soils and land cover against program thresholds. Staff checked potential project parcels by hand in Web Soil Survey, and this site selection process could take up to 25 hours.
 
 **What I Built:**
@@ -39,10 +47,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 *5. Publishing*: a ready-to-use data layer in ArcGIS Online, shown in a web map with Arcade pop-ups and charts.
 
-<figure class="process-diagram">
-{% include diagrams/farmland-screening.svg %}
-<figcaption>Process diagram of the screening pipeline.</figcaption>
-</figure>
+</details>
 
 ---
 
@@ -90,6 +95,9 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 - Filters for score, minimum converted area, PAD-US GAP protection status and main converted land type
 - A details panel with each site's land cover breakdown, protection status and a short "why this site" summary built from its attributes
 
+<details class="deep-dive" markdown="1">
+<summary>How it's built</summary>
+
 **Sources:** USGS Annual NLCD 2024 land cover (30 m Cloud-Optimized GeoTIFF), PAD-US 4.1 for New Jersey and the 2024 Census boundary files. All of it is public.
 
 **The pipeline:** Python grids New Jersey into H3 resolution-8 hexagons, with areas computed in an equal-area projection (EPSG:5070). It reads the state's piece of the national NLCD raster from the cloud in one windowed read, about 15 seconds, instead of one request per hexagon. [cogsieve](/tools/#cogsieve) then gives each hexagon its exact share of every land cover class, counting partial pixels by area.
@@ -112,6 +120,8 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 *4. A slot for an assistant*: a collapsed "Ask the assistant" panel sits on a typed interface. An assistant would see the current filters, the selected site and the visible sites, and could act only through typed actions (set filters, select a site) that the app checks and tests. Nothing is connected yet and no model is called.
 
 **What the score can't show:** Land cover is not land condition. "Converted" says nothing about soils, hydrology or whether a farm is in use. Ownership, cost and feasibility aren't included, hexagons aren't project boundaries, and the weights are a judgment call, not fit to restoration outcomes. GAP 4 protection includes farmland easements that block development but don't protect habitat.
+
+</details>
 
 ---
 
@@ -138,6 +148,9 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 - Filters by trail type or named trails only. The map, the stats and the downloads all use the same filtered list.
 - Downloads as GeoJSON, a zipped shapefile or KML, with the boundary if you want it. Each file carries the OpenStreetMap license.
 
+<details class="deep-dive" markdown="1">
+<summary>How it's built</summary>
+
 **Sources:** Trail data from OpenStreetMap contributors (ODbL), queried live through the public Overpass API. The sample boundary is Acadia National Park from the National Park Service (public domain), saved in UTM zone 19N so the upload has to reproject it.
 
 **Sample run:** On the Acadia boundary the app finds 766 trail segments, 187 miles of trail and 159 named trails across Mount Desert Island, Schoodic Peninsula and Isle au Haut. A segment is one OpenStreetMap way and one trail is often several, so the named-trail count merges ways that share a name.
@@ -160,6 +173,8 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 *5. More than color*: the trail colors come from the Okabe-Ito palette, checked for color vision deficiency, and each trail type also has its own dash pattern. Drawing needs a pointer, so keyboard users can set the area by uploading a file and reach each named trail through a list under the charts.
 
 **What it can't tell you:** OpenStreetMap completeness varies. Some trails are missing, some mapped paths are informal or closed, and tags like surface and access are often blank, so the results are a starting inventory to check on the ground. Lengths are computed on a sphere, within about half a percent of an ellipsoidal calculation: close enough for trail planning, not survey grade.
+
+</details>
 
 ---
 
@@ -184,6 +199,9 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 - **476 organizations and public bodies**, with **3,969 evidence records** behind **1,099 collaboration links**
 - **12,851 conserved parcels** from the state's Maine Conserved Lands layer
 - **$581M in federal conservation awards** (FY2015 to FY2026) and **1,851 itemized grants** from IRS filings (tax years 2018 to 2025)
+
+<details class="deep-dive" markdown="1">
+<summary>How it's built</summary>
 
 **Sources:** IRS Form 990 e-file XML and the IRS Business Master File, USAspending.gov awards and subawards, Maine Conserved Lands, PAD-US 4.1, and the Maine Land Trust Network and Land Trust Accreditation Commission directories. All of it is public.
 
@@ -224,6 +242,8 @@ The map outlines that newer land, and each organization's panel says whether its
 **Privacy:** The 990 parser reads an allow-list of XML elements and never touches officer, compensation or individual-grant sections. Grants to individuals are dropped, and holder names that look like a person's are never matched, stored or logged.
 
 **Optional text extraction:** A separate command, outside the default build and off unless someone supplies an API key, sends listed public web pages to the Anthropic API and gets back partner organizations as structured output. A link is kept only if its supporting quote appears word for word in the page. These links show on the map as "from text, unverified" until a person accepts or rejects each one.
+
+</details>
 
 <div class="carousel-wrapper">
   <button class="carousel-btn left" onclick="scrollCarousel('carousel3', -1)">&#10094;</button>
@@ -273,6 +293,9 @@ The map outlines that newer land, and each organization's panel says whether its
 - Meta/WRI canopy height v2 reads 4.3 m short on average (r = 0.94). It's close where vegetation is under 5 m but 9.1 m short in stands 25 m and taller. Once crowns close, satellite imagery has little texture or shadow left to measure height from.
 - ETH Global Canopy Height 2020 reads 8.5 m too tall on average, and 13 to 15 m too tall over fields and young stands, but is close to the lidar in stands 25 m and taller. Its 10 m pixels, trained on 25 m footprints from NASA's GEDI space lidar, spread forest height into open ground nearby.
 
+<details class="deep-dive" markdown="1">
+<summary>How it's built</summary>
+
 **Sources:** USGS 3DEP lidar from 2020 and 2011 (public domain), the SCBI outline from PAD-US, FEMA's USA Structures building footprints, and the Meta/WRI and ETH canopy height maps (CC BY 4.0). All of it is public.
 
 **The web map:** a static OpenLayers page that reads the canopy height and change Cloud-Optimized GeoTIFFs directly, with no tile server. `chm stac` also writes a STAC catalog describing every output file, with flight dates and projection.
@@ -289,6 +312,8 @@ The map outlines that newer land, and each organization's panel says whether its
 
 **What it can't tell you:** The 2020 survey was flown in winter with the leaves off, so more pulses reach the ground and canopy cover reads low. Meta's maps show 70 to 71% cover against the lidar's 60%, and part of that gap is the missing leaves. The lidar (2020) and Meta's imagery (2018) are two years apart. Tree tops are canopy trees seen from above, not checked against field plots. The sparser 2011 survey biases change toward growth, so change is mapped on 5 m cells with a 200 m² minimum patch.
 
+</details>
+
 ---
 
 ## Land ownership and boundary change detection {#land-ownership}
@@ -301,6 +326,9 @@ The map outlines that newer land, and each organization's panel says whether its
 - Produced a versioned, longitudinal record of ownership and parcel geometry changes across the Southeast U.S.
 
 **Core Objective:** Systematically monitor tax parcel data to detect ownership changes and boundary modifications, including partial sell-offs. These changes serve as indicators of areas of strategic interest for acquisitions, conservation planning, and market analysis.
+
+<details class="deep-dive" markdown="1">
+<summary>How it's built</summary>
 
 **Context:** The timberland industry relies heavily on multi-tiered LLC structures, making it difficult to identify who actually controls large contiguous forest blocks. This system was built to cut through that complexity and detect the ownership and land fragmentation trends that matter most to conservation: who is acquiring land, who is selling it off in pieces, and how fast the landscape is changing. It currently focuses on the Southeast U.S., where timber harvesting pressures and forest loss are most acute. The pipeline is state-scoped by design and can be run against any geography where ReGrid data is available.
 
@@ -331,6 +359,8 @@ A structured geodatabase pipeline that processes raw parcel data (ReGrid) into a
 - **Transfer velocity** - measuring how frequently parcels in sensitive areas change hands, a leading indicator of development pressure
 - **Industrial-to-private conversion** - flagging when corporate timberland transfers to residential developers or extractive operators
 - **Conservation targeting** - identifying parcels adjacent to protected lands that are at elevated risk, and prioritizing easement outreach accordingly
+
+</details>
 
 
 <div class="carousel-wrapper">
@@ -405,6 +435,9 @@ A structured geodatabase pipeline that processes raw parcel data (ReGrid) into a
 
 **Key Finding:** New development expanded into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised, and much of it predates the hazard designation meant to restrict it. The classification maps roughly 16,600 ha of new development; a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction of the finding is clear, the magnitude is not, and separating the two is the point.
 
+<details class="deep-dive" markdown="1">
+<summary>Methods and full findings</summary>
+
 **Context:** In early 2025, CAL FIRE released the first comprehensive update to its Local Responsibility Area (LRA) Fire Hazard Severity Zone (FHSZ) maps since 2011, a roughly 14-year gap during which wildfire frequency and severity rose dramatically. The 2025 Eaton Fire and the 2017 Tubbs Fire both occurred in areas the prior maps underestimated. This project was designed to characterize what land cover change actually happened inside those Very High zones during the years the maps went unchanged.
 
 **Study Area:** The union of the 2007 and 2025 CAL FIRE LRA "Very High" FHSZ boundaries in Los Angeles County (9.6 million residents, the most populous U.S. county). Total study area: **168,490 hectares**.
@@ -452,6 +485,8 @@ A structured geodatabase pipeline that processes raw parcel data (ReGrid) into a
 ![Two neighboring homes in the Palisades burn zone: the 2006 build burned while the older 1951 build, updated with fire-resistant materials, survived](/assets/img/fhsz_home_comparison.png)
 
 *Map history: LA County's LRA Very High FHSZ maps were released in draft/recommended form in 2007-2008 and formally issued in 2011; the 2025 revision is the first comprehensive update since. The earlier boundary in this study is the 2007 draft/recommended layer. Source: [CAL FIRE Office of the State Fire Marshal](https://osfm.fire.ca.gov/what-we-do/community-wildfire-preparedness-and-mitigation/fire-hazard-severity-zones).*
+
+</details>
 
 <div class="carousel-wrapper">
   <button class="carousel-btn left" onclick="scrollCarousel('carousel2', -1)">&#10094;</button>

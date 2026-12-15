@@ -745,3 +745,86 @@ pre code {
     padding-right: 2rem;
   }
 }
+
+// ── Projects page: each project's technical sections sit in a collapsed
+// "How it's built" expander (native details/summary, so it works from the
+// keyboard and with screen readers). Headline, links, stack, main media and
+// the "What's in it" list stay outside it.
+.deep-dive {
+  margin: 1.5em 0;
+  border: 1px solid rgba(28, 28, 28, 0.18);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.35);
+
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.7em 1em;
+    cursor: pointer;
+    font-family: $sans-serif;
+    font-size: $type-size-5;
+    font-weight: 600;
+    color: $link-color;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      width: 0.5em;
+      height: 0.5em;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);
+      transition: transform 0.15s ease;
+    }
+
+    &::after {
+      content: "Show";
+      margin-left: auto;
+      font-weight: 400;
+      font-size: $type-size-6;
+      color: $muted-text-color;
+    }
+
+    &:hover {
+      background: rgba($primary-color, 0.06);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
+  }
+
+  &[open] > summary {
+    border-bottom: 1px solid rgba(28, 28, 28, 0.12);
+
+    &::before {
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      content: "Hide";
+    }
+  }
+
+  // Content inside keeps the page's normal spacing, inset from the border.
+  > :not(summary) {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  > :last-child {
+    margin-bottom: 1em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > summary::before {
+      transition: none;
+    }
+  }
+}
