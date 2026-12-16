@@ -161,7 +161,7 @@ Give this Python command-line tool a boundary file and it returns a 1 m canopy h
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb project-row__thumb--contain" markdown="0"><a href="/tools/#parcel-lineage" tabindex="-1" aria-hidden="true"><img src="/assets/img/parcel_lineage_hamilton_map.png" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb project-row__thumb--contain" markdown="0"><a href="/tools/#parcel-lineage" tabindex="-1" aria-hidden="true"><img src="/assets/img/parcel_lineage_hamilton_map.webp" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [parcel-lineage](/tools/#parcel-lineage)

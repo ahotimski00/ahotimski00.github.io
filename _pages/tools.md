@@ -115,9 +115,9 @@ The merged-name counts are the point: Lyme Timber is recorded under 7 distinct L
 
 ![Largest private landowners in Hamilton County, NY after owner-name reconciliation; owners whose names were merged are highlighted](/assets/img/parcel_lineage_hamilton.png){: loading="lazy"}
 
-Fetching geometry as well maps where those holdings sit: the six largest private owners' parcels, colored, across Hamilton County.
+Fetching geometry as well maps where those holdings sit: the six largest private owners' parcels across Hamilton County, each named with its acreage, over state land, lakes and rivers.
 
-<img src="/assets/img/parcel_lineage_hamilton_map.png" loading="lazy" width="480" alt="Map of Hamilton County parcels with the six largest private owners colored">
+<img src="/assets/img/parcel_lineage_hamilton_map.webp" loading="lazy" width="480" alt="Map of Hamilton County, NY: the six largest private owners' parcels in plum, rose and lavender, each labeled with its name and acreage, over New York State land, lakes and rivers">
 
 **Approach:**
 
