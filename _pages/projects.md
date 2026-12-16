@@ -81,7 +81,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 **Live demo:** [ahotimski00.github.io/restoration-site-explorer](https://ahotimski00.github.io/restoration-site-explorer/) · **Code:** [github.com/ahotimski00/restoration-site-explorer](https://github.com/ahotimski00/restoration-site-explorer) (MIT)
 
 <figure class="demo-video" markdown="0">
-  <video width="1920" height="1080" poster="/assets/video/restoration_site_explorer_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of Restoration Site Explorer with captions: the statewide map and score legend, filtering by land type and protection status, raising the minimum score, the summary charts, picking a top site and reading why it was flagged, and the Ask the assistant panel">
+  <video width="1920" height="1080" poster="/assets/video/restoration_site_explorer_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of Restoration Site Explorer, no sound or captions: filtering by land type and protection status, raising the minimum score, the summary charts, picking a top site and reading why it was flagged, and the Ask the assistant panel">
     <source src="/assets/video/restoration_site_explorer_demo.mp4" type="video/mp4">
     <a href="/assets/video/restoration_site_explorer_demo.mp4">Download the walkthrough video</a>
   </video>
