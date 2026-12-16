@@ -135,7 +135,7 @@ Land trust and conservation staff planning trail access can use this web map to 
 ### [Conservation Network Map: Maine](/projects/#conservation-network)
 
 How do Maine's conservation organizations connect to each other, to funders and to governments? My interactive map answers that using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests and matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Organizations only, no person names.
-**476 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% to 99.0% name-matching precision on held-out and hand-labeled checks.** {% comment %}TODO(Al): add "Open source (MIT)" and the GitHub link once the repo is public.{% endcomment %}
+**473 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% to 99.0% name-matching precision on held-out and hand-labeled checks.** {% comment %}TODO(Al): add "Open source (MIT)" and the GitHub link once the repo is public.{% endcomment %}
 `TypeScript` `MapLibre` `sigma.js` `D3` `Python` `Entity Resolution`
 
 </div>

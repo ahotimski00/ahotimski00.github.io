@@ -199,10 +199,10 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
   <figcaption>Captioned walkthrough, 74 seconds: search, the side panel and ego view, year replay, federal money, data sharing, the table and the sources.</figcaption>
 </figure>
 
-**Stack:** TypeScript · Vite · sigma.js · graphology · MapLibre GL JS · d3-sankey · Python · httpx · polars · geopandas · rapidfuzz · networkx · pytest
+**Stack:** TypeScript · Vite · sigma.js · graphology · 3d-force-graph (three.js) · MapLibre GL JS · d3-sankey · Python · httpx · polars · geopandas · rapidfuzz · networkx · pytest
 
 **What's in it (December 2026 build):**
-- **476 organizations and public bodies**, with **3,969 evidence records** behind **1,099 collaboration links**
+- **473 organizations and public bodies**, with **3,969 evidence records** behind **1,099 collaboration links**
 - **12,851 conserved parcels** from the state's Maine Conserved Lands layer
 - **$581M in federal conservation awards** (FY2015 to FY2026) and **1,851 itemized grants** from IRS filings (tax years 2018 to 2025)
 
@@ -213,11 +213,11 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 **The web app:** a static Vite and TypeScript site with no backend.
 
-*1. Linked network and map*: a force-directed sigma.js network sits beside a MapLibre parcel map. Clicking an organization lights up its partners in the graph and its land on the map, and the side panel lists every link with its source record. Node color is sector, node area is annual budget and line width is dollars or number of records.
+*1. Linked network and map*: a force-directed sigma.js network sits beside a MapLibre parcel map. Clicking an organization lights up its partners in the graph and its land on the map, and the side panel lists every link with its source record. Node color is sector, node area is annual budget and line width is dollars or number of records. Discs are pushed apart so none overlap, and clicking a color in either legend shows only that kind of organization or land. A 3D view lays the same network out in depth for orbiting and zooming, and loads only when someone switches to it.
 
 *2. Ego view and year slider*: the ego view puts one organization in the center with its direct partners on a ring. The year slider filters links and parcels by year, or steps through the years with Play.
 
-*3. Federal money*: a d3 Sankey follows prime awards from agency to program to recipient to place of performance. It uses prime awards only, so subaward dollars are never counted twice.
+*3. Federal money*: a d3 Sankey follows prime awards from agency to program to recipient to place of performance. It uses prime awards only, so subaward dollars are never counted twice. Selecting one organization narrows it to that organization's money for work in Maine: its own awards, subawards it received and subawards it passed on, which the year slider steps through one year at a time.
 
 *4. Accessible tables*: every organization and every link is also in sortable, filterable tables that work from the keyboard, with CSV download, so none of the data is locked inside a canvas. The page has a skip link and a screen-reader live region, follows the system dark mode and reduced-motion settings, and keeps the selection in the URL so a view can be shared as a link.
 
@@ -263,8 +263,16 @@ The map outlines that newer land, and each organization's panel says whether its
       <figcaption>Selecting an organization highlights its partners and its land. Each link in the side panel cites its source record.</figcaption>
     </figure>
     <figure>
+      <img src="/assets/img/conservation_network_3d.webp" loading="lazy" alt="The network in 3D view on a dark background with Maine Coast Heritage Trust selected: lines run from it to its partners, colored by sector, while the map beside it outlines the trust's parcels and the side panel lists its grants">
+      <figcaption>The 3D view: the same network laid out in depth, here with Maine Coast Heritage Trust and its partners selected.</figcaption>
+    </figure>
+    <figure>
       <img src="/assets/img/conservation_network_federal_money.webp" loading="lazy" alt="Sankey diagram of federal conservation awards in Maine flowing from agencies such as NOAA, U.S. Fish and Wildlife Service and USDA Forest Service, through programs, to recipient organizations and place of performance">
       <figcaption>Federal money: prime awards from agency to program to recipient to place of performance.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/img/conservation_network_money_focus.webp" loading="lazy" alt="Sankey diagram focused on The Nature Conservancy: federal money for work in Maine flows from the U.S. Fish and Wildlife Service and NOAA through programs and one pass-through subaward to the Conservancy, then out as subawards to Forest Society of Maine, the Passamaquoddy Tribe, Atlantic Salmon Federation, Penobscot Nation, Maine Coast Heritage Trust and others">
+      <figcaption>One organization's federal money for work in Maine: what The Nature Conservancy received, and the subawards it passed on to partners.</figcaption>
     </figure>
     <figure>
       <img src="/assets/img/conservation_network_data_sharing.webp" loading="lazy" alt="Data sharing panel listing the datasets that feed PAD-US in Maine with record counts and source years, next to a map where parcels conserved since 2022 and likely missing from PAD-US are outlined, and a list of the holders with the most such parcels">
