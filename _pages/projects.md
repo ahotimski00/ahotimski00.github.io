@@ -192,11 +192,11 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 {% comment %}TODO(Al): add a "Live demo" link here and on the home card once the GitHub Pages build is deployed.{% endcomment %}
 
 <figure class="demo-video" markdown="0">
-  <video width="1920" height="1080" poster="/assets/video/conservation_network_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of the Conservation Network Map with captions: searching for an organization, opening its side panel and ego view, replaying links and land by year, the federal money Sankey, the data-sharing panel, the sortable table and the About the data sources">
+  <video width="1920" height="1080" poster="/assets/video/conservation_network_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of the Conservation Network Map with captions: selecting Maine Coast Heritage Trust so its partners and land light up, the network turning in 3D with funding moving along its links, the federal money Sankey for that organization, then back to all federal conservation money in Maine">
     <source src="/assets/video/conservation_network_demo.mp4" type="video/mp4">
     <a href="/assets/video/conservation_network_demo.mp4">Download the walkthrough video</a>
   </video>
-  <figcaption>Captioned walkthrough, 74 seconds: search, the side panel and ego view, year replay, federal money, data sharing, the table and the sources.</figcaption>
+  <figcaption>Captioned walkthrough, 22 seconds: selecting an organization, its funding links in 3D, and its federal money before returning to all of Maine.</figcaption>
 </figure>
 
 **Stack:** TypeScript · Vite · sigma.js · graphology · 3d-force-graph (three.js) · MapLibre GL JS · d3-sankey · Python · httpx · polars · geopandas · rapidfuzz · networkx · pytest
