@@ -47,25 +47,31 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 *5. Publishing*: a ready-to-use data layer in ArcGIS Online, shown in a web map with Arcade pop-ups and charts.
 
+**What the screen can't tell you:** Passing the screen doesn't make a parcel eligible, because landowner interest and the program's own ranking aren't part of it. SSURGO soils are mapped at about 1:24,000, so small parcels inherit coarse soil polygons. NLCD's 30 m pixels mix cover types at parcel edges, and Regrid parcel boundaries and their dates vary by county.
+
+{% comment %}TODO(Al): add next steps for the farmland screen.{% endcomment %}
+
 </details>
 
 ---
 
 ## Agentic GIS pipeline {#ai-assisted-gis}
 
-**I built an agentic GIS pipeline at The Conservation Fund: an LLM orchestrator over a deterministic geospatial tool layer, connected to our systems of record.** Turnaround on map and analysis requests went from months to about a day, and GIS staff who don't code can use it as well.
+**I built an agentic GIS pipeline at The Conservation Fund: an LLM orchestrator over a deterministic geospatial tool layer, connected to our systems of record.** By my estimates, active time per request dropped from about 60 hours to 10 for large analyses, 10 to 2 for mid-size ones and 1 hour to 5 minutes for quick requests. GIS staff who don't code can use it as well.
 
 **Status:** Rolling out to staff.
 
+**Time saved:** about 20 to 60 hours of my own time a month over the last 3 months (estimated).
+
 **Tools:** Python · ArcPy · ArcGIS Online · Salesforce · Claude Code
 
-**How it works:** Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each request into steps, pulls data through tool integrations with ArcGIS Online, Salesforce and the web, and produces branded maps, analyses and web maps from the organization's templates. The agent handles the planning, and `gis_tools`, the deterministic Python/ArcPy tool layer I wrote, does the spatial work. The same inputs always give the same outputs, so every draft is consistent and can be checked.
+**How it works:** Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each request into steps, pulls data through tool integrations with ArcGIS Online and the web, and produces branded maps, analyses and web maps from the organization's templates. Requests range from a simple map to a layered, multi-step analysis that ends in a map. The agent handles the planning, and a deterministic Python and ArcPy tool layer I wrote does the spatial work. The same inputs always give the same outputs, so every draft is consistent and can be checked.
 
-**Guardrails:** Connections to systems of record are read-only and delete-protected. Credentials never enter the model's context, and the logs hide secrets. Every project starts from the organization's templates, and an analyst reviews each draft before it's used. The tool layer has tests, a release script and usage logging.
+**Guardrails:** Systems of record such as Salesforce are read-only to the pipeline. It has read and write access to ArcGIS Online, where it publishes layers and web maps. For Salesforce data, the agent writes a script that reads the records and loads them where they're needed, so record contents never enter the model's context. Credentials never enter it either, and the logs hide secrets. Every project starts from the organization's templates, and an analyst reviews each draft before it's used. The tool layer has tests, a release script and usage logging.
 
 **Rollout:** I'm the only coder on my GIS team, and I'm leading the team's adoption of AI tools. I've demoed the pipeline to 2 teams and written an onboarding guide for staff.
 
-{% comment %}TODO(Al): once the usage logs have data, add adoption and hours-saved numbers here and on the home card.{% endcomment %}
+{% comment %}TODO(Al): once the usage logs have data, add requests completed, the hours they would have taken by hand, and adoption (scheduled for 2027) here and on the home card.{% endcomment %}
 
 <figure class="process-diagram">
 {% include diagrams/ai-assisted-gis.svg %}
@@ -107,7 +113,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 **The web app:** a static Vite, React and strict TypeScript site with no backend.
 
 <figure>
-  <a class="live-figure" href="https://ahotimski00.github.io/restoration-site-explorer/"><img src="/assets/img/restoration_site_explorer.png" alt="Open the live Restoration Site Explorer. Screenshot: New Jersey covered in green hexagons shaded by restoration opportunity score, with a sidebar of filters and a score legend"><span class="live-badge" aria-hidden="true">Live app ↗</span></a>
+  <a class="live-figure" href="https://ahotimski00.github.io/restoration-site-explorer/"><img src="/assets/img/restoration_site_explorer.webp" loading="lazy" alt="Open the live Restoration Site Explorer. Screenshot: New Jersey covered in green hexagons shaded by restoration opportunity score, with a sidebar of filters and a score legend"><span class="live-badge" aria-hidden="true">Live app ↗</span></a>
   <figcaption>All 7,247 sites with the filters open. Darker green means a higher score. Click the picture to open the live app.</figcaption>
 </figure>
 
@@ -158,7 +164,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 **The web app:** a static Vite, React 19 and strict TypeScript site with no backend and 105 Vitest tests. The geometry, query, upload and export code never imports React or the map SDK, so the tests run it in Node.
 
 <figure>
-  <a class="live-figure" href="https://ahotimski00.github.io/trail-extractor/"><img src="/assets/img/trail_extractor.png" alt="Open the live Trail Extractor. Screenshot: trails on Mount Desert Island in Acadia National Park drawn in orange, blue and pink by trail type, next to a panel showing 187 miles of trail, 766 segments, 159 named trails and a bar chart of length by trail type"><span class="live-badge" aria-hidden="true">Live app ↗</span></a>
+  <a class="live-figure" href="https://ahotimski00.github.io/trail-extractor/"><img src="/assets/img/trail_extractor.png" loading="lazy" alt="Open the live Trail Extractor. Screenshot: trails on Mount Desert Island in Acadia National Park drawn in orange, blue and pink by trail type, next to a panel showing 187 miles of trail, 766 segments, 159 named trails and a bar chart of length by trail type"><span class="live-badge" aria-hidden="true">Live app ↗</span></a>
   <figcaption>The Acadia National Park boundary after a search, with trails styled by type next to the stats panel. Click the picture to open the live app.</figcaption>
 </figure>
 
@@ -249,19 +255,19 @@ The map outlines that newer land, and each organization's panel says whether its
   <button class="carousel-btn left" onclick="scrollCarousel('carousel3', -1)">&#10094;</button>
   <div class="carousel" id="carousel3">
     <figure>
-      <img src="/assets/img/conservation_network_overview.png" alt="Conservation Network Map overview: a force-directed network of Maine conservation organizations colored by sector, beside a map of Maine with conserved parcels shaded by holder type, and a summary panel listing the most connected organizations and the bridges between clusters">
+      <img src="/assets/img/conservation_network_overview.webp" loading="lazy" alt="Conservation Network Map overview: a force-directed network of Maine conservation organizations colored by sector, beside a map of Maine with conserved parcels shaded by holder type, and a summary panel listing the most connected organizations and the bridges between clusters">
       <figcaption>The default view: the network on the left, conserved parcels on the map, and the most connected organizations and bridges in the summary panel.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/conservation_network_selected_org.png" alt="Maine Coast Heritage Trust selected: its partners are highlighted in the network with links drawn to each one, its parcels are outlined on the map, and the side panel shows its budget, mapped acres and a list of grants with links to the IRS Schedule I records">
+      <img src="/assets/img/conservation_network_selected_org.webp" loading="lazy" alt="Maine Coast Heritage Trust selected: its partners are highlighted in the network with links drawn to each one, its parcels are outlined on the map, and the side panel shows its budget, mapped acres and a list of grants with links to the IRS Schedule I records">
       <figcaption>Selecting an organization highlights its partners and its land. Each link in the side panel cites its source record.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/conservation_network_federal_money.png" alt="Sankey diagram of federal conservation awards in Maine flowing from agencies such as NOAA, U.S. Fish and Wildlife Service and USDA Forest Service, through programs, to recipient organizations and place of performance">
+      <img src="/assets/img/conservation_network_federal_money.webp" loading="lazy" alt="Sankey diagram of federal conservation awards in Maine flowing from agencies such as NOAA, U.S. Fish and Wildlife Service and USDA Forest Service, through programs, to recipient organizations and place of performance">
       <figcaption>Federal money: prime awards from agency to program to recipient to place of performance.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/conservation_network_data_sharing.png" alt="Data sharing panel listing the datasets that feed PAD-US in Maine with record counts and source years, next to a map where parcels conserved since 2022 and likely missing from PAD-US are outlined, and a list of the holders with the most such parcels">
+      <img src="/assets/img/conservation_network_data_sharing.webp" loading="lazy" alt="Data sharing panel listing the datasets that feed PAD-US in Maine with record counts and source years, next to a map where parcels conserved since 2022 and likely missing from PAD-US are outlined, and a list of the holders with the most such parcels">
       <figcaption>Data sharing: which datasets feed PAD-US in Maine, and the land conserved since 2022 that likely hasn't reached it yet.</figcaption>
     </figure>
   </div>
@@ -277,7 +283,7 @@ The map outlines that newer land, and each organization's panel says whether its
 **Live map:** [ahotimski00.github.io/chm-3dep](https://ahotimski00.github.io/chm-3dep/) · **Code:** [github.com/ahotimski00/chm-3dep](https://github.com/ahotimski00/chm-3dep) (MIT)
 
 <figure>
-  <a class="live-figure" href="https://ahotimski00.github.io/chm-3dep/"><img src="/assets/img/chm_3dep_live_map.jpg" alt="Open the live chm-3dep map. Screenshot: 1 m canopy heights in shades of green over aerial imagery of the Smithsonian Conservation Biology Institute, with the property outline, a stats panel showing 60% canopy cover and a readout of 36.3 m for the tree under the pointer"><span class="live-badge" aria-hidden="true">Live map ↗</span></a>
+  <a class="live-figure" href="https://ahotimski00.github.io/chm-3dep/"><img src="/assets/img/chm_3dep_live_map.jpg" loading="lazy" alt="Open the live chm-3dep map. Screenshot: 1 m canopy heights in shades of green over aerial imagery of the Smithsonian Conservation Biology Institute, with the property outline, a stats panel showing 60% canopy cover and a readout of 36.3 m for the tree under the pointer"><span class="live-badge" aria-hidden="true">Live map ↗</span></a>
   <figcaption>The live map, zoomed in on SCBI's northern forest. Individual crowns show at 1 m, pale areas are fields and pasture, and hovering reads the height of any cell. Click the picture to open the live map.</figcaption>
 </figure>
 
@@ -318,47 +324,51 @@ The map outlines that newer land, and each organization's panel says whether its
 
 ## Land ownership and boundary change detection {#land-ownership}
 
-**Tools:** Python (arcpy) · ArcGIS Pro · Relational Database · ReGrid · Data Harmonization
+**I built a pipeline that resolves county parcel owners, often shell LLCs, to their parent companies and flags ownership and boundary changes between snapshots.** It covers the Southeast U.S., one state per run.
+
+**Tools:** Python (arcpy) · ArcGIS Pro · Relational Database · Regrid · Data Harmonization
 
 **Outcomes:**
-- **93% reduction** in QA review effort per state run (from ~2 analyst-weeks down to under a day)
-- Enabled analysis and outreach at the parent-company level rather than the shell LLC level
-- Produced a versioned, longitudinal record of ownership and parcel geometry changes across the Southeast U.S.
+- **93% less QA review effort per state run**, from about 2 analyst-weeks to under a day
+- Analysis and outreach can target the parent company instead of each shell LLC
+- A versioned record of ownership and parcel boundary changes across the Southeast U.S.
 
-**Core Objective:** Systematically monitor tax parcel data to detect ownership changes and boundary modifications, including partial sell-offs. These changes serve as indicators of areas of strategic interest for acquisitions, conservation planning, and market analysis.
+**Goal:** Watch tax parcel data for ownership changes and boundary changes, including partial sell-offs. These changes point to areas worth a closer look for acquisitions, conservation planning and market analysis.
 
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
 
-**Context:** The timberland industry relies heavily on multi-tiered LLC structures, making it difficult to identify who actually controls large contiguous forest blocks. This system was built to cut through that complexity and detect the ownership and land fragmentation trends that matter most to conservation: who is acquiring land, who is selling it off in pieces, and how fast the landscape is changing. It currently focuses on the Southeast U.S., where timber harvesting pressures and forest loss are most acute. The pipeline is state-scoped by design and can be run against any geography where ReGrid data is available.
+**Context:** Timberland companies often hold land through several layers of LLCs, so it's hard to see who controls a large block of forest. I built this system to see through those layers. It tracks the trends that matter most for conservation: who is buying land, who is selling it off in pieces and how fast the landscape is changing. It focuses on the Southeast U.S., where timber harvesting pressure and forest loss are most acute. Each run covers one state by design, and it can run on any area where Regrid has parcel data.
 
-**Problem:** Tax parcel ownership records are filed inconsistently across counties: the same company appears under dozens of name variants (e.g., "Company IIX", "Conpany IX"), and multi-tiered LLC structures obscure the true controlling entity. Manually resolving these records and detecting meaningful changes between snapshots was slow and error-prone at scale.
+**Problem:** Counties record owner names inconsistently. The same company shows up under dozens of spellings, such as "Company IIX" and "Conpany IX", and layered LLCs hide the company in control. Resolving these names and finding real changes between snapshots by hand was slow and error-prone at this scale.
 
-**What I Built:**
+**What I built:** A geodatabase pipeline that turns raw Regrid parcel data into a clean, time-stamped ownership layer, in three stages.
 
-A structured geodatabase pipeline that processes raw parcel data (ReGrid) into a clean, time-stamped ownership intelligence layer. The system works in three stages:
+*1. Entity resolution*: I built a relational database of recorded child-LLC-to-parent-LLC relationships. Then I wrote a Python package, `matchmaker`, that fuzzy-matches each inconsistent owner name against the known child LLCs in that database. The performance-critical parts use C-based Python libraries, so it scales to large datasets. After the automated matching, a person verifies each assignment before it's written to the ownership layer. The output is a feature class that attributes every tax parcel to its resolved parent owner.
 
-*1. Entity Resolution*: I built a relational database capturing recorded child-LLC-to-parent-LLC relationships, then developed a custom Python package (`matchmaker`) that uses fuzzy string matching to reconcile inconsistent owner name instances against known child LLCs in the records database. Performance-critical components were implemented using C-based Python libraries to ensure the system scales efficiently across large datasets. After automated matching, a manual verification step confirms assignments before they are written to the ownership layer. The output is a feature class where every tax parcel is attributed to its resolved parent owner, providing a transparent, accurate representation of true ownership across the landscape.
+*Data source note: I build the corporate family database from official public LLC filings. It runs on a local relational database today. I designed it to connect to a corporate family API, such as OpenCorporates, if one becomes available.*
 
-*Data source note: the corporate family database is built from official public LLC filings. This system is architected to integrate with a corporate family API (e.g. OpenCorporates) if one becomes available, but runs fully on a local relational database in its current form.*
+*2. Temporal differencing*: I compare two parent ownership layers from different dates with spatial overlay: intersections, erase (difference) operations and symmetric difference. That isolates the parcels whose owner or geometry changed between snapshots. An area threshold drops tiny geometry differences caused by survey corrections or coordinate precision. Only real boundary changes, including partial sell-offs, get flagged. Regrid's parcel geometries come standardized and pre-validated, so the pipeline needs no geometry repair step.
 
-*2. Temporal Differencing*: Two parent ownership layers from different time periods are compared using spatial overlay analysis: polygon intersections, negative intersections (erase/difference operations), and symmetric difference to isolate parcels where ownership attributes or geometries diverged between snapshots. An area threshold filter removes trivially small geometry differences caused by survey corrections or coordinate precision artifacts, ensuring only meaningful boundary changes, including partial sell-offs, are flagged. Topology validity is ensured upstream by using ReGrid's standardized, pre-validated parcel geometries as input, eliminating the need for geometry repair as a processing step.
-
-*3. Change Classification*: The full logical space of parcel-to-parcel comparisons produces four scenarios. Three represent meaningful change and are retained as output; the fourth is filtered out as a true negative:
+*3. Change classification*: Comparing a parcel across two snapshots has four possible outcomes. The pipeline keeps the three that mean change and drops the fourth:
 - Different owner, same boundary
 - Different owner, different boundary (including partial sell-offs)
 - Same owner, different boundary
 - Same owner, same boundary *(no change, filtered out)*
 
-**Versioning:** Each state maintains its own geodatabase with date-stamped feature class layers from every pipeline run. The schema is consistent across all runs, enabling programmatic comparison without manual alignment. This creates a queryable archive that supports point-in-time reconstruction of the ownership landscape (the system can answer "who owned this parcel on this date" from the historical record) as well as longitudinal trend analysis across any time window covered by the snapshots.
+**Versioning:** Each state has its own geodatabase, with a date-stamped feature class from every pipeline run. The schema is the same in every run, so runs can be compared in code without manual alignment. The archive can answer "who owned this parcel on this date?" It also supports trend analysis over any span the snapshots cover.
 
-**Analytical Value:** The change output supports a range of conservation and land intelligence use cases:
-- **Habitat fragmentation detection** - identifying trends where large contiguous blocks are being subdivided and sold off in smaller patches
-- **Parcelization rate analysis** - tracking how quickly forest tracts are being split over time in a given region
-- **Ownership consolidation and divestment monitoring** - detecting when a single entity is quietly assembling adjacent parcels, or systematically liquidating holdings
-- **Transfer velocity** - measuring how frequently parcels in sensitive areas change hands, a leading indicator of development pressure
-- **Industrial-to-private conversion** - flagging when corporate timberland transfers to residential developers or extractive operators
-- **Conservation targeting** - identifying parcels adjacent to protected lands that are at elevated risk, and prioritizing easement outreach accordingly
+**What the change output is for:**
+- **Habitat fragmentation:** large contiguous blocks being subdivided and sold off in smaller pieces
+- **Parcelization rate:** how fast forest tracts are being split up in a region
+- **Consolidation and divestment:** one owner quietly assembling adjacent parcels, or steadily selling off its holdings
+- **Transfer velocity:** how often parcels in sensitive areas change hands, an early sign of development pressure
+- **Industrial-to-private conversion:** corporate timberland passing to residential developers or extractive operators
+- **Conservation targeting:** parcels next to protected land that are at higher risk, to prioritize easement outreach
+
+**What it can't tell you:** A parent company shows up only where an LLC filing records the link, and fuzzy matches still need a person to verify them. The area threshold that removes survey noise can also hide small real changes. Snapshot dates differ by county, and each run is started by hand, one state at a time.
+
+**Next steps:** I want the pipeline to run on its own as new parcel data arrives, to cover more states and to connect a corporate family API such as OpenCorporates.
 
 </details>
 
@@ -367,27 +377,27 @@ A structured geodatabase pipeline that processes raw parcel data (ReGrid) into a
   <button class="carousel-btn left" onclick="scrollCarousel('carousel1', -1)">&#10094;</button>
   <div class="carousel" id="carousel1">
     <figure>
-      <img src="/assets/img/TCF7.jpg" alt="Owner name lookup against records database">
+      <img src="/assets/img/TCF7.jpg" loading="lazy" alt="Owner name lookup against records database">
       <figcaption>Referencing owner name with the records database to fetch a parent LLC.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/TCF8.jpg" alt="Similarity scoring for unmatched owner names">
-      <figcaption>When no identical match is found, we calculate a similarity score to find the closest record.</figcaption>
+      <img src="/assets/img/TCF8.jpg" loading="lazy" alt="Similarity scoring for unmatched owner names">
+      <figcaption>When there's no exact match, a similarity score finds the closest record.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/TCF9.jpg" alt="Pipeline overview">
-      <figcaption></figcaption>
+      <img src="/assets/img/TCF9.jpg" loading="lazy" alt="Pipeline overview">
+      <figcaption>Pipeline overview.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/TCF10.jpg" alt="Parent LLC map, West Virginia">
+      <img src="/assets/img/TCF10.jpg" loading="lazy" alt="Parent LLC map, West Virginia">
       <figcaption>Sample map of parent LLCs in West Virginia.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/TCF11.jpg" alt="County-level LLC maps">
+      <img src="/assets/img/TCF11.jpg" loading="lazy" alt="County-level LLC maps">
       <figcaption>Sample maps of parent LLCs at the county level in WV.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/TCF12.jpg" alt="Change type differentiation">
+      <img src="/assets/img/TCF12.jpg" loading="lazy" alt="Change type differentiation">
       <figcaption>Differentiating change types between timestamps: owner, boundary, or both.</figcaption>
     </figure>
   </div>
@@ -433,20 +443,20 @@ A structured geodatabase pipeline that processes raw parcel data (ReGrid) into a
 
 **Tools:** Google Earth Engine · Landsat 5 / Landsat 8 · Random Forest · CAL FIRE FHSZ · ArcGIS Pro
 
-**Key Finding:** New development expanded into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised, and much of it predates the hazard designation meant to restrict it. The classification maps roughly 16,600 ha of new development; a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction of the finding is clear, the magnitude is not, and separating the two is the point.
+**Key finding:** New development spread into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised. Much of it came before the hazard designation meant to restrict it. My classification maps about 16,600 ha of new development, and a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction of the finding is clear and its size is not, and separating the two is the point.
 
 <details class="deep-dive" markdown="1">
 <summary>Methods and full findings</summary>
 
-**Context:** In early 2025, CAL FIRE released the first comprehensive update to its Local Responsibility Area (LRA) Fire Hazard Severity Zone (FHSZ) maps since 2011, a roughly 14-year gap during which wildfire frequency and severity rose dramatically. The 2025 Eaton Fire and the 2017 Tubbs Fire both occurred in areas the prior maps underestimated. This project was designed to characterize what land cover change actually happened inside those Very High zones during the years the maps went unchanged.
+**Context:** In early 2025, CAL FIRE released the first comprehensive update since 2011 to its Local Responsibility Area (LRA) Fire Hazard Severity Zone (FHSZ) maps. Wildfire frequency and severity rose sharply during that gap of about 14 years. The 2025 Eaton Fire and the 2017 Tubbs Fire both burned areas the earlier maps underestimated. I set out to measure what land cover change actually happened inside those Very High zones while the maps stayed the same.
 
-**Study Area:** The union of the 2007 and 2025 CAL FIRE LRA "Very High" FHSZ boundaries in Los Angeles County (9.6 million residents, the most populous U.S. county). Total study area: **168,490 hectares**.
+**Study area:** The union of the 2007 and 2025 CAL FIRE LRA "Very High" FHSZ boundaries in Los Angeles County, the most populous U.S. county (9.6 million residents). Total study area: **168,490 hectares**.
 
 **Methodology:**
 
-*Imagery and Compositing*: The study covers 17 years of Landsat (2007-2024). Landsat 5 imagery (2007) and Landsat 8 imagery (2024) were accessed via Google Earth Engine. Each sensor produced a year-long annual composite incorporating cloud and cloud shadow masking, quality pixel selection, and max-NDVI pixel selection to best represent vegetation type and seasonal variation.
+*Imagery and compositing*: The study covers 17 years of Landsat (2007-2024). I used Landsat 5 imagery for 2007 and Landsat 8 imagery for 2024, both through Google Earth Engine. For each sensor I built a year-long composite with cloud and cloud-shadow masking and quality pixel selection. Max-NDVI pixel selection kept the composites true to vegetation type and seasonal variation.
 
-*Classification Schema*: A 9-class two-date change detection schema was designed to distinguish stable land cover from conversion to developed land, with three dedicated development conversion classes to isolate where and from what cover type new development occurred:
+*Classification schema*: I designed a 9-class, two-date change detection schema that separates stable land cover from conversion to developed land. Three classes are dedicated to development conversion, to show where new development happened and what cover it replaced:
 
 | Class | Description |
 |---|---|
@@ -460,31 +470,35 @@ A structured geodatabase pipeline that processes raw parcel data (ReGrid) into a
 | Stable Other | Water, reservoirs, golf courses, crop fields, snow |
 | Other to Other | Uncategorized change: vegetation loss, reservoir fill/drain, riverbanks |
 
-*Model*: Random Forest classifier (200 decision trees), trained on reference data collected in Google Earth Engine. Accuracy assessed using stratified random sampling, weighted confusion matrices, area estimates, and uncertainty quantification (standard error per class).
+*Model*: A Random Forest classifier with 200 decision trees, trained on reference data collected in Google Earth Engine. I assessed accuracy with stratified random sampling, weighted confusion matrices, area estimates and uncertainty quantification (standard error per class).
 
-**Key Findings:**
+**Key findings:**
 
-- The map flags ~16,600 ha of new development across the three conversion classes, but that is a raw mapped area. The accuracy assessment below adjusts it to ~5,700 ha, with wide uncertainty.
-- The largest raw conversion class, **Bare to Developed** (~12,000 ha mapped), carries a user's accuracy of only 0.12, so most of that area is commission error; its accuracy-adjusted estimate is closer to ~2,000 ha.
-- New development, wherever it landed, concentrated around **Santa Clarita**, exactly where the 2025 FHSZ update expanded the Very High zones: development and hazard designation have tracked together.
-- **Rolling Hills** (southern LA County) showed the largest FHSZ loss between maps, where the 2025 update reclassified established developed areas downward.
-- The stable classes classified reliably (Stable Developed, Stable Herbaceous, and Stable Tree all with strong accuracy); the weakness is concentrated in the rare development-conversion classes.
+- The map flags about 16,600 ha of new development across the three conversion classes. That is raw mapped area, and the accuracy assessment below adjusts it to about 5,700 ha, with wide uncertainty.
+- **Bare to Developed**, the largest raw conversion class (about 12,000 ha mapped), has a user's accuracy of only 0.12. Most of that area is commission error, and its accuracy-adjusted estimate is closer to 2,000 ha.
+- Wherever it landed, new development concentrated around **Santa Clarita**. That is exactly where the 2025 FHSZ update expanded the Very High zones, so development and hazard designation have tracked together.
+- **Rolling Hills** in southern LA County showed the largest FHSZ loss between the maps. There the 2025 update moved established developed areas to a lower hazard class.
+- The stable classes classified reliably: Stable Developed, Stable Herbaceous and Stable Tree all have strong accuracy. The weakness is in the rare development-conversion classes.
 
-**Accuracy assessment, reproduced and stress-tested.** I rebuilt the assessment from the 317 map and reference points and applied Olofsson et al. (2014) good-practice estimation. Full code and results are in a separate repo: [github.com/ahotimski00/fhsz-accuracy-assessment](https://github.com/ahotimski00/fhsz-accuracy-assessment). Area-adjusted overall accuracy is **67% (± 5%)**. Two things the assessment makes explicit: the three development classes rest on only 3 to 30 reference points each, so their individual accuracies carry wide confidence intervals; and because Bare to Developed has low user's accuracy, the raw mapped area of new development (~16,600 ha) corrects to a design-based estimate near ~5,700 ha. A class-merge sensitivity test shows that collapsing the two spectrally-similar stable-vegetation classes raises overall accuracy to 79%, locating most of the remaining error in green-vegetation confusion rather than development detection.
+**Accuracy assessment, reproduced and stress-tested.** I rebuilt the assessment from the 317 map and reference points and applied Olofsson et al. (2014) good-practice estimation. The code and results are in a separate repo: [github.com/ahotimski00/fhsz-accuracy-assessment](https://github.com/ahotimski00/fhsz-accuracy-assessment). Area-adjusted overall accuracy is **67% (± 5%)**. The assessment makes two things explicit:
+- The three development classes rest on only 3 to 30 reference points each, so their individual accuracies have wide confidence intervals.
+- Bare to Developed has low user's accuracy. That's why the raw mapped area of new development (about 16,600 ha) corrects to a design-based estimate near 5,700 ha.
 
-![Reproduced confusion matrix](/assets/img/fhsz_confusion_matrix.png)
+A class-merge sensitivity test shows where most of the remaining error sits. Merging the two spectrally similar stable-vegetation classes raises overall accuracy to 79%. So most of the error is confusion between kinds of green vegetation, not errors in detecting development.
 
-![Per-class accuracy with 95% confidence intervals](/assets/img/fhsz_per_class_accuracy.png)
+![Reproduced confusion matrix](/assets/img/fhsz_confusion_matrix.png){: loading="lazy"}
 
-**Key Takeaway:** Communities now living in Very High Fire Hazard Severity Zones were largely developed before the hazard designation existed or was enforced. That lag between land cover change and official hazard zoning is a structural gap in municipal planning and insurance regulation.
+![Per-class accuracy with 95% confidence intervals](/assets/img/fhsz_per_class_accuracy.png){: loading="lazy"}
 
-**Hazard is not risk: the 2025 Palisades fire.** This classification can see where and when development happened, but not whether a building can survive a fire. After the January 2025 Palisades fire, blocks inside the Very High zone burned while individual homes came through intact. Two neighbors make the point: a house built in 1951 survived while its neighbor built in 2006 burned. The older house had been updated with modern fire-resistant materials; the newer one was built to code but not hardened to the same standard. Owners can retrofit their own homes, but system-wide change usually waits on a top-down fire code, which is defined by the FHSZ map. The absence of a parcel-level risk layer (the kind property insurers now build) is keenly felt, as hazard layers are not updated frequently enough to capture a fast-changing environment.
+**Key takeaway:** The communities now living in Very High Fire Hazard Severity Zones were mostly built before the hazard designation existed or was enforced. That lag between land cover change and official hazard zoning is a structural gap in municipal planning and insurance regulation.
 
-![Post-fire aerial of the Palisades burn zone, with boxes marking homes that survived amid destroyed blocks](/assets/img/fhsz_burn_context.png)
+**Hazard is not risk: the 2025 Palisades fire.** This classification shows where and when development happened, but not whether a building can survive a fire. After the January 2025 Palisades fire, blocks inside the Very High zone burned while individual homes came through intact. Two neighbors make the point: a house built in 1951 survived, and the house next door, built in 2006, burned. The older house had been updated with modern fire-resistant materials. The newer one was built to code but not hardened to the same standard. Owners can retrofit their own homes, but system-wide change usually waits for a top-down fire code, and the FHSZ map defines where that code applies. The missing piece is a parcel-level risk layer, the kind property insurers now build. Hazard layers aren't updated often enough to keep up with a fast-changing environment.
 
-![Two neighboring homes in the Palisades burn zone: the 2006 build burned while the older 1951 build, updated with fire-resistant materials, survived](/assets/img/fhsz_home_comparison.png)
+![Post-fire aerial of the Palisades burn zone, with boxes marking homes that survived amid destroyed blocks](/assets/img/fhsz_burn_context.webp){: loading="lazy"}
 
-*Map history: LA County's LRA Very High FHSZ maps were released in draft/recommended form in 2007-2008 and formally issued in 2011; the 2025 revision is the first comprehensive update since. The earlier boundary in this study is the 2007 draft/recommended layer. Source: [CAL FIRE Office of the State Fire Marshal](https://osfm.fire.ca.gov/what-we-do/community-wildfire-preparedness-and-mitigation/fire-hazard-severity-zones).*
+![Two neighboring homes in the Palisades burn zone: the 2006 build burned while the older 1951 build, updated with fire-resistant materials, survived](/assets/img/fhsz_home_comparison.webp){: loading="lazy"}
+
+*Map history: CAL FIRE released LA County's LRA Very High FHSZ maps in draft (recommended) form in 2007-2008 and formally issued them in 2011. The 2025 revision is the first comprehensive update since. This study's earlier boundary is the 2007 draft (recommended) layer. Source: [CAL FIRE Office of the State Fire Marshal](https://osfm.fire.ca.gov/what-we-do/community-wildfire-preparedness-and-mitigation/fire-hazard-severity-zones).*
 
 </details>
 
@@ -492,15 +506,15 @@ A structured geodatabase pipeline that processes raw parcel data (ReGrid) into a
   <button class="carousel-btn left" onclick="scrollCarousel('carousel2', -1)">&#10094;</button>
   <div class="carousel" id="carousel2">
     <figure>
-      <img src="/assets/img/fhsz_map_comparison.jpg" alt="2007 vs 2025 FHSZ boundary comparison, LA County">
+      <img src="/assets/img/fhsz_map_comparison.jpg" loading="lazy" alt="2007 vs 2025 FHSZ boundary comparison, LA County">
       <figcaption>2007 vs. 2025 CAL FIRE FHSZ boundary changes in LA County: blue areas gained Very High designation, red areas lost it.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/fhsz_landsat_composite.jpg" alt="Landsat 2007 annual composite, LA County">
+      <img src="/assets/img/fhsz_landsat_composite.jpg" loading="lazy" alt="Landsat 2007 annual composite, LA County">
       <figcaption>Landsat 5 annual composite (2007): max-NDVI pixel selection with cloud and cloud shadow masking over the study area.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/fhsz_classification_output.jpg" alt="Land cover change classification output map">
+      <img src="/assets/img/fhsz_classification_output.jpg" loading="lazy" alt="Land cover change classification output map">
       <figcaption>Random Forest classification output showing land cover change classes across the 168,490 ha study area, 2007-2024.</figcaption>
     </figure>
   </div>

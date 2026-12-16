@@ -67,14 +67,14 @@ Open-source libraries and interactive demos that stand on their own outside the 
 **Demo results:**
 
 - Solar siting, San Diego County: buildable land cover and low slope leave 113 utility-scale candidates out of 25,000 parcels.
-- Tree equity, Los Angeles County: low canopy in an urban setting marks 6,213 of 6,591 block groups as priority planting areas.
+- Tree equity, Los Angeles County: low canopy in an urban setting marks 6,213 of 6,591 block groups as priority planting areas. The cutoffs are under 5% trees and at least 70% built area in the 10 m IO LULC 2023 land cover map.
 - Wildfire WUI (wildland-urban interface), San Diego County: a screen for any MTBS burn severity finds 45 parcels in the 2007 Witch Fire perimeter.
 
 **Approach:**
 
 I used `exactextract` for the coverage math. The textbook zonal statistics workflow vectorizes the raster, intersects it with the polygons and sums the area of each fragment. That miscounts pixels on polygon edges, because a pixel half inside the polygon is either counted whole or dropped, and it builds large intermediate vector tables along the way. `exactextract` computes each pixel's exact fractional overlap in C++, which gives cleaner numbers with less code.
 
-I read rasters remotely as Cloud-Optimized GeoTIFFs. The LCMAP and MTBS rasters cover the continental U.S. and run to tens of gigabytes each (LCMAP is about 30 GB). The usual workflow downloads the scene, clips it locally and then runs the analysis. cogsieve uses GDAL's `/vsicurl/` driver through rasterio to send HTTP range requests for only the tiles that overlap each polygon's bounding box, so even a statewide screen pulls tens of megabytes.
+I read rasters remotely as Cloud-Optimized GeoTIFFs. The LCMAP and MTBS rasters cover the continental U.S. and run to tens of gigabytes each (LCMAP is about 30 GB). The usual workflow downloads the scene, clips it locally and then runs the analysis. cogsieve uses GDAL's `/vsicurl/` driver through rasterio to send HTTP range requests for only the tiles that overlap each polygon's bounding box. Screening all 6,591 census block groups in Los Angeles County for the tree equity demo downloaded 4.4 MB in 163 range requests.
 
 Each screen is one frozen `CoverageScreen` dataclass that holds the raster URL, pass classes, track classes, threshold and an `invert` flag. Solar siting looks for parcels with high buildable land cover and tree equity looks for block groups with low canopy cover, and the only difference between the two is the class codes and the flag. That kept the wildfire and tree equity demos to a few hundred lines each, with no changes to the engine.
 
@@ -100,7 +100,7 @@ The code is typed with mypy and linted with ruff, and CI runs on GitHub Actions 
 
 The ownership pipeline, end to end:
 
-<img src="/assets/img/parcel_lineage_workflow.png" width="760" alt="parcel-lineage ownership reconciliation workflow: fetch parcels, normalize owner names, reconcile owners, aggregate acreage, rank and map">
+<img src="/assets/img/parcel_lineage_workflow.png" loading="lazy" width="760" alt="parcel-lineage ownership reconciliation workflow: fetch parcels, normalize owner names, reconcile owners, aggregate acreage, rank and map">
 
 **Live on real data:** `fetch_parcels` pulls any public ArcGIS REST parcel layer via a `ParcelSource` config. Pointed at New York's statewide service for Hamilton County (Adirondack timberland), the reconciliation collapses 711 raw owner strings to 684, and a curated alias rolls a known timberland family together:
 
@@ -113,11 +113,11 @@ The ownership pipeline, end to end:
 
 The merged-name counts are the point: Lyme Timber is recorded under 7 distinct LLC names ("Lyme Adirondack Timberlands II", "Lyme / LAT I, LLC", "Lyme Adk Timberlands II, LLC", and more), so without reconciliation it looks like several mid-sized owners instead of the single largest private holder in the county.
 
-![Largest private landowners in Hamilton County, NY after owner-name reconciliation; owners whose names were merged are highlighted](/assets/img/parcel_lineage_hamilton.png)
+![Largest private landowners in Hamilton County, NY after owner-name reconciliation; owners whose names were merged are highlighted](/assets/img/parcel_lineage_hamilton.png){: loading="lazy"}
 
 Fetching geometry as well maps where those holdings sit: the six largest private owners' parcels, colored, across Hamilton County.
 
-<img src="/assets/img/parcel_lineage_hamilton_map.png" width="480" alt="Map of Hamilton County parcels with the six largest private owners colored">
+<img src="/assets/img/parcel_lineage_hamilton_map.png" loading="lazy" width="480" alt="Map of Hamilton County parcels with the six largest private owners colored">
 
 **Approach:**
 

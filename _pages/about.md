@@ -25,8 +25,8 @@ Coursework: Advanced GIS, Remote Sensing, Data Structures, Python Programming, S
 
 - Built an ArcPy pipeline that screened 1,462,204 parcels across 482 counties in 5 states for farmland easement suitability, and published the 425,956 suitable parcels as a ready-to-use ArcGIS Online layer. Site selection went from up to 25 hours to about 10 minutes, saving an estimated 300 staff hours a year.
 - Built a scheduled one-way sync in-house that updates our ArcGIS Online project layers from Salesforce. It only reads from Salesforce, can't delete features and sends proposed matches to a person for review. Moving to production.
-- Built an agentic GIS pipeline: a Claude-based agent plans each map or analysis request and calls `gis_tools`, a Python/ArcPy tool layer I wrote, to produce branded maps, analyses and web maps. Turnaround went from months to about a day. Leading the GIS team's adoption of AI tools.
-- Designed geodatabase tracking land parcelization, boundary changes, and ownership transfers; built custom fuzzy-matching package to resolve owner name inconsistencies at scale; reduced manual QA by 93%
+- Built an agentic GIS pipeline: a Claude-based agent plans each map or analysis request and calls a Python and ArcPy tool layer I wrote to produce branded maps, analyses and web maps. Large analyses take about 10 hours of active time instead of 60 (estimated). Leading the GIS team's adoption of AI tools.
+- Designed geodatabase tracking land parcelization, boundary changes, and ownership transfers; built custom fuzzy-matching package to resolve owner name inconsistencies at scale; cut manual QA review per state run by 93%
 - Applied CCDC in Google Earth Engine across ~20,000 acres for historical forest disturbance and carbon accounting
 
 **PLACES Lab, Boston University**, Research Assistant *(May-Aug 2025)*

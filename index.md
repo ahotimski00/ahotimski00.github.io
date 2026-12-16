@@ -4,7 +4,7 @@ author_profile: true
 title: "Al Hotimski"
 excerpt: "Geospatial Data Scientist"
 ---
-Geospatial Data Scientist at The Conservation Fund. I build data systems and analytical models that make sense of a landscape: land ownership, urban growth, fire risk, and conservation opportunity. Currently working on GIS agents. MS in Remote Sensing and Geospatial Sciences from Boston University.
+Geospatial Data Scientist at The Conservation Fund. I build GIS tools and data pipelines for non-technical staff. MS in Remote Sensing and Geospatial Sciences from Boston University.
 
 Outside of work I enjoy painting with watercolors, reading, and teaching friends to play pickleball.
 
@@ -59,7 +59,7 @@ Outside of work I enjoy painting with watercolors, reading, and teaching friends
 
 ### [Screening 1.4 million parcels for USDA farmland easements](/projects/#farm-parcel)
 
-I built an ArcGIS Pro Python pipeline that screened 1,462,204 parcels of 20-300 acres across 482 counties in 5 states against live USDA SSURGO soils and NLCD land-cover services. I published the 425,956 suitable parcels as a ready-to-use ArcGIS Online layer, with Arcade pop-ups and charts in a web map, so staff no longer run the analysis themselves. Each county runs unattended in its own process, with retries, a checkpoint to resume from and QA checks before release.
+Across 482 counties in 5 states, my ArcGIS Pro Python pipeline screened 1,462,204 parcels of 20-300 acres against live USDA SSURGO soils and NLCD land-cover services. I published the 425,956 suitable parcels as a ready-to-use ArcGIS Online layer, with Arcade pop-ups and charts in a web map, so staff no longer run the analysis themselves. Each county runs unattended in its own process, with retries, a checkpoint to resume from and QA checks before release.
 **Site selection went from up to 25 hours by hand to about 10 minutes. That saves an estimated 300 staff hours a year.**
 `Python` `ArcPy` `ArcGIS Online` `Arcade` `SSURGO` `NLCD`
 
@@ -74,7 +74,7 @@ I built an ArcGIS Pro Python pipeline that screened 1,462,204 parcels of 20-300 
 
 ### [cogsieve](/tools/#cogsieve)
 
-I wrote cogsieve to find which parcels are mostly forested, buildable or high-risk without downloading whole raster scenes. It reads only the pixels it needs from rasters stored in the cloud and measures each parcel's exact coverage, so a county's parcels can go through several screens in seconds. The demos run on public data for solar siting, tree equity and wildfire risk.
+This library finds which parcels are mostly forested, buildable or high-risk without downloading whole raster scenes. It reads only the pixels it needs from rasters stored in the cloud and measures each parcel's exact coverage, so a county's parcels can go through several screens in seconds. The demos run on public data for solar siting, tree equity and wildfire risk.
 **Open source (MIT) and 30x faster than rasterstats, the usual pure-Python tool, in my benchmark.** [Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) (may take a minute to wake up) · [GitHub](https://github.com/ahotimski00/cogsieve)
 `Python` `rasterio` `geopandas` `exactextract` `COG` `Streamlit`
 
@@ -89,8 +89,8 @@ I wrote cogsieve to find which parcels are mostly forested, buildable or high-ri
 
 ### [Agentic GIS pipeline](/projects/#ai-assisted-gis)
 
-I built an agentic GIS pipeline at The Conservation Fund. Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each one into steps, pulls data from ArcGIS Online, Salesforce and the web, and produces branded maps, analyses and web maps from templates. A deterministic Python tool layer I wrote does the spatial work, so the outputs are consistent and checkable. Non-coding GIS staff can use it too.
-**Turnaround went from months to about a day.**
+Map and analysis tickets at The Conservation Fund come in as natural-language requests to an agentic GIS pipeline I built. The orchestrator, a Claude-based agent, breaks each one into steps, pulls data from ArcGIS Online and the web, and produces branded maps, analyses and web maps from templates. For Salesforce data it writes a script that moves the records where they're needed, so the model never reads them. A deterministic Python tool layer I wrote does the spatial work, so the outputs are consistent and checkable. Non-coding GIS staff can use it too.
+**Large analyses now take about 10 hours of my time instead of 60, and quick map requests about 5 minutes instead of an hour (my estimates).**
 `Python` `ArcPy` `ArcGIS Online` `Claude Code` `Salesforce`
 
 </div>
@@ -99,12 +99,12 @@ I built an agentic GIS pipeline at The Conservation Fund. Map and analysis ticke
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#restoration-sites" tabindex="-1" aria-hidden="true"><img src="/assets/img/restoration_site_explorer.png" alt="" loading="lazy"></a><a class="live-badge" href="https://ahotimski00.github.io/restoration-site-explorer/" aria-label="Open the live Restoration Site Explorer">Live app <span aria-hidden="true">↗</span></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#restoration-sites" tabindex="-1" aria-hidden="true"><img src="/assets/img/restoration_site_explorer.webp" alt="" loading="lazy"></a><a class="live-badge" href="https://ahotimski00.github.io/restoration-site-explorer/" aria-label="Open the live Restoration Site Explorer">Live app <span aria-hidden="true">↗</span></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Restoration Site Explorer](/projects/#restoration-sites)
 
-I built an interactive ArcGIS map of 7,247 candidate ecological restoration sites in New Jersey, scored from 2024 NLCD land cover and tagged with PAD-US protection status. A Python pipeline grids the state into H3 hexagons and uses cogsieve to measure each one's exact land cover. The React and TypeScript app has filters, charts that update with them and a plain-English explanation for every site.
+On this interactive ArcGIS map, 7,247 candidate ecological restoration sites in New Jersey are scored from 2024 NLCD land cover and tagged with PAD-US protection status. A Python pipeline grids the state into H3 hexagons and uses cogsieve to measure each one's exact land cover. The React and TypeScript app has filters, charts that update with them and a plain-English explanation for every site.
 **Open source (MIT). A test checks that the map and the charts always select the same sites.** [Live demo](https://ahotimski00.github.io/restoration-site-explorer/) · [GitHub](https://github.com/ahotimski00/restoration-site-explorer)
 `React` `TypeScript` `ArcGIS Maps SDK for JavaScript` `Chart.js` `Python` `H3` `cogsieve`
 
@@ -119,7 +119,7 @@ I built an interactive ArcGIS map of 7,247 candidate ecological restoration site
 
 ### [Trail Extractor](/projects/#trail-extractor)
 
-I built a web map that finds every OpenStreetMap trail inside a property boundary, for land trust and conservation staff planning trail access. It takes a drawn area, a zipped shapefile or GeoJSON, queries the Overpass API, clips the trails to the exact boundary and maps them with filters and length charts. Downloads come as GeoJSON, a shapefile or KML, and uploaded files never leave the browser.
+Land trust and conservation staff planning trail access can use this web map to find every OpenStreetMap trail inside a property boundary. It takes a drawn area, a zipped shapefile or GeoJSON, queries the Overpass API, clips the trails to the exact boundary and maps them with filters and length charts. Downloads come as GeoJSON, a shapefile or KML, and uploaded files never leave the browser.
 **Open source (MIT), with 105 tests. On the Acadia National Park boundary it finds 766 trail segments, 187 miles and 159 named trails.** [Live demo](https://ahotimski00.github.io/trail-extractor/) · [GitHub](https://github.com/ahotimski00/trail-extractor)
 `React` `TypeScript` `ArcGIS Maps SDK for JavaScript` `OpenStreetMap` `Overpass API` `Turf`
 
@@ -129,12 +129,12 @@ I built a web map that finds every OpenStreetMap trail inside a property boundar
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#conservation-network" tabindex="-1" aria-hidden="true"><img src="/assets/img/conservation_network_overview.png" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#conservation-network" tabindex="-1" aria-hidden="true"><img src="/assets/img/conservation_network_overview.webp" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Conservation Network Map: Maine](/projects/#conservation-network)
 
-I built an interactive map of how Maine's conservation organizations connect to each other, to funders and to governments, using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests and matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Organizations only, no person names.
+How do Maine's conservation organizations connect to each other, to funders and to governments? My interactive map answers that using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests and matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Organizations only, no person names.
 **476 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% to 99.0% name-matching precision on held-out and hand-labeled checks.** {% comment %}TODO(Al): add "Open source (MIT)" and the GitHub link once the repo is public.{% endcomment %}
 `TypeScript` `MapLibre` `sigma.js` `D3` `Python` `Entity Resolution`
 
@@ -149,7 +149,7 @@ I built an interactive map of how Maine's conservation organizations connect to 
 
 ### [chm-3dep: canopy height from USGS 3DEP lidar](/projects/#canopy-height)
 
-I wrote a Python command-line tool that turns a boundary file into a 1 m canopy height map and forest structure summary from free USGS 3DEP lidar and PDAL. It reads only the lidar under the boundary, measures every point's height above the ground beneath it and masks buildings. It writes Cloud-Optimized GeoTIFFs, per-hectare statistics, tree tops and crowns, and a change map between surveys. I ran it on 1,239 ha at the Smithsonian Conservation Biology Institute in Virginia and compared it with two global canopy height maps.
+Give this Python command-line tool a boundary file and it returns a 1 m canopy height map and forest structure summary from free USGS 3DEP lidar and PDAL. It reads only the lidar under the boundary, measures every point's height above the ground beneath it and masks buildings. It writes Cloud-Optimized GeoTIFFs, per-hectare statistics, tree tops and crowns, and a change map between surveys. I ran it on 1,239 ha at the Smithsonian Conservation Biology Institute in Virginia and compared it with two global canopy height maps.
 **Open source (MIT), with 47 tests. Meta's newest global map reads 9 m short in the tallest forest there, and ETH's reads 13 to 15 m too tall over fields and young stands.** [Live map](https://ahotimski00.github.io/chm-3dep/) · [GitHub](https://github.com/ahotimski00/chm-3dep)
 `Python` `PDAL` `rasterio` `geopandas` `scikit-image` `STAC` `OpenLayers`
 
@@ -180,7 +180,7 @@ An open-source library that reconciles messy county parcel owner names into thei
 ### [Land ownership and boundary change detection](/projects/#land-ownership)
 
 An automated pipeline that resolves LLC ownership structures in county parcel records and detects ownership and boundary changes between time-stamped snapshots using spatial overlay analysis and symmetric difference.
-**93% reduction in manual QA review. Longitudinal ownership intelligence across the Southeast U.S.**
+**93% reduction in manual QA review per state run, from about 2 analyst-weeks to under a day. Longitudinal ownership intelligence across the Southeast U.S.**
 `Python` `SQL` `Data Harmonization` `Relational DB` `Spatial Overlay` `ReGrid`
 
 </div>
@@ -194,7 +194,7 @@ An automated pipeline that resolves LLC ownership structures in county parcel re
 
 ### [Salesforce → ArcGIS Online sync](/projects/#salesforce-sync)
 
-I built a scheduled one-way sync, in-house, that updates our project layers in ArcGIS Online from project records in Salesforce. It only reads from Salesforce, can't delete map features and sends proposed matches to a person for review.
+A scheduled one-way sync I built in-house updates our project layers in ArcGIS Online from project records in Salesforce. It only reads from Salesforce, can't delete map features and sends proposed matches to a person for review.
 **Moving to production.**
 `Salesforce` `ArcGIS Online` `Data sync` `Testing`
 
@@ -209,7 +209,7 @@ I built a scheduled one-way sync, in-house, that updates our project layers in A
 
 ### [Habitat mitigation credit estimator](/projects/#habitat-credits)
 
-I built an ArcGIS Pro toolbox that Conservation Fund staff use to estimate the mitigation credits a potential project could generate. It classifies every acre of the property into a crediting type: habitat interior takes priority, followed by edge zones and then distance from habitat. The tool also handles protected-land seams and writes a gap report each run.
+Conservation Fund staff use this ArcGIS Pro toolbox to estimate the mitigation credits a potential project could generate. It classifies every acre of the property into a crediting type: habitat interior takes priority, followed by edge zones and then distance from habitat. The tool also handles protected-land seams and writes a gap report each run.
 **It saves an estimated 108 staff hours a year.**
 `ArcGIS Pro` `Geoprocessing`
 
@@ -236,7 +236,7 @@ In California, a Very High Fire Hazard Severity Zone designation triggers strict
 
 - The LLM plans and orchestrates. A deterministic, tested tool layer does the spatial work, so the same inputs always give the same outputs.
 - Scheduled production pipelines run without an LLM in the loop.
-- Connections to systems of record are read-only and delete-protected, and credentials never enter the model's context.
+- Systems of record such as Salesforce are read-only to my tools, and their records and credentials never enter the model's context.
 - Tools ship with tests and a release script, and usage logs hide secrets.
 - A person reviews proposed matches and drafts before they're used.
 - I use Claude Code to write and test code.
