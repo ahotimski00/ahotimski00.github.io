@@ -131,7 +131,7 @@ Land trust and conservation staff planning trail access can use this web map to 
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#conservation-network" tabindex="-1" aria-hidden="true"><img src="/assets/img/conservation_network_overview.webp" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#conservation-network" tabindex="-1" aria-hidden="true"><img src="/assets/img/conservation_network_overview.webp" alt="" loading="lazy"></a><a class="live-badge" href="https://ahotimski00.github.io/conservation-network-map/" aria-label="Open the live Conservation Network Map">Live app <span aria-hidden="true">↗</span></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Conservation Network Map: Maine](/projects/#conservation-network)

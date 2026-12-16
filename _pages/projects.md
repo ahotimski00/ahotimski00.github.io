@@ -196,8 +196,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 **I built an interactive map of Maine's conservation organizations: where they hold land, how big they are, and how they connect to each other, to funders and to federal, state and tribal governments.** Every link on the map is a public record, and every record links back to its source. It covers organizations and public bodies only. No person names are collected or shown.
 
-{% comment %}TODO(Al): add the repository link (github.com/ahotimski00/conservation-network-map, MIT) once the repo is public.{% endcomment %}
-{% comment %}TODO(Al): add a "Live demo" link here and on the home card once the GitHub Pages build is deployed.{% endcomment %}
+**Live demo:** [ahotimski00.github.io/conservation-network-map](https://ahotimski00.github.io/conservation-network-map/) · **Code:** [github.com/ahotimski00/conservation-network-map](https://github.com/ahotimski00/conservation-network-map) (MIT)
 
 <figure class="demo-video" markdown="0">
   <video width="1920" height="1080" poster="/assets/video/conservation_network_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of the Conservation Network Map with captions: selecting Maine Coast Heritage Trust so its partners and land light up, the network turning in 3D with funding moving along its links, the federal money Sankey for that organization, then back to all federal conservation money in Maine">
