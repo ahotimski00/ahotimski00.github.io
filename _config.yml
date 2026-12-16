@@ -9,7 +9,7 @@ repository: "ahotimski00/ahotimski00.github.io"
 
 author:
   name: "Al Hotimski"
-  avatar: "/assets/img/icon_ah_circle.png"
+  avatar: "/assets/img/icon_ah_circle.webp"
   bio: "Geospatial Data Scientist at The Conservation Fund. MS in Remote Sensing & Geospatial Sciences."
   location: "New York City Area"
   links:
@@ -40,6 +40,7 @@ plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
   - jekyll-include-cache
+  - jekyll-redirect-from
 
 defaults:
   - scope:

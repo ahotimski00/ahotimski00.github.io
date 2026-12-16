@@ -3,6 +3,8 @@ layout: home
 author_profile: true
 title: "Al Hotimski"
 excerpt: "Geospatial Data Scientist"
+redirect_from:
+  - /about/
 ---
 Geospatial Data Scientist at The Conservation Fund. I build GIS tools and data pipelines for non-technical staff. MS in Remote Sensing and Geospatial Sciences from Boston University.
 
@@ -54,12 +56,12 @@ Outside of work I enjoy painting with watercolors, reading, and teaching friends
 ## Projects
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#farm-parcel" tabindex="-1" aria-hidden="true"><img src="/assets/img/wff_arcgis_screenshot.png" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#farm-parcel" tabindex="-1" aria-hidden="true"><img src="/assets/img/wff_arcgis_screenshot.webp" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Screening 1.4 million parcels for USDA farmland easements](/projects/#farm-parcel)
 
-Across 482 counties in 5 states, my ArcGIS Pro Python pipeline screened 1,462,204 parcels of 20-300 acres against live USDA SSURGO soils and NLCD land-cover services. I published the 425,956 suitable parcels as a ready-to-use ArcGIS Online layer, with Arcade pop-ups and charts in a web map, so staff no longer run the analysis themselves. Each county runs unattended in its own process, with retries, a checkpoint to resume from and QA checks before release.
+Across 482 counties in 5 states, my ArcGIS Pro Python pipeline screened 1,462,204 parcels of 20-300 acres against live USDA SSURGO soils and NLCD land-cover services. I published the 425,956 suitable parcels as a ready-to-use ArcGIS Online layer, with Arcade pop-ups and charts in a web map. Staff no longer run the analysis themselves. Each county runs unattended in its own process, with retries, a checkpoint to resume from and QA checks before release.
 **Site selection went from up to 25 hours by hand to about 10 minutes. That saves an estimated 300 staff hours a year.**
 `Python` `ArcPy` `ArcGIS Online` `Arcade` `SSURGO` `NLCD`
 
@@ -74,7 +76,7 @@ Across 482 counties in 5 states, my ArcGIS Pro Python pipeline screened 1,462,20
 
 ### [cogsieve](/tools/#cogsieve)
 
-This library finds which parcels are mostly forested, buildable or high-risk without downloading whole raster scenes. It reads only the pixels it needs from rasters stored in the cloud and measures each parcel's exact coverage, so a county's parcels can go through several screens in seconds. The demos run on public data for solar siting, tree equity and wildfire risk.
+This library finds which parcels are mostly forested, buildable or high-risk without downloading whole raster scenes. It reads only the pixels it needs from rasters stored in the cloud and measures each parcel's exact coverage. A county's parcels can go through several screens in seconds. The demos run on public data for solar siting, tree equity and wildfire risk.
 **Open source (MIT) and 30x faster than rasterstats, the usual pure-Python tool, in my benchmark.** [Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) (may take a minute to wake up) · [GitHub](https://github.com/ahotimski00/cogsieve)
 `Python` `rasterio` `geopandas` `exactextract` `COG` `Streamlit`
 
@@ -89,7 +91,7 @@ This library finds which parcels are mostly forested, buildable or high-risk wit
 
 ### [Agentic GIS pipeline](/projects/#ai-assisted-gis)
 
-Map and analysis tickets at The Conservation Fund come in as natural-language requests to an agentic GIS pipeline I built. The orchestrator, a Claude-based agent, breaks each one into steps, pulls data from ArcGIS Online and the web, and produces branded maps, analyses and web maps from templates. For Salesforce data it writes a script that moves the records where they're needed, so the model never reads them. A deterministic Python tool layer I wrote does the spatial work, so the outputs are consistent and checkable. Non-coding GIS staff can use it too.
+Map and analysis tickets at The Conservation Fund come in as natural-language requests to an agentic GIS pipeline I built. The orchestrator, a Claude-based agent, breaks each one into steps and pulls data from ArcGIS Online and the web. It produces branded maps, analyses and web maps from templates. For Salesforce data it writes a script that moves the records where they're needed, so the model never reads them. A deterministic Python tool layer I wrote does the spatial work, so the outputs are consistent and checkable. Non-coding GIS staff can use it too.
 **Large analyses now take about 10 hours of my time instead of 60, and quick map requests about 5 minutes instead of an hour (my estimates).**
 `Python` `ArcPy` `ArcGIS Online` `Claude Code` `Salesforce`
 
@@ -119,7 +121,7 @@ On this interactive ArcGIS map, 7,247 candidate ecological restoration sites in 
 
 ### [Trail Extractor](/projects/#trail-extractor)
 
-Land trust and conservation staff planning trail access can use this web map to find every OpenStreetMap trail inside a property boundary. It takes a drawn area, a zipped shapefile or GeoJSON, queries the Overpass API, clips the trails to the exact boundary and maps them with filters and length charts. Downloads come as GeoJSON, a shapefile or KML, and uploaded files never leave the browser.
+Land trust and conservation staff planning trail access can use this web map to find every OpenStreetMap trail inside a property boundary. It takes a drawn area, a zipped shapefile or GeoJSON and queries the Overpass API. It then clips the trails to the exact boundary and maps them with filters and length charts. Downloads come as GeoJSON, a shapefile or KML, and uploaded files never leave the browser.
 **Open source (MIT), with 105 tests. On the Acadia National Park boundary it finds 766 trail segments, 187 miles and 159 named trails.** [Live demo](https://ahotimski00.github.io/trail-extractor/) · [GitHub](https://github.com/ahotimski00/trail-extractor)
 `React` `TypeScript` `ArcGIS Maps SDK for JavaScript` `OpenStreetMap` `Overpass API` `Turf`
 
@@ -134,7 +136,7 @@ Land trust and conservation staff planning trail access can use this web map to 
 
 ### [Conservation Network Map: Maine](/projects/#conservation-network)
 
-How do Maine's conservation organizations connect to each other, to funders and to governments? My interactive map answers that using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests and matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Organizations only, no person names.
+How do Maine's conservation organizations connect to each other, to funders and to governments? My interactive map answers that using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests. It matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Organizations only, no person names.
 **473 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% to 99.0% name-matching precision on held-out and hand-labeled checks.** {% comment %}TODO(Al): add "Open source (MIT)" and the GitHub link once the repo is public.{% endcomment %}
 `TypeScript` `MapLibre` `sigma.js` `D3` `Python` `Entity Resolution`
 
@@ -219,12 +221,12 @@ Conservation Fund staff use this ArcGIS Pro toolbox to estimate the mitigation c
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#fire-hazard" tabindex="-1" aria-hidden="true"><img src="/assets/img/fhsz_classification_output.jpg" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#fire-hazard" tabindex="-1" aria-hidden="true"><img src="/assets/img/fhsz_classification_output.webp" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Urban growth in LA County's Very High Fire Hazard Severity Zones](/projects/#fire-hazard)
 
-In California, a Very High Fire Hazard Severity Zone designation triggers stricter wildfire building codes, so the map decides which new homes are built to that standard. Development expanded into LA County's Very High zones during the years the maps went unrevised, much of it before the designation applied. Across 17 years of Landsat (2007-2024), the classification maps ~16,600 ha of it; a full Olofsson accuracy assessment corrects that to ~5,700 ha.
+In California, a Very High Fire Hazard Severity Zone designation triggers stricter wildfire building codes. The map decides which new homes are built to that standard. Development expanded into LA County's Very High zones during the years the maps went unrevised, much of it before the designation applied. Across 17 years of Landsat (2007-2024), the classification maps ~16,600 ha of it; a full Olofsson accuracy assessment corrects that to ~5,700 ha.
 `GEE` `Random Forest` `Landsat` `Accuracy Assessment`
 
 </div>

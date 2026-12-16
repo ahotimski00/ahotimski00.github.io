@@ -9,14 +9,16 @@ $cream:         #f2efed;   // warm off-white (page bg)
 $light:         #f9f9f9;   // near-white (text on dark)
 $purple:        #8e7cc3;   // accent / links
 $purple-hover:  #7a69b0;
+$purple-text:   #6a55ad;   // link text, 5.2:1 on cream
+$purple-text-hover: #574496;
 
 // ── Override minimal-mistakes Sass variables before importing ─────
 $background-color:          $cream          !default;
 $text-color:                $dark           !default;
 $primary-color:             $purple         !default;
-$link-color:                $purple         !default;
-$link-color-hover:          $purple-hover   !default;
-$link-color-visited:        $purple         !default;
+$link-color:                $purple-text    !default;
+$link-color-hover:          $purple-text-hover !default;
+$link-color-visited:        $purple-text    !default;
 $masthead-link-color:       $light          !default;
 $masthead-link-color-hover: rgba(249,249,249,0.82) !default;
 $navicon-link-color-hover:  rgba(249,249,249,0.82) !default;
@@ -119,8 +121,8 @@ body {
 }
 
 .sidebar .author__urls a {
-  color: $purple;
-  &:hover { color: $purple-hover; }
+  color: $purple-text;
+  &:hover { color: $purple-text-hover; }
 }
 
 // Remove white padding ring from circular avatar
@@ -163,9 +165,9 @@ h2 { font-size: 1.5rem; border-bottom: 1px solid rgba(28,28,28,0.12); padding-bo
 
 // ── Links ─────────────────────────────────────────────────────────
 a {
-  color: $purple;
-  &:hover { color: $purple-hover; }
-  &:visited { color: $purple; }
+  color: $purple-text;
+  &:hover { color: $purple-text-hover; }
+  &:visited { color: $purple-text; }
 }
 
 // ── Page hero / intro text ────────────────────────────────────────
@@ -254,20 +256,20 @@ pre code {
   }
 
   a {
-    color: $purple;
-    &:hover { color: $purple-hover; }
+    color: $purple-text;
+    &:hover { color: $purple-text-hover; }
   }
 }
 
 // ── Buttons ───────────────────────────────────────────────────────
 .btn--primary {
-  background-color: $purple;
-  border-color: $purple;
+  background-color: $purple-text;
+  border-color: $purple-text;
   color: $light;
 
   &:hover {
-    background-color: $purple-hover;
-    border-color: $purple-hover;
+    background-color: $purple-text-hover;
+    border-color: $purple-text-hover;
     color: $light;
   }
 }

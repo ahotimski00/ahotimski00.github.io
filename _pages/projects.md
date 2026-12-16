@@ -73,7 +73,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
   <figcaption>Captioned replay of a test run, 1 minute 50 seconds: mapping Yellowstone National Park took 23 minutes from request to finished map, with 3 minutes of staff time.</figcaption>
 </figure>
 
-**How it works:** Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each request into steps, pulls data through tool integrations with ArcGIS Online and the web, and produces branded maps, analyses and web maps from the organization's templates. Requests range from a simple map to a layered, multi-step analysis that ends in a map. The agent handles the planning, and a deterministic Python and ArcPy tool layer I wrote does the spatial work. The same inputs always give the same outputs, so every draft is consistent and can be checked.
+**How it works:** Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each request into steps and pulls data through tool integrations with ArcGIS Online and the web. It produces branded maps, analyses and web maps from the organization's templates. Requests range from a simple map to a layered, multi-step analysis that ends in a map. The agent handles the planning, and a deterministic Python and ArcPy tool layer I wrote does the spatial work. The same inputs always give the same outputs, so every draft is consistent and can be checked.
 
 **Guardrails:** Systems of record such as Salesforce are read-only to the pipeline. It has read and write access to ArcGIS Online, where it publishes layers and web maps. For Salesforce data, the agent writes a script that reads the records and loads them where they're needed, so record contents never enter the model's context. Credentials never enter it either, and the logs hide secrets. Every project starts from the organization's templates, and an analyst reviews each draft before it's used. The tool layer has tests, a release script and usage logging.
 
@@ -116,7 +116,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 **The pipeline:** Python grids New Jersey into H3 resolution-8 hexagons, with areas computed in an equal-area projection (EPSG:5070). It reads the state's piece of the national NLCD raster from the cloud in one windowed read, about 15 seconds, instead of one request per hexagon. [cogsieve](/tools/#cogsieve) then gives each hexagon its exact share of every land cover class, counting partial pixels by area.
 
-**Scoring:** A hexagon becomes a site if at least 25% of it is converted land (cropland, pasture, barren ground or developed open space), no more than 40% is developed, and forest or wetland covers at least 15% of it or 25% of its six neighbors. The score weights the converted share (0.45), the forest and wetland share of the neighbors (0.40) and the wetland share of the hexagon and its neighbors (0.15), rescaled to 0-100. More land to restore, a better connection to existing habitat and signs of wet soils all raise it.
+**Scoring:** A hexagon becomes a site if it passes three tests. At least 25% of it is converted land (cropland, pasture, barren ground or developed open space). No more than 40% is developed. Forest or wetland covers at least 15% of it or 25% of its six neighbors. The score weights the converted share (0.45), the forest and wetland share of the neighbors (0.40) and the wetland share of the hexagon and its neighbors (0.15). It is rescaled to 0-100. More land to restore, a better connection to existing habitat and signs of wet soils all raise it.
 
 **The web app:** a static Vite, React and strict TypeScript site with no backend.
 
@@ -131,7 +131,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 *3. Keyboard and screen reader access*: hexagons drawn on a canvas can't take keyboard focus, so a Top sites list is the keyboard path to selecting one. Each chart has a text description of its values, the filtered count is announced to screen readers, and zoom animation is skipped when reduced motion is set.
 
-*4. A slot for an assistant*: a collapsed "Ask the assistant" panel sits on a typed interface. An assistant would see the current filters, the selected site and the visible sites, and could act only through typed actions (set filters, select a site) that the app checks and tests. Nothing is connected yet and no model is called.
+*4. A slot for an assistant*: a collapsed "Ask the assistant" panel sits on a typed interface. An assistant would see the current filters, the selected site and the visible sites. It could act only through typed actions (set filters, select a site) that the app checks and tests. Nothing is connected yet and no model is called.
 
 **What the score can't show:** Land cover is not land condition. "Converted" says nothing about soils, hydrology or whether a farm is in use. Ownership, cost and feasibility aren't included, hexagons aren't project boundaries, and the weights are a judgment call, not fit to restoration outcomes. GAP 4 protection includes farmland easements that block development but don't protect habitat.
 
@@ -176,17 +176,17 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
   <figcaption>The Acadia National Park boundary after a search, with trails styled by type next to the stats panel. Click the picture to open the live app.</figcaption>
 </figure>
 
-*1. A shapefile writer of its own*: the app writes the .shp, .shx and .dbf bytes itself, with multipart lines for trails the boundary cuts in two, UTF-8 attributes capped at 254 bytes without splitting a character, and 10-character field names made unique. Each zip also gets .prj and .cpg files and a README with the license and the full field names. Tests read the output back with shpjs.
+*1. A shapefile writer of its own*: the app writes the .shp, .shx and .dbf bytes itself. It writes trails the boundary cuts in two as multipart lines. UTF-8 attributes are capped at 254 bytes without splitting a character, and 10-character field names are made unique. Each zip also gets .prj and .cpg files and a README with the license and the full field names. Tests read the output back with shpjs.
 
 *2. Clipping at the property line*: Overpass gets the boundary simplified to 200 vertices and grown outward by the simplification tolerance, so no trail near the edge is missed. The app then cuts each trail at the exact boundary and recomputes its length, so totals count only what's inside.
 
-*3. A busy public server*: the Overpass API runs on volunteer servers and searches can take 30 to 60 seconds at peak times. The app sends one request at a time, makes up to three attempts with waits of 2 and 4 seconds, honors Retry-After and can be cancelled at any point, including between attempts. A newer search or a changed area cancels the old one, and a late result for a replaced area is dropped. The basemap has a fallback too: if the ArcGIS key is missing or rejected, the map switches to OpenStreetMap tiles and says so.
+*3. A busy public server*: the Overpass API runs on volunteer servers and searches can take 30 to 60 seconds at peak times. The app sends one request at a time and makes up to three attempts, with waits of 2 and 4 seconds. It honors Retry-After and can be cancelled at any point, including between attempts. A newer search or a changed area cancels the old one, and a late result for a replaced area is dropped. The basemap has a fallback too: if the ArcGIS key is missing or rejected, the map switches to OpenStreetMap tiles and says so.
 
 *4. One list behind the map, stats and downloads*: all app state lives in one React reducer. The filtered trail list is computed once and passed to the map, the charts and the download section, so a filter change updates all three at once. The ArcGIS map only draws that state and never keeps any of its own.
 
 *5. More than color*: the trail colors come from the Okabe-Ito palette, checked for color vision deficiency, and each trail type also has its own dash pattern. Drawing needs a pointer, so keyboard users can set the area by uploading a file and reach each named trail through a list under the charts.
 
-**What it can't tell you:** OpenStreetMap completeness varies. Some trails are missing, some mapped paths are informal or closed, and tags like surface and access are often blank, so the results are a starting inventory to check on the ground. Lengths are computed on a sphere, within about half a percent of an ellipsoidal calculation: close enough for trail planning, not survey grade.
+**What it can't tell you:** OpenStreetMap completeness varies. Some trails are missing, some mapped paths are informal or closed, and tags like surface and access are often blank. The results are a starting inventory to check on the ground. Lengths are computed on a sphere, within about half a percent of an ellipsoidal calculation: close enough for trail planning, not survey grade.
 
 </details>
 
@@ -225,9 +225,9 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 *2. Ego view and year slider*: the ego view puts one organization in the center with its direct partners on a ring. The year slider filters links and parcels by year, or steps through the years with Play.
 
-*3. Federal money*: a d3 Sankey follows prime awards from agency to program to recipient to place of performance. It uses prime awards only, so subaward dollars are never counted twice. Selecting one organization narrows it to that organization's money for work in Maine: its own awards, subawards it received and subawards it passed on, which the year slider steps through one year at a time.
+*3. Federal money*: a d3 Sankey follows prime awards from agency to program to recipient to place of performance. It uses prime awards only, so subaward dollars are never counted twice. Selecting one organization narrows it to that organization's money for work in Maine: its own awards, subawards it received and subawards it passed on. The year slider steps through them one year at a time.
 
-*4. Accessible tables*: every organization and every link is also in sortable, filterable tables that work from the keyboard, with CSV download, so none of the data is locked inside a canvas. The page has a skip link and a screen-reader live region, follows the system dark mode and reduced-motion settings, and keeps the selection in the URL so a view can be shared as a link.
+*4. Accessible tables*: every organization and every link is also in sortable, filterable tables that work from the keyboard, with CSV download. None of the data is locked inside a canvas. The page has a skip link and a screen-reader live region, and it follows the system dark mode and reduced-motion settings. It keeps the selection in the URL, so a view can be shared as a link.
 
 **Reading IRS filings without downloading them:** The IRS publishes 990 XML only in monthly zips of 70 MB to 3.7 GB. The pipeline reads each zip's central directory once through HTTP range requests (asking the server for only part of a file), then fetches single filings. Pulling 1,869 returns costs a few hundred MB of index files plus small reads, instead of tens of gigabytes. It also handles Deflate64-compressed members and batches split across sibling archives.
 
@@ -255,7 +255,7 @@ The map outlines that newer land, and each organization's panel says whether its
 
 **Privacy:** The 990 parser reads an allow-list of XML elements and never touches officer, compensation or individual-grant sections. Grants to individuals are dropped, and holder names that look like a person's are never matched, stored or logged.
 
-**Optional text extraction:** A separate command, outside the default build and off unless someone supplies an API key, sends listed public web pages to the Anthropic API and gets back partner organizations as structured output. A link is kept only if its supporting quote appears word for word in the page. These links show on the map as "from text, unverified" until a person accepts or rejects each one.
+**Optional text extraction:** A separate command sends listed public web pages to the Anthropic API and gets back partner organizations as structured output. It sits outside the default build and stays off unless someone supplies an API key. A link is kept only if its supporting quote appears word for word in the page. These links show on the map as "from text, unverified" until a person accepts or rejects each one.
 
 </details>
 
@@ -311,9 +311,9 @@ The map outlines that newer land, and each organization's panel says whether its
 - About 95,000 tree tops with crown outlines, plus height and cover statistics for every hectare
 - 38 ha of new canopy and 35 ha of canopy loss between the 2011 and 2020 surveys. New canopy is mostly old fields filling in, and loss follows clearings and forest edges.
 
-**Checking the global maps:** I sampled 2,000 random 10 m blocks and compared each product with the 95th percentile of the lidar heights in the block, the fair scale for maps made from satellite imagery.
+**Checking the global maps:** I sampled 2,000 random 10 m blocks and compared each product with the 95th percentile of the lidar heights in the block. That is the fair scale for maps made from satellite imagery.
 - Meta/WRI canopy height v2 reads 4.3 m short on average (r = 0.94). It's close where vegetation is under 5 m but 9.1 m short in stands 25 m and taller. Once crowns close, satellite imagery has little texture or shadow left to measure height from.
-- ETH Global Canopy Height 2020 reads 8.5 m too tall on average, and 13 to 15 m too tall over fields and young stands, but is close to the lidar in stands 25 m and taller. Its 10 m pixels, trained on 25 m footprints from NASA's GEDI space lidar, spread forest height into open ground nearby.
+- ETH Global Canopy Height 2020 reads 8.5 m too tall on average, and 13 to 15 m too tall over fields and young stands. It is close to the lidar in stands 25 m and taller. Its 10 m pixels, trained on 25 m footprints from NASA's GEDI space lidar, spread forest height into open ground nearby.
 
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
@@ -330,7 +330,7 @@ The map outlines that newer land, and each organization's panel says whether its
 
 *4. Buildings aren't trees*: this survey doesn't classify buildings, so they're set to 0 m using FEMA's footprints. The NEON research tower at SCBI needed its own mask, after it showed up as a 52 m tree.
 
-*5. Tests on real points*: 47 tests run in about 15 seconds. Two of them build a 200 m square of real 3DEP points stored in the repo, once as a single tile and once split into four, to check that tile seams don't show.
+*5. Tests on real points*: 47 tests run in about 15 seconds. Two of them build a 200 m square of real 3DEP points stored in the repo, once as a single tile and once split into four. This checks that tile seams don't show.
 
 **What it can't tell you:** The 2020 survey was flown in winter with the leaves off, so more pulses reach the ground and canopy cover reads low. Meta's maps show 70 to 71% cover against the lidar's 60%, and part of that gap is the missing leaves. The lidar (2020) and Meta's imagery (2018) are two years apart. Tree tops are canopy trees seen from above, not checked against field plots. The sparser 2011 survey biases change toward growth, so change is mapped on 5 m cells with a 200 m² minimum patch.
 
@@ -522,15 +522,15 @@ A class-merge sensitivity test shows where most of the remaining error sits. Mer
   <button class="carousel-btn left" onclick="scrollCarousel('carousel2', -1)">&#10094;</button>
   <div class="carousel" id="carousel2">
     <figure>
-      <img src="/assets/img/fhsz_map_comparison.jpg" loading="lazy" alt="2007 vs 2025 FHSZ boundary comparison, LA County">
+      <img src="/assets/img/fhsz_map_comparison.webp" loading="lazy" alt="2007 vs 2025 FHSZ boundary comparison, LA County">
       <figcaption>2007 vs. 2025 CAL FIRE FHSZ boundary changes in LA County: blue areas gained Very High designation, red areas lost it.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/fhsz_landsat_composite.jpg" loading="lazy" alt="Landsat 2007 annual composite, LA County">
+      <img src="/assets/img/fhsz_landsat_composite.webp" loading="lazy" alt="Landsat 2007 annual composite, LA County">
       <figcaption>Landsat 5 annual composite (2007): max-NDVI pixel selection with cloud and cloud shadow masking over the study area.</figcaption>
     </figure>
     <figure>
-      <img src="/assets/img/fhsz_classification_output.jpg" loading="lazy" alt="Land cover change classification output map">
+      <img src="/assets/img/fhsz_classification_output.webp" loading="lazy" alt="Land cover change classification output map">
       <figcaption>Random Forest classification output showing land cover change classes across the 168,490 ha study area, 2007-2024.</figcaption>
     </figure>
   </div>

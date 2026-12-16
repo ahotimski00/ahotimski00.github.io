@@ -2,6 +2,7 @@
 layout: single
 title: "About Me"
 permalink: /about/
+published: false
 author_profile: true
 ---
 
