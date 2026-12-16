@@ -1,6 +1,6 @@
 <svg viewBox="0 0 400 484" role="img" aria-labelledby="pd-ai-title pd-ai-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="pd-ai-title">How a staff request becomes a reviewed draft</title>
-  <desc id="pd-ai-desc">A staff member makes a GIS request in plain language. Claude Code handles it by calling tested gis_tools functions, which carry guardrails including read-only access, delete protection, secrets hidden in logs, projects from templates, usage logging, and tests with a release script. The output is a draft map, analysis or web map, which an analyst reviews.</desc>
+  <desc id="pd-ai-desc">A staff member makes a GIS request in plain language. Claude Code handles it by calling a tested Python and ArcPy tool layer, whose guardrails include read-only access to Salesforce, Salesforce records kept out of the model's context, secrets hidden in logs, projects from templates, usage logging, and tests with a release script. It produces a draft map, analysis or web map on the organization's templates, and an analyst reviews the draft.</desc>
   <defs>
     <marker id="pd-ah-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pd-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
   </defs>
@@ -13,18 +13,18 @@
   <text class="pd-sub" x="200" y="128" text-anchor="middle">AI agent with no access to credentials</text>
   <path class="pd-arrow" d="M200,141 V166" marker-end="url(#pd-ah-ai)"/>
   <rect class="pd-box" x="10" y="168" width="380" height="148" rx="8"/>
-  <text class="pd-title" x="200" y="190" text-anchor="middle">gis_tools</text>
-  <text class="pd-sub" x="200" y="208" text-anchor="middle">tested Python/ArcPy functions</text>
+  <text class="pd-title" x="200" y="190" text-anchor="middle">Python tool layer</text>
+  <text class="pd-sub" x="200" y="208" text-anchor="middle">tested Python and ArcPy functions</text>
   <rect class="pd-note" x="24" y="218" width="352" height="86" rx="6"/>
   <text class="pd-label" x="38" y="237">GUARDRAILS</text>
   <circle class="pd-dot" cx="40" cy="254" r="2.5"/>
-  <text class="pd-item" x="48" y="258">Read-only access</text>
+  <text class="pd-item" x="48" y="258">Read-only Salesforce</text>
   <circle class="pd-dot" cx="40" cy="272" r="2.5"/>
   <text class="pd-item" x="48" y="276">Secrets hidden in logs</text>
   <circle class="pd-dot" cx="40" cy="290" r="2.5"/>
   <text class="pd-item" x="48" y="294">Projects from templates</text>
   <circle class="pd-dot" cx="214" cy="254" r="2.5"/>
-  <text class="pd-item" x="222" y="258">Delete protection</text>
+  <text class="pd-item" x="222" y="258">No records in context</text>
   <circle class="pd-dot" cx="214" cy="272" r="2.5"/>
   <text class="pd-item" x="222" y="276">Usage logging</text>
   <circle class="pd-dot" cx="214" cy="290" r="2.5"/>
