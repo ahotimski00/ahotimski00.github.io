@@ -65,6 +65,14 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 **Tools:** Python · ArcPy · ArcGIS Online · Salesforce · Claude Code
 
+<figure class="demo-video" markdown="0">
+  <video width="1920" height="1080" poster="/assets/video/agentic_gis_yellowstone_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Captioned replay of a Claude Code session, no sound: a staff member asks for the acreage and a map of Yellowstone National Park, Claude asks eight questions with suggested answers, sets up the project, calculates acres by state from NPS and Census boundaries, fixes three map drafts, checks the saved map, and shows the finished map at 2,219,791 acres">
+    <source src="/assets/video/agentic_gis_yellowstone_demo.mp4" type="video/mp4">
+    <a href="/assets/video/agentic_gis_yellowstone_demo.mp4">Download the replay video</a>
+  </video>
+  <figcaption>Captioned replay of a test run, 1 minute 50 seconds: mapping Yellowstone National Park took 23 minutes from request to finished map, with 3 minutes of staff time.</figcaption>
+</figure>
+
 **How it works:** Map and analysis tickets come in as natural-language requests. The orchestrator, a Claude-based agent, breaks each request into steps, pulls data through tool integrations with ArcGIS Online and the web, and produces branded maps, analyses and web maps from the organization's templates. Requests range from a simple map to a layered, multi-step analysis that ends in a map. The agent handles the planning, and a deterministic Python and ArcPy tool layer I wrote does the spatial work. The same inputs always give the same outputs, so every draft is consistent and can be checked.
 
 **Guardrails:** Systems of record such as Salesforce are read-only to the pipeline. It has read and write access to ArcGIS Online, where it publishes layers and web maps. For Salesforce data, the agent writes a script that reads the records and loads them where they're needed, so record contents never enter the model's context. Credentials never enter it either, and the logs hide secrets. Every project starts from the organization's templates, and an analyst reviews each draft before it's used. The tool layer has tests, a release script and usage logging.
