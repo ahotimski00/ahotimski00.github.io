@@ -388,38 +388,6 @@ The map outlines that newer land, and each organization's panel says whether its
 
 </details>
 
-
-<div class="carousel-wrapper">
-  <button class="carousel-btn left" onclick="scrollCarousel('carousel1', -1)">&#10094;</button>
-  <div class="carousel" id="carousel1">
-    <figure>
-      <img src="/assets/img/TCF7.jpg" loading="lazy" alt="Owner name lookup against records database">
-      <figcaption>Referencing owner name with the records database to fetch a parent LLC.</figcaption>
-    </figure>
-    <figure>
-      <img src="/assets/img/TCF8.jpg" loading="lazy" alt="Similarity scoring for unmatched owner names">
-      <figcaption>When there's no exact match, a similarity score finds the closest record.</figcaption>
-    </figure>
-    <figure>
-      <img src="/assets/img/TCF9.jpg" loading="lazy" alt="Pipeline overview">
-      <figcaption>Pipeline overview.</figcaption>
-    </figure>
-    <figure>
-      <img src="/assets/img/TCF10.jpg" loading="lazy" alt="Parent LLC map, West Virginia">
-      <figcaption>Sample map of parent LLCs in West Virginia.</figcaption>
-    </figure>
-    <figure>
-      <img src="/assets/img/TCF11.jpg" loading="lazy" alt="County-level LLC maps">
-      <figcaption>Sample maps of parent LLCs at the county level in WV.</figcaption>
-    </figure>
-    <figure>
-      <img src="/assets/img/TCF12.jpg" loading="lazy" alt="Change type differentiation">
-      <figcaption>Differentiating change types between timestamps: owner, boundary, or both.</figcaption>
-    </figure>
-  </div>
-  <button class="carousel-btn right" onclick="scrollCarousel('carousel1', 1)">&#10095;</button>
-</div>
-
 ---
 
 ## Salesforce → ArcGIS Online sync {#salesforce-sync}

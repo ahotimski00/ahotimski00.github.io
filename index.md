@@ -54,7 +54,7 @@ Outside of work I enjoy painting with watercolors, reading, and teaching friends
 ## Projects
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#farm-parcel" tabindex="-1" aria-hidden="true"><img src="/assets/img/wff_arcgis_screenshot.png" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb project-row__thumb--diagram process-diagram" markdown="0"><a href="/projects/#farm-parcel" tabindex="-1" aria-hidden="true">{% include diagrams/farmland-screening.svg %}</a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Screening 1.4 million parcels for USDA farmland easements](/projects/#farm-parcel)
@@ -174,7 +174,7 @@ An open-source library that reconciles messy county parcel owner names into thei
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#land-ownership" tabindex="-1" aria-hidden="true"><img src="/assets/img/TCF10.jpg" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb project-row__thumb--contain" markdown="0"><a href="/projects/#land-ownership" tabindex="-1" aria-hidden="true"><img src="/assets/img/parcel_lineage_hamilton.png" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Land ownership and boundary change detection](/projects/#land-ownership)
@@ -267,7 +267,5 @@ More in the [agentic GIS pipeline case study](/projects/#ai-assisted-gis).
 ---
 
 ## Get in touch
-
-
 
 [Connect on LinkedIn](https://www.linkedin.com/in/al-hotimski/){: .btn .btn--primary}
