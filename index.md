@@ -182,7 +182,7 @@ An open-source library that reconciles messy county parcel owner names into thei
 ### [Land ownership and boundary change detection](/projects/#land-ownership)
 
 An automated pipeline that resolves LLC ownership structures in county parcel records and detects ownership and boundary changes between time-stamped snapshots using spatial overlay analysis and symmetric difference.
-**93% reduction in manual QA review per state run, from about 2 analyst-weeks to under a day. Longitudinal ownership intelligence across the Southeast U.S.**
+**93% reduction in manual QA review per state run, from about 2 analyst-weeks to under a day. A versioned record of ownership changes across the Southeast U.S.**
 `Python` `SQL` `Data Harmonization` `Relational DB` `Spatial Overlay` `ReGrid`
 
 </div>

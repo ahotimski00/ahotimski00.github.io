@@ -47,7 +47,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 *5. Publishing*: a ready-to-use data layer in ArcGIS Online, shown in a web map with Arcade pop-ups and charts.
 
-**What the screen can't tell you:** Passing the screen doesn't make a parcel eligible, because landowner interest and the program's own ranking aren't part of it. SSURGO soils are mapped at about 1:24,000, so small parcels inherit coarse soil polygons. NLCD's 30 m pixels mix cover types at parcel edges, and Regrid parcel boundaries and their dates vary by county.
+**Limits:** Passing the screen doesn't make a parcel eligible. Landowner interest and the program's own ranking decide that, and neither is part of the screen. SSURGO soils are mapped at about 1:24,000, so small parcels inherit coarse soil polygons. NLCD's 30 m pixels mix cover types at parcel edges, and Regrid parcel boundaries and their dates vary by county.
 
 {% comment %}TODO(Al): add next steps for the farmland screen.{% endcomment %}
 
@@ -112,13 +112,13 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
 
-**Sources:** USGS Annual NLCD 2024 land cover (30 m Cloud-Optimized GeoTIFF), PAD-US 4.1 for New Jersey and the 2024 Census boundary files. All of it is public.
+**Sources:** USGS Annual NLCD 2024 land cover (30 m Cloud-Optimized GeoTIFF), PAD-US 4.1 for New Jersey and the 2024 Census boundary files, all public.
 
 **The pipeline:** Python grids New Jersey into H3 resolution-8 hexagons, with areas computed in an equal-area projection (EPSG:5070). It reads the state's piece of the national NLCD raster from the cloud in one windowed read, about 15 seconds, instead of one request per hexagon. [cogsieve](/tools/#cogsieve) then gives each hexagon its exact share of every land cover class, counting partial pixels by area.
 
 **Scoring:** A hexagon becomes a site if it passes three tests. At least 25% of it is converted land (cropland, pasture, barren ground or developed open space). No more than 40% is developed. Forest or wetland covers at least 15% of it or 25% of its six neighbors. The score weights the converted share (0.45), the forest and wetland share of the neighbors (0.40) and the wetland share of the hexagon and its neighbors (0.15). It is rescaled to 0-100. More land to restore, a better connection to existing habitat and signs of wet soils all raise it.
 
-**The web app:** a static Vite, React and strict TypeScript site with no backend.
+**The web app:** Vite, React and strict TypeScript, served as static files with no backend.
 
 <figure>
   <a class="live-figure" href="https://ahotimski00.github.io/restoration-site-explorer/"><img src="/assets/img/restoration_site_explorer.webp" loading="lazy" alt="Open the live Restoration Site Explorer. Screenshot: New Jersey covered in green hexagons shaded by restoration opportunity score, with a sidebar of filters and a score legend"><span class="live-badge" aria-hidden="true">Live app ↗</span></a>
@@ -133,7 +133,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 *4. A slot for an assistant*: a collapsed "Ask the assistant" panel sits on a typed interface. An assistant would see the current filters, the selected site and the visible sites. It could act only through typed actions (set filters, select a site) that the app checks and tests. Nothing is connected yet and no model is called.
 
-**What the score can't show:** Land cover is not land condition. "Converted" says nothing about soils, hydrology or whether a farm is in use. Ownership, cost and feasibility aren't included, hexagons aren't project boundaries, and the weights are a judgment call, not fit to restoration outcomes. GAP 4 protection includes farmland easements that block development but don't protect habitat.
+**Limits:** The score reads land cover, which says nothing about land condition: "converted" land could have any soils or hydrology, and a farm may or may not be in use. Ownership, cost and feasibility aren't included, hexagons aren't project boundaries, and the weights are my judgment; I didn't fit them to restoration outcomes. GAP 4 protection includes farmland easements that block development but don't protect habitat.
 
 </details>
 
@@ -169,7 +169,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 **Sample run:** On the Acadia boundary the app finds 766 trail segments, 187 miles of trail and 159 named trails across Mount Desert Island, Schoodic Peninsula and Isle au Haut. A segment is one OpenStreetMap way and one trail is often several, so the named-trail count merges ways that share a name.
 
-**The web app:** a static Vite, React 19 and strict TypeScript site with no backend and 105 Vitest tests. The geometry, query, upload and export code never imports React or the map SDK, so the tests run it in Node.
+**The web app:** everything runs in the browser. It's built with Vite, React 19 and strict TypeScript and has 105 Vitest tests. The geometry, query, upload and export code never imports React or the map SDK, so the tests run it in Node.
 
 <figure>
   <a class="live-figure" href="https://ahotimski00.github.io/trail-extractor/"><img src="/assets/img/trail_extractor.png" loading="lazy" alt="Open the live Trail Extractor. Screenshot: trails on Mount Desert Island in Acadia National Park drawn in orange, blue and pink by trail type, next to a panel showing 187 miles of trail, 766 segments, 159 named trails and a bar chart of length by trail type"><span class="live-badge" aria-hidden="true">Live app ↗</span></a>
@@ -186,7 +186,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 *5. More than color*: the trail colors come from the Okabe-Ito palette, checked for color vision deficiency, and each trail type also has its own dash pattern. Drawing needs a pointer, so keyboard users can set the area by uploading a file and reach each named trail through a list under the charts.
 
-**What it can't tell you:** OpenStreetMap completeness varies. Some trails are missing, some mapped paths are informal or closed, and tags like surface and access are often blank. The results are a starting inventory to check on the ground. Lengths are computed on a sphere, within about half a percent of an ellipsoidal calculation: close enough for trail planning, not survey grade.
+**Limits:** OpenStreetMap completeness varies. Some trails are missing, some mapped paths are informal or closed, and tags like surface and access are often blank. The results are a starting inventory to check on the ground. Lengths are computed on a sphere, within about half a percent of an ellipsoidal calculation. That's close enough for trail planning but not for survey work.
 
 </details>
 
@@ -216,9 +216,9 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
 
-**Sources:** IRS Form 990 e-file XML and the IRS Business Master File, USAspending.gov awards and subawards, Maine Conserved Lands, PAD-US 4.1, and the Maine Land Trust Network and Land Trust Accreditation Commission directories. All of it is public.
+**Sources:** IRS Form 990 e-file XML and the IRS Business Master File, USAspending.gov awards and subawards, Maine Conserved Lands, PAD-US 4.1, and the Maine Land Trust Network and Land Trust Accreditation Commission directories. Every source is public.
 
-**The web app:** a static Vite and TypeScript site with no backend.
+**The web app:** Vite and TypeScript, with no backend.
 
 *1. Linked network and map*: a force-directed sigma.js network sits beside a MapLibre parcel map. Clicking an organization lights up its partners in the graph and its land on the map, and the side panel lists every link with its source record. Node color is sector, node area is annual budget and line width is dollars or number of records. Discs are pushed apart so none overlap, and clicking a color in either legend shows only that kind of organization or land. A 3D view lays the same network out in depth for orbiting and zooming, and loads only when someone switches to it.
 
@@ -250,7 +250,7 @@ The map outlines that newer land, and each organization's panel says whether its
 
 **Network analysis:** networkx computes degree, betweenness and Louvain clusters (with a fixed seed) on the collaboration links. A bridge score, betweenness times the number of other clusters among an organization's partners, picks out the organizations that tie clusters together. Coalition listings and dataset links are drawn but kept out of the metrics, so a directory doesn't show up as a hub.
 
-**What the records can't show:** Most partnerships never appear in a filing or dataset. 176 of 287 core Maine conservation organizations have no recorded link, and 120 of those file only a 990-N postcard with no financial data. The app labels them "no recorded link", which means no public record, not no relationship. An About panel gives each source's as-of date, the matching precision and the known gaps.
+**Limits:** Most partnerships never appear in a filing or dataset. 176 of 287 core Maine conservation organizations have no recorded link, and 120 of those file only a 990-N postcard with no financial data. The app labels them "no recorded link", which means no public record, not no relationship. An About panel gives each source's as-of date, the matching precision and the known gaps.
 
 **Privacy:** The 990 parser reads an allow-list of XML elements and never touches officer, compensation or individual-grant sections. Grants to individuals are dropped, and holder names that look like a person's are never matched, stored or logged.
 
@@ -317,7 +317,7 @@ The map outlines that newer land, and each organization's panel says whether its
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
 
-**Sources:** USGS 3DEP lidar from 2020 and 2011 (public domain), the SCBI outline from PAD-US, FEMA's USA Structures building footprints, and the Meta/WRI and ETH canopy height maps (CC BY 4.0). All of it is public.
+**Sources:** USGS 3DEP lidar from 2020 and 2011 (public domain), the SCBI outline from PAD-US, FEMA's USA Structures building footprints, and the Meta/WRI and ETH canopy height maps (CC BY 4.0).
 
 **The web map:** a static OpenLayers page that reads the canopy height and change Cloud-Optimized GeoTIFFs directly, with no tile server. `chm stac` also writes a STAC catalog describing every output file, with flight dates and projection.
 
@@ -331,7 +331,7 @@ The map outlines that newer land, and each organization's panel says whether its
 
 *5. Tests on real points*: 47 tests run in about 15 seconds. Two of them build a 200 m square of real 3DEP points stored in the repo, once as a single tile and once split into four. This checks that tile seams don't show.
 
-**What it can't tell you:** The 2020 survey was flown in winter with the leaves off, so more pulses reach the ground and canopy cover reads low. Meta's maps show 70 to 71% cover against the lidar's 60%, and part of that gap is the missing leaves. The lidar (2020) and Meta's imagery (2018) are two years apart. Tree tops are canopy trees seen from above, not checked against field plots. The sparser 2011 survey biases change toward growth, so change is mapped on 5 m cells with a 200 m² minimum patch.
+**Limits:** The 2020 survey was flown in winter with the leaves off, so more pulses reach the ground and canopy cover reads low. Meta's maps show 70 to 71% cover against the lidar's 60%, and part of that gap is the missing leaves. The lidar (2020) and Meta's imagery (2018) are two years apart. The tree tops are canopy trees seen from above, and I haven't checked them against field plots. The sparser 2011 survey biases change toward growth, so change is mapped on 5 m cells with a 200 m² minimum patch.
 
 </details>
 
@@ -381,7 +381,7 @@ The map outlines that newer land, and each organization's panel says whether its
 - **Industrial-to-private conversion:** corporate timberland passing to residential developers or extractive operators
 - **Conservation targeting:** parcels next to protected land that are at higher risk, to prioritize easement outreach
 
-**What it can't tell you:** A parent company shows up only where an LLC filing records the link, and fuzzy matches still need a person to verify them. The area threshold that removes survey noise can also hide small real changes. Snapshot dates differ by county, and each run is started by hand, one state at a time.
+**Limits:** A parent company shows up only where an LLC filing records the link, and fuzzy matches still need a person to verify them. The area threshold that removes survey noise can also hide small real changes. Snapshot dates differ by county, and each run is started by hand, one state at a time.
 
 **Next steps:** I want the pipeline to run on its own as new parcel data arrives, to cover more states and to connect a corporate family API such as OpenCorporates.
 
@@ -458,7 +458,7 @@ The map outlines that newer land, and each organization's panel says whether its
 
 **Tools:** Google Earth Engine · Landsat 5 / Landsat 8 · Random Forest · CAL FIRE FHSZ · ArcGIS Pro
 
-**Key finding:** New development spread into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised. Much of it came before the hazard designation meant to restrict it. My classification maps about 16,600 ha of new development, and a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction of the finding is clear and its size is not, and separating the two is the point.
+**Finding:** New development spread into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised. Much of it came before the hazard designation meant to restrict it. My classification maps about 16,600 ha of new development, and a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction is clear; the size is uncertain.
 
 <details class="deep-dive" markdown="1">
 <summary>Methods and full findings</summary>
@@ -487,11 +487,11 @@ The map outlines that newer land, and each organization's panel says whether its
 
 *Model*: A Random Forest classifier with 200 decision trees, trained on reference data collected in Google Earth Engine. I assessed accuracy with stratified random sampling, weighted confusion matrices, area estimates and uncertainty quantification (standard error per class).
 
-**Key findings:**
+**Results:**
 
 - The map flags about 16,600 ha of new development across the three conversion classes. That is raw mapped area, and the accuracy assessment below adjusts it to about 5,700 ha, with wide uncertainty.
 - **Bare to Developed**, the largest raw conversion class (about 12,000 ha mapped), has a user's accuracy of only 0.12. Most of that area is commission error, and its accuracy-adjusted estimate is closer to 2,000 ha.
-- Wherever it landed, new development concentrated around **Santa Clarita**. That is exactly where the 2025 FHSZ update expanded the Very High zones, so development and hazard designation have tracked together.
+- Wherever it landed, new development concentrated around **Santa Clarita**. The 2025 FHSZ update expanded the Very High zones in the same area, so development and the hazard designation grew together.
 - **Rolling Hills** in southern LA County showed the largest FHSZ loss between the maps. There the 2025 update moved established developed areas to a lower hazard class.
 - The stable classes classified reliably: Stable Developed, Stable Herbaceous and Stable Tree all have strong accuracy. The weakness is in the rare development-conversion classes.
 
@@ -505,9 +505,9 @@ A class-merge sensitivity test shows where most of the remaining error sits. Mer
 
 ![Per-class accuracy with 95% confidence intervals](/assets/img/fhsz_per_class_accuracy.png){: loading="lazy"}
 
-**Key takeaway:** The communities now living in Very High Fire Hazard Severity Zones were mostly built before the hazard designation existed or was enforced. That lag between land cover change and official hazard zoning is a structural gap in municipal planning and insurance regulation.
+**Takeaway:** The communities now living in Very High Fire Hazard Severity Zones were mostly built before the hazard designation existed or was enforced. Hazard zoning lagged behind land cover change, and municipal planning and insurance regulation lagged with it.
 
-**Hazard is not risk: the 2025 Palisades fire.** This classification shows where and when development happened, but not whether a building can survive a fire. After the January 2025 Palisades fire, blocks inside the Very High zone burned while individual homes came through intact. Two neighbors make the point: a house built in 1951 survived, and the house next door, built in 2006, burned. The older house had been updated with modern fire-resistant materials. The newer one was built to code but not hardened to the same standard. Owners can retrofit their own homes, but system-wide change usually waits for a top-down fire code, and the FHSZ map defines where that code applies. The missing piece is a parcel-level risk layer, the kind property insurers now build. Hazard layers aren't updated often enough to keep up with a fast-changing environment.
+**The 2025 Palisades fire.** This classification shows where and when development happened, but not whether a building can survive a fire. After the January 2025 Palisades fire, blocks inside the Very High zone burned while individual homes came through intact. In one pair of neighbors, a house built in 1951 survived, and the house next door, built in 2006, burned. The older house had been updated with modern fire-resistant materials. The newer one was built to code but not hardened to the same standard. Owners can retrofit their own homes, but system-wide change usually waits for a top-down fire code, and the FHSZ map defines where that code applies. The missing piece is a parcel-level risk layer, the kind property insurers now build. Hazard layers aren't updated often enough to keep up with a fast-changing environment.
 
 ![Post-fire aerial of the Palisades burn zone, with boxes marking homes that survived amid destroyed blocks](/assets/img/fhsz_burn_context.webp){: loading="lazy"}
 
