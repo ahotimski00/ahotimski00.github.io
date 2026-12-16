@@ -828,3 +828,54 @@ pre code {
     }
   }
 }
+
+// ── Live-app badge: marks pictures that open a live web app ──
+// Home page: a separate small link on the thumbnail. Projects page: a label inside the
+// figure's link, since the whole picture already opens the app.
+.project-row .project-row__thumb {
+  position: relative;
+}
+
+.live-figure {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  margin-bottom: 1em;   // the theme's figure-image margin, moved here so the badge sits on the picture
+
+  > img {
+    margin-bottom: 0;
+  }
+}
+
+.live-badge {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 1;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.82);
+  color: #fff !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+a.live-badge:hover,
+a.live-badge:focus-visible,
+.live-figure:hover .live-badge,
+.live-figure:focus-visible .live-badge {
+  background: rgba(20, 20, 20, 0.95);
+  text-decoration: underline !important;
+}
+
+// The thumbnail's own link fills the picture; keep the badge link pill-sized.
+.project-row .project-row__thumb a.live-badge {
+  display: inline-block;
+  width: auto;
+  height: auto;
+}

@@ -107,7 +107,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 **The web app:** a static Vite, React and strict TypeScript site with no backend.
 
 <figure>
-  <a href="https://ahotimski00.github.io/restoration-site-explorer/"><img src="/assets/img/restoration_site_explorer.png" alt="Open the live Restoration Site Explorer. Screenshot: New Jersey covered in green hexagons shaded by restoration opportunity score, with a sidebar of filters and a score legend"></a>
+  <a class="live-figure" href="https://ahotimski00.github.io/restoration-site-explorer/"><img src="/assets/img/restoration_site_explorer.png" alt="Open the live Restoration Site Explorer. Screenshot: New Jersey covered in green hexagons shaded by restoration opportunity score, with a sidebar of filters and a score legend"><span class="live-badge" aria-hidden="true">Live app ↗</span></a>
   <figcaption>All 7,247 sites with the filters open. Darker green means a higher score. Click the picture to open the live app.</figcaption>
 </figure>
 
@@ -158,7 +158,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 **The web app:** a static Vite, React 19 and strict TypeScript site with no backend and 105 Vitest tests. The geometry, query, upload and export code never imports React or the map SDK, so the tests run it in Node.
 
 <figure>
-  <a href="https://ahotimski00.github.io/trail-extractor/"><img src="/assets/img/trail_extractor.png" alt="Open the live Trail Extractor. Screenshot: trails on Mount Desert Island in Acadia National Park drawn in orange, blue and pink by trail type, next to a panel showing 187 miles of trail, 766 segments, 159 named trails and a bar chart of length by trail type"></a>
+  <a class="live-figure" href="https://ahotimski00.github.io/trail-extractor/"><img src="/assets/img/trail_extractor.png" alt="Open the live Trail Extractor. Screenshot: trails on Mount Desert Island in Acadia National Park drawn in orange, blue and pink by trail type, next to a panel showing 187 miles of trail, 766 segments, 159 named trails and a bar chart of length by trail type"><span class="live-badge" aria-hidden="true">Live app ↗</span></a>
   <figcaption>The Acadia National Park boundary after a search, with trails styled by type next to the stats panel. Click the picture to open the live app.</figcaption>
 </figure>
 
@@ -277,8 +277,8 @@ The map outlines that newer land, and each organization's panel says whether its
 **Live map:** [ahotimski00.github.io/chm-3dep](https://ahotimski00.github.io/chm-3dep/) · **Code:** [github.com/ahotimski00/chm-3dep](https://github.com/ahotimski00/chm-3dep) (MIT)
 
 <figure>
-  <a href="https://ahotimski00.github.io/chm-3dep/"><img src="/assets/img/chm_3dep_scbi_canopy_height.png" alt="Open the live chm-3dep map. Canopy height map of the Smithsonian Conservation Biology Institute: the property outline filled with 1 m lidar heights, pale in open fields and pasture and dark green in forest over 35 m, with a 1 km scale bar and a 0 to 45 m color bar"></a>
-  <figcaption>Canopy height at SCBI from the December 2020 survey, in 1 m cells. Pale areas are fields and pasture, and the darkest green is forest over 35 m. Click the picture to open the live map.</figcaption>
+  <a class="live-figure" href="https://ahotimski00.github.io/chm-3dep/"><img src="/assets/img/chm_3dep_live_map.jpg" alt="Open the live chm-3dep map. Screenshot: 1 m canopy heights in shades of green over aerial imagery of the Smithsonian Conservation Biology Institute, with the property outline, a stats panel showing 60% canopy cover and a readout of 36.3 m for the tree under the pointer"><span class="live-badge" aria-hidden="true">Live map ↗</span></a>
+  <figcaption>The live map, zoomed in on SCBI's northern forest. Individual crowns show at 1 m, pale areas are fields and pasture, and hovering reads the height of any cell. Click the picture to open the live map.</figcaption>
 </figure>
 
 **Stack:** Python · PDAL · rasterio · geopandas · scikit-image · pystac · OpenLayers · pytest

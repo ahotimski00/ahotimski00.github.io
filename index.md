@@ -99,7 +99,7 @@ I built an agentic GIS pipeline at The Conservation Fund. Map and analysis ticke
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#restoration-sites" tabindex="-1" aria-hidden="true"><img src="/assets/img/restoration_site_explorer.png" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#restoration-sites" tabindex="-1" aria-hidden="true"><img src="/assets/img/restoration_site_explorer.png" alt="" loading="lazy"></a><a class="live-badge" href="https://ahotimski00.github.io/restoration-site-explorer/" aria-label="Open the live Restoration Site Explorer">Live app <span aria-hidden="true">↗</span></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Restoration Site Explorer](/projects/#restoration-sites)
@@ -114,7 +114,7 @@ I built an interactive ArcGIS map of 7,247 candidate ecological restoration site
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#trail-extractor" tabindex="-1" aria-hidden="true"><img src="/assets/img/trail_extractor.png" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#trail-extractor" tabindex="-1" aria-hidden="true"><img src="/assets/img/trail_extractor.png" alt="" loading="lazy"></a><a class="live-badge" href="https://ahotimski00.github.io/trail-extractor/" aria-label="Open the live Trail Extractor">Live app <span aria-hidden="true">↗</span></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Trail Extractor](/projects/#trail-extractor)
@@ -144,7 +144,7 @@ I built an interactive map of how Maine's conservation organizations connect to 
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb project-row__thumb--contain" markdown="0"><a href="/projects/#canopy-height" tabindex="-1" aria-hidden="true"><img src="/assets/img/chm_3dep_scbi_canopy_height.png" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#canopy-height" tabindex="-1" aria-hidden="true"><img src="/assets/img/chm_3dep_live_map.jpg" alt="" loading="lazy"></a><a class="live-badge" href="https://ahotimski00.github.io/chm-3dep/" aria-label="Open the live chm-3dep canopy height map">Live map <span aria-hidden="true">↗</span></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [chm-3dep: canopy height from USGS 3DEP lidar](/projects/#canopy-height)
