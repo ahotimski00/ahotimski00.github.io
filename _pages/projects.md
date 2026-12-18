@@ -12,7 +12,7 @@ classes: toc-left
 
 ## Screening 1.4 million parcels for USDA farmland easements {#farm-parcel}
 
-**I built an ArcGIS Pro Python pipeline that screens farm parcels for easement suitability across 482 counties in 5 states, and published the results as a ready-to-use ArcGIS Online layer so staff no longer run the analysis themselves.** Site selection went from up to 25 hours by hand to about 10 minutes.
+**Staff no longer run easement suitability analysis themselves: my ArcGIS Pro Python pipeline screens farm parcels across 482 counties in 5 states and publishes the results as a ready-to-use ArcGIS Online layer.** Site selection went from up to 25 hours by hand to about 10 minutes.
 
 **Tools:** Python (ArcPy) · ArcGIS Pro · ArcGIS Online · Arcade · ArcGIS REST services · Regrid · USDA SSURGO · NLCD
 
@@ -57,7 +57,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 ## Agentic GIS pipeline {#ai-assisted-gis}
 
-**I built an agentic GIS pipeline at The Conservation Fund: an LLM orchestrator over a deterministic geospatial tool layer, connected to our systems of record.** By my estimates, active time per request dropped from about 60 hours to 10 for large analyses, 10 to 2 for mid-size ones and 1 hour to 5 minutes for quick requests. GIS staff who don't code can use it as well.
+**The agentic GIS pipeline I built at The Conservation Fund pairs an LLM orchestrator with a deterministic geospatial tool layer, connected to our systems of record.** By my estimates, active time per request dropped from about 60 hours to 10 for large analyses, 10 to 2 for mid-size ones and 1 hour to 5 minutes for quick requests. GIS staff who don't code can use it as well.
 
 **Status:** Rolling out to staff.
 
@@ -90,7 +90,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 ## Restoration Site Explorer {#restoration-sites}
 
-**I built an interactive ArcGIS map of 7,247 candidate ecological restoration sites in New Jersey, scored from 2024 NLCD land cover and tagged with PAD-US protection status.** Each site is a hexagon of about 74 ha where converted land sits next to forest or wetland. The filters, map and charts update together, and every site comes with a plain-English summary of why it was flagged.
+**This interactive ArcGIS map scores 7,247 candidate ecological restoration sites in New Jersey from 2024 NLCD land cover and tags each with its PAD-US protection status.** Each site is a hexagon of about 74 ha where converted land sits next to forest or wetland. The filters, map and charts update together, and every site comes with a plain-English summary of why it was flagged.
 
 **Live demo:** [ahotimski00.github.io/restoration-site-explorer](https://ahotimski00.github.io/restoration-site-explorer/) · **Code:** [github.com/ahotimski00/restoration-site-explorer](https://github.com/ahotimski00/restoration-site-explorer) (MIT)
 
@@ -141,7 +141,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 ## Trail Extractor {#trail-extractor}
 
-**I built a web map that finds every OpenStreetMap trail inside an area, clips the trails to the exact boundary and exports them as GeoJSON, a shapefile or KML.** It's for land trust and conservation staff planning trail access and recreation on their properties. Everything runs in the browser with no backend, so an uploaded boundary never leaves the computer.
+**This web map finds every OpenStreetMap trail inside an area, clips the trails to the exact boundary and exports them as GeoJSON, a shapefile or KML.** It's for land trust and conservation staff planning trail access and recreation on their properties. Everything runs in the browser with no backend, so an uploaded boundary never leaves the computer.
 
 **Live demo:** [ahotimski00.github.io/trail-extractor](https://ahotimski00.github.io/trail-extractor/) · **Code:** [github.com/ahotimski00/trail-extractor](https://github.com/ahotimski00/trail-extractor) (MIT)
 
@@ -194,7 +194,7 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 ## Conservation Network Map: Maine {#conservation-network}
 
-**I built an interactive map of Maine's conservation organizations: where they hold land, how big they are, and how they connect to each other, to funders and to federal, state and tribal governments.** Every link on the map is a public record, and every record links back to its source. It covers organizations and public bodies only. No person names are collected or shown.
+**Where do Maine's conservation organizations hold land, how big are they, and how do they connect to each other, to funders and to federal, state and tribal governments? My interactive map shows all of it.** Every link on the map is a public record, and every record links back to its source. It covers organizations and public bodies only. No person names are collected or shown.
 
 **Live demo:** [ahotimski00.github.io/conservation-network-map](https://ahotimski00.github.io/conservation-network-map/) · **Code:** [github.com/ahotimski00/conservation-network-map](https://github.com/ahotimski00/conservation-network-map) (MIT)
 
@@ -293,7 +293,7 @@ The map outlines that newer land, and each organization's panel says whether its
 
 ## chm-3dep: canopy height from USGS 3DEP lidar {#canopy-height}
 
-**I wrote chm-3dep, a Python command-line tool that turns a boundary file into a 1 m canopy height map and a forest structure summary from free USGS 3DEP lidar.** I ran it on the Smithsonian Conservation Biology Institute (SCBI) in Front Royal, Virginia, and compared the result with the global canopy height maps from Meta and WRI and from ETH Zurich. At this site, Meta's newest map reads 9 m short in the tallest forest and ETH's reads 13 to 15 m too tall over fields and young stands.
+**From a boundary file and free USGS 3DEP lidar, my Python command-line tool chm-3dep makes a 1 m canopy height map and a forest structure summary.** I ran it on the Smithsonian Conservation Biology Institute (SCBI) in Front Royal, Virginia, and compared the result with the global canopy height maps from Meta and WRI and from ETH Zurich. At this site, Meta's newest map reads 9 m short in the tallest forest and ETH's reads 13 to 15 m too tall over fields and young stands.
 
 **Live map:** [ahotimski00.github.io/chm-3dep](https://ahotimski00.github.io/chm-3dep/) · **Code:** [github.com/ahotimski00/chm-3dep](https://github.com/ahotimski00/chm-3dep) (MIT)
 
@@ -339,7 +339,7 @@ The map outlines that newer land, and each organization's panel says whether its
 
 ## Land ownership and boundary change detection {#land-ownership}
 
-**I built a pipeline that resolves county parcel owners, often shell LLCs, to their parent companies and flags ownership and boundary changes between snapshots.** It covers the Southeast U.S., one state per run.
+**County parcel owners are often shell LLCs, so my pipeline resolves them to their parent companies and flags ownership and boundary changes between snapshots.** It covers the Southeast U.S., one state per run.
 
 **Tools:** Python (arcpy) · ArcGIS Pro · Relational Database · Regrid · Data Harmonization
 
@@ -423,7 +423,7 @@ The map outlines that newer land, and each organization's panel says whether its
 
 ## Salesforce → ArcGIS Online sync {#salesforce-sync}
 
-**I built a scheduled one-way sync, in-house, that updates our project layers in ArcGIS Online from project records in Salesforce.**
+**Our project layers in ArcGIS Online update from Salesforce project records through a scheduled one-way sync I built in-house.**
 
 **Status:** Moving to production.
 
@@ -440,7 +440,7 @@ The map outlines that newer land, and each organization's panel says whether its
 
 ## Habitat mitigation credit estimator {#habitat-credits}
 
-**I built an ArcGIS Pro toolbox that Conservation Fund staff use to estimate the mitigation credits a potential project could generate.** It classifies every acre of the property into a crediting type, and it saves an estimated 108 staff hours a year.
+**Conservation Fund staff use this ArcGIS Pro toolbox to estimate the mitigation credits a potential project could generate.** It classifies every acre of the property into a crediting type, and it saves an estimated 108 staff hours a year.
 
 **Tools:** ArcGIS Pro {% comment %}TODO(Al): is it a Python toolbox (ArcPy)? Add if so.{% endcomment %}
 
