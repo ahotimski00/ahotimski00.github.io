@@ -206,12 +206,12 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
   <figcaption>Captioned walkthrough, 22 seconds: selecting an organization, its funding links in 3D, and its federal money before returning to all of Maine.</figcaption>
 </figure>
 
-**Stack:** TypeScript · Vite · sigma.js · graphology · 3d-force-graph (three.js) · MapLibre GL JS · d3-sankey · Python · httpx · polars · geopandas · rapidfuzz · networkx · pytest
+**Stack:** TypeScript · Vite · sigma.js · graphology · 3d-force-graph (three.js) · MapLibre GL JS · d3-sankey · Python · httpx · polars · geopandas · rapidfuzz · networkx · DuckDB · BigQuery · MCP · pytest
 
 **What's in it (December 2026 build):**
 - **473 organizations and public bodies**, with **3,969 evidence records** behind **1,099 collaboration links**
 - **12,851 conserved parcels** from the state's Maine Conserved Lands layer
-- **$581M in federal conservation awards** (FY2015 to FY2026) and **1,851 itemized grants** from IRS filings (tax years 2018 to 2025)
+- **$581M in federal conservation awards** (FY2008 to FY2026) and **1,851 itemized grants** from IRS filings (tax years 2018 to 2025)
 
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
@@ -253,6 +253,10 @@ The map outlines that newer land, and each organization's panel says whether its
 **Limits:** Most partnerships never appear in a filing or dataset. 176 of 287 core Maine conservation organizations have no recorded link, and 120 of those file only a 990-N postcard with no financial data. The app labels them "no recorded link", which means no public record, not no relationship. An About panel gives each source's as-of date, the matching precision and the known gaps.
 
 **Privacy:** The 990 parser reads an allow-list of XML elements and never touches officer, compensation or individual-grant sections. Grants to individuals are dropped, and holder names that look like a person's are never matched, stored or logged.
+
+An MCP server (the standard way to give an AI assistant tools) gives Claude eight read-only tools over a DuckDB copy of the data: partners, shared funders, land holders in an area and federal money. Each tool runs fixed SQL and logs every query. On test questions with independently computed answers, Claude scored 40.5 of 42, and a targeted rerun after fixes scored 20 of 20.
+
+One command loads the same data into BigQuery and runs 30 checks against DuckDB. All 30 pass in a test project, with polygon acres within about 0.2%, since BigQuery measures area on the sphere. The tools can also run on BigQuery as a read-only service account, capped at 1 GB per query, and 44 live tests pass.
 
 **Optional text extraction:** A separate command sends listed public web pages to the Anthropic API and gets back partner organizations as structured output. It sits outside the default build and stays off unless someone supplies an API key. A link is kept only if its supporting quote appears word for word in the page. These links show on the map as "from text, unverified" until a person accepts or rejects each one.
 
