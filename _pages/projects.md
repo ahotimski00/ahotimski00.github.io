@@ -381,7 +381,7 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 *2. A gravity model with a term for every tract*: the model predicts commuters for each pair from trip time and the barriers crossed. It's a PPML regression (Poisson pseudo-maximum likelihood, which handles the many pairs with no commuters) fit with pyfixest, with a term for every home tract and every job tract, so a tract's size or job count can't pass for a barrier.
 
-*3. Minutes instead of coefficients*: each barrier's effect divided by the effect of one extra minute of travel is its felt minutes. The 95% ranges come from 200 reruns that resample home tracts.
+*3. Minutes instead of coefficients*: each barrier's effect divided by the effect of one extra minute of travel is its felt minutes. The 95% ranges use standard errors clustered by both home and job tract, carried through the ratio with the delta method. A bootstrap of 200 reruns on resampled home tracts gives tighter ranges, so the reported ones are the cautious choice.
 
 *4. One factor at a time*: each test reruns the model with one more factor: the transfers a trip needs, a second fare between transit systems, job type, and car times with rush-hour slowdowns measured from NYC taxi trips.
 
