@@ -244,7 +244,7 @@ Most of the remaining misses in the automatic check are filer mistakes, such as 
 
 **Data-sharing finding:** PAD-US 4.1, the national protected-areas inventory, records which shared dataset each of its records came from. In Maine the largest contributors are TNC Secured Areas (4,702 records), Maine Conserved Lands (4,404 records, from a 2021 snapshot) and the National Conservation Easement Database (2,707 records, some dating back to 2011). Comparing PAD-US with the current state layer shows:
 - **498 parcels (about 174,500 acres) acquired since 2022** are in the state layer but likely not yet in PAD-US. 422 of them are held by nonprofits.
-- **14 of 96 organizations** that hold land in the state layer aren't named as a holder anywhere in PAD-US (about 14,000 acres, from a name-level comparison).
+- **13 of 96 organizations** that hold land in the state layer aren't named as a holder anywhere in PAD-US (about 12,300 acres, from a name-level comparison).
 
 The map outlines that newer land, and each organization's panel says whether its newer land is likely missing from the national inventory.
 
