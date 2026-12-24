@@ -501,6 +501,8 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 **Tools:** ArcGIS Pro {% comment %}TODO(Al): is it a Python toolbox (ArcPy)? Add if so.{% endcomment %}
 
+**Inputs:** the property boundary, PAD-US protected lands, and a U.S. Fish and Wildlife Service (USFWS) layer of high-probability golden-cheeked warbler habitat.
+
 **How it works:**
 - Each acre gets one crediting type by fixed priority. Habitat interior comes first, then edge zones, then distance from habitat.
 - It handles protected-land seams. {% comment %}TODO(Al): one line on what the seam handling does.{% endcomment %}
