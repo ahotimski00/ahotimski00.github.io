@@ -351,8 +351,8 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 {% comment %}TODO(Al): add a "Live map" link here and on the home card once the map is deployed.{% endcomment %}
 
 <figure>
-  <img src="/assets/img/bigger_apple_stretched_map.webp" loading="lazy" alt="Screenshot of the Bigger Apple map in Stretched by time mode, starting from Downtown Jersey City at the 7 to 9 AM peak with felt transit. Hudson County sits in green rings around the starting dot, a wide gap opens where the Hudson is, and lower Manhattan sits beyond it in purple, past the 30, 45 and 60 minute rings, next to colored subway lines">
-  <figcaption>The interactive map, stretched by felt travel time from Downtown Jersey City at the morning peak. Every place sits at its felt time from the dot, with rings every 15 minutes, so the Hudson opens into a wide gap. Purple tracts are within 30 minutes by transit but clearly feel farther.</figcaption>
+  <img src="/assets/img/bigger_apple_transit_vs_felt.webp" loading="lazy" alt="Two maps of Hudson County, Manhattan and Brooklyn side by side, both from Downtown Jersey City at the 7 to 9 AM peak. Left, transit time: nearly every tract is colored green to orange, within 90 minutes. Right, felt time: Manhattan, Brooklyn and Queens turn gray, and the tracts nearest the Hudson on both sides are purple">
+  <figcaption>The interactive map from Downtown Jersey City at the morning peak, in transit time (left) and felt time (right). Green to orange is 0 to 90 minutes. Once the felt minutes of each river, borough line and highway are added, most of New York falls past 90, and the purple tracts are within 30 minutes by transit but clearly feel farther.</figcaption>
 </figure>
 
 **Stack:** Python · r5py · pyfixest · geopandas · pandas · pyosmium · MapLibre GL · OpenFreeMap · pytest
