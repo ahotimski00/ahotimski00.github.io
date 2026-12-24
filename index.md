@@ -161,7 +161,7 @@ Give this Python command-line tool a boundary file and it returns a 1 m canopy h
 ---
 
 <div class="project-row" markdown="1">
-<div class="project-row__thumb" markdown="0"><a href="/projects/#bigger-apple" tabindex="-1" aria-hidden="true"><img src="/assets/img/bigger_apple_thumb.webp" alt="" loading="lazy"></a></div>
+<div class="project-row__thumb" markdown="0"><a href="/projects/#bigger-apple" tabindex="-1" aria-hidden="true"><img src="/assets/img/bigger_apple_transit_vs_felt.webp" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
 ### [Bigger Apple](/projects/#bigger-apple)
