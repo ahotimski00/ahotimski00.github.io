@@ -220,7 +220,7 @@ A scheduled one-way sync I built in-house updates our project layers in ArcGIS O
 
 ### [Habitat mitigation credit estimator](/projects/#habitat-credits)
 
-Conservation Fund staff use this ArcGIS Pro toolbox to estimate the mitigation credits a potential project could generate. It classifies every acre of the property into a crediting type: habitat interior takes priority, followed by edge zones and then distance from habitat. The tool also handles protected-land seams and writes a gap report each run.
+Conservation Fund staff use this ArcGIS Pro Python toolbox to estimate the mitigation credits a potential project could generate. It classifies every acre of the property into a crediting type: habitat interior takes priority, followed by edge zones and then distance from habitat. The tool also handles protected-land seams and writes a gap report each run.
 
 **It saves an estimated 108 staff hours a year.**
 

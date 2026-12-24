@@ -502,14 +502,14 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 ## Habitat mitigation credit estimator {#habitat-credits}
 
-**Conservation Fund staff use this ArcGIS Pro toolbox to estimate the mitigation credits a potential project could generate.** It classifies every acre of the property into a crediting type, and it saves an estimated 108 staff hours a year.
+**Conservation Fund staff use this ArcGIS Pro Python toolbox to estimate the mitigation credits a potential project could generate.** It classifies every acre of the property into a crediting type, and it saves an estimated 108 staff hours a year.
 
 <figure>
   <img src="/assets/img/thumbs/habitat_credits.svg" loading="lazy" alt="Diagram: three input layers (the property, PAD-US protected lands and USFWS high-probability warbler habitat) feed three priority rules (habitat interior, then edge zones, then distance from habitat), and each acre of the property gets one crediting type.">
   <figcaption>Three input layers go in, and each acre of the property gets one crediting type from the first priority rule that fits.</figcaption>
 </figure>
 
-**Tools:** ArcGIS Pro {% comment %}TODO(Al): is it a Python toolbox (ArcPy)? Add if so.{% endcomment %}
+**Tools:** Python (ArcPy) · ArcGIS Pro
 
 **Inputs:** the property boundary, PAD-US protected lands, and a U.S. Fish and Wildlife Service (USFWS) layer of high-probability golden-cheeked warbler habitat.
 
