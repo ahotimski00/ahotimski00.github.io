@@ -398,6 +398,11 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 **County parcel owners are often shell LLCs, so my pipeline resolves them to their parent companies and flags ownership and boundary changes between snapshots.** It covers the Southeast U.S., one state per run.
 
+<figure>
+  <img src="/assets/img/thumbs/land_ownership.svg" loading="lazy" alt="Diagram: two parcel snapshots, an earlier and a later date, compared by owner and by boundary. Each parcel falls into one of four groups: owner change, boundary change, owner and boundary change (including partial sell-offs), or no change, which is filtered out.">
+  <figcaption>How each parcel is sorted between two snapshots. Parcels with no change are filtered out.</figcaption>
+</figure>
+
 **Tools:** Python (arcpy) · ArcGIS Pro · Relational Database · Regrid · Data Harmonization
 
 **Outcomes:**
@@ -499,6 +504,11 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 **Conservation Fund staff use this ArcGIS Pro toolbox to estimate the mitigation credits a potential project could generate.** It classifies every acre of the property into a crediting type, and it saves an estimated 108 staff hours a year.
 
+<figure>
+  <img src="/assets/img/thumbs/habitat_credits.svg" loading="lazy" alt="Diagram: three input layers (the property, PAD-US protected lands and USFWS high-probability warbler habitat) feed three priority rules (habitat interior, then edge zones, then distance from habitat), and each acre of the property gets one crediting type.">
+  <figcaption>Three input layers go in, and each acre of the property gets one crediting type from the first priority rule that fits.</figcaption>
+</figure>
+
 **Tools:** ArcGIS Pro {% comment %}TODO(Al): is it a Python toolbox (ArcPy)? Add if so.{% endcomment %}
 
 **Inputs:** the property boundary, PAD-US protected lands, and a U.S. Fish and Wildlife Service (USFWS) layer of high-probability golden-cheeked warbler habitat.
@@ -518,6 +528,11 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 **Tools:** Google Earth Engine · Landsat 5 / Landsat 8 · Random Forest · CAL FIRE FHSZ · ArcGIS Pro
 
 **Finding:** New development spread into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised. Much of it came before the hazard designation meant to restrict it. My classification maps about 16,600 ha of new development, and a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction is clear; the size is uncertain.
+
+<figure>
+  <img src="/assets/img/fhsz_map_comparison.webp" loading="lazy" alt="2007 vs 2025 FHSZ boundary comparison, LA County">
+  <figcaption>2007 vs. 2025 CAL FIRE FHSZ boundary changes in LA County: blue areas gained Very High designation, red areas lost it.</figcaption>
+</figure>
 
 <details class="deep-dive" markdown="1">
 <summary>Methods and full findings</summary>
@@ -579,10 +594,6 @@ A class-merge sensitivity test shows where most of the remaining error sits. Mer
 <div class="carousel-wrapper">
   <button class="carousel-btn left" onclick="scrollCarousel('carousel2', -1)">&#10094;</button>
   <div class="carousel" id="carousel2">
-    <figure>
-      <img src="/assets/img/fhsz_map_comparison.webp" loading="lazy" alt="2007 vs 2025 FHSZ boundary comparison, LA County">
-      <figcaption>2007 vs. 2025 CAL FIRE FHSZ boundary changes in LA County: blue areas gained Very High designation, red areas lost it.</figcaption>
-    </figure>
     <figure>
       <img src="/assets/img/fhsz_landsat_composite.webp" loading="lazy" alt="Landsat 2007 annual composite, LA County">
       <figcaption>Landsat 5 annual composite (2007): max-NDVI pixel selection with cloud and cloud shadow masking over the study area.</figcaption>
