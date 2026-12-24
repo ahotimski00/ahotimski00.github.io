@@ -164,9 +164,9 @@ Give this Python command-line tool a boundary file and it returns a 1 m canopy h
 
 ### [Bigger Apple](/projects/#bigger-apple)
 
-How much farther does Manhattan feel from New Jersey than the train ride says? I fit a gravity model (PPML) to Census commuting flows between 2,510 tracts in New York City and Hudson County, with r5py transit times for every departure minute of the morning peak. It turns each river, borough line and highway into "felt minutes". An interactive MapLibre map shows jobs within reach by walking, transit, ferry, car or felt minutes, and can stretch the city by travel time.
+How much farther does Manhattan feel from New Jersey than the train ride says? I fit a gravity model (PPML) to Census commuting flows between 2,510 tracts in New York City and Hudson County, with r5py transit times for every departure minute of the morning peak. It puts the commuting gap at each river, borough line and highway in "felt minutes". An interactive MapLibre map shows jobs within reach by walking, transit, ferry, car or felt minutes, and can stretch the city by travel time.
 
-**Work in progress. The Hudson adds about 42 felt minutes: a commute across it draws 26% of the commuters of an equally long trip on one side.** {% comment %}TODO(Al): add "Open source (MIT)", the GitHub link and a Live map link once the repo is public and the map is deployed.{% endcomment %}
+**Work in progress. The gap at the Hudson is worth about 42 felt minutes: a commute across it draws 26% of the commuters of an equally long trip on one side.** {% comment %}TODO(Al): add "Open source (MIT)", the GitHub link and a Live map link once the repo is public and the map is deployed.{% endcomment %}
 
 `Python` `r5py` `pyfixest` `geopandas` `MapLibre` `Spatial Statistics`
 </div>
