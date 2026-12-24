@@ -1,0 +1,49 @@
+# Featured projects for the home page slide deck. Facts are copied from the site.
+- title: Screening 1.4 million parcels for USDA farmland easements
+  url: /projects/#farm-parcel
+  image: /assets/img/thumbs/farm_parcel.svg
+  layout: split
+  kind: Work
+  fact: 1,462,204 parcels screened across 482 counties in 5 states. Site selection went from up to 25 hours to about 10 minutes.
+- title: Agentic GIS pipeline
+  url: /projects/#ai-assisted-gis
+  image: /assets/img/thumbs/agentic_gis.jpg
+  layout: split
+  kind: Work
+  fact: Large analyses take about 10 hours of my time instead of 60 (my estimates).
+- title: Restoration Site Explorer
+  url: /projects/#restoration-sites
+  image: /assets/img/restoration_site_explorer.webp
+  layout: split
+  kind: Open source
+  fact: 7,247 candidate ecological restoration sites in New Jersey, scored from 2024 NLCD land cover.
+- title: Trail Extractor
+  url: /projects/#trail-extractor
+  image: /assets/img/trail_extractor.png
+  layout: split
+  kind: Open source
+  fact: On the Acadia National Park boundary it finds 766 trail segments and 187 miles of trail.
+- title: "Conservation Network Map: Maine"
+  url: /projects/#conservation-network
+  image: /assets/img/conservation_network_overview.webp
+  layout: split
+  kind: Open source
+  fact: 476 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels.
+- title: chm-3dep canopy height from lidar
+  url: /projects/#canopy-height
+  image: /assets/img/thumbs/chm_3dep.jpg
+  layout: split
+  kind: Open source
+  fact: 1,239 ha mapped from 73 million lidar points at the Smithsonian Conservation Biology Institute.
+- title: cogsieve
+  url: /tools/#cogsieve
+  image: /assets/img/thumbs/cogsieve.svg
+  layout: split
+  kind: Open source
+  fact: 30x faster than rasterstats, the usual pure-Python tool, in my benchmark.
+- title: Bigger Apple
+  url: /projects/#bigger-apple
+  image: /assets/img/bigger_apple_transit_vs_felt.webp
+  layout: split
+  kind: Work in progress
+  fact: The Hudson adds about 42 felt minutes to a commute.

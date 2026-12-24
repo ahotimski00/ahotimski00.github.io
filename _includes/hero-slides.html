@@ -1,0 +1,75 @@
+{% assign slides = site.data.hero_slides %}
+<section class="hero-deck" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+  <div class="hero-deck__viewport">
+    {% for s in slides %}
+    <div class="hero-deck__slide{% if s.layout == 'split' %} hero-deck__slide--split{% endif %}{% if forloop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}: {{ s.title }}"{% unless forloop.first %} aria-hidden="true" inert{% endunless %}>
+      <img class="hero-deck__img{% if s.fit == 'contain' %} hero-deck__img--contain{% endif %}" src="{{ s.image }}" alt="" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      <div class="hero-deck__caption">
+        <span class="hero-deck__kind">{{ s.kind }}</span>
+        <p class="hero-deck__title">{{ s.title }}</p>
+        <p class="hero-deck__fact">{{ s.fact }}</p>
+        <a class="hero-deck__link" href="{{ s.url }}">See the project <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    {% endfor %}
+    <button type="button" class="hero-deck__arrow hero-deck__arrow--prev" aria-label="Previous project"><span aria-hidden="true">‹</span></button>
+    <button type="button" class="hero-deck__arrow hero-deck__arrow--next" aria-label="Next project"><span aria-hidden="true">›</span></button>
+  </div>
+  <div class="hero-deck__controls">
+    <button type="button" class="hero-deck__pause" aria-label="Pause the slideshow"><span aria-hidden="true" class="hero-deck__pause-icon"></span></button>
+    <div class="hero-deck__dots">
+      {% for s in slides %}
+      <button type="button" class="hero-deck__dot{% if forloop.first %} is-active{% endif %}" aria-label="Show {{ s.title }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var deck = document.currentScript.previousElementSibling;
+  var slides = [].slice.call(deck.querySelectorAll('.hero-deck__slide'));
+  var dots = [].slice.call(deck.querySelectorAll('.hero-deck__dot'));
+  var pauseBtn = deck.querySelector('.hero-deck__pause');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = 0, timer = null, stopped = reduce, hovering = false, DELAY = 6000;
+
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach(function (s, n) {
+      var on = n === current;
+      s.classList.toggle('is-active', on);
+      if (on) { s.removeAttribute('aria-hidden'); s.removeAttribute('inert'); }
+      else { s.setAttribute('aria-hidden', 'true'); s.setAttribute('inert', ''); }
+    });
+    dots.forEach(function (d, n) {
+      d.classList.toggle('is-active', n === current);
+      if (n === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!stopped && !hovering && !document.hidden) timer = setTimeout(function () { show(current + 1); schedule(); }, DELAY);
+  }
+  function setStopped(v) {
+    stopped = v;
+    deck.classList.toggle('is-paused', v);
+    pauseBtn.setAttribute('aria-label', v ? 'Play the slideshow' : 'Pause the slideshow');
+    schedule();
+  }
+
+  deck.querySelector('.hero-deck__arrow--prev').addEventListener('click', function () { show(current - 1); schedule(); });
+  deck.querySelector('.hero-deck__arrow--next').addEventListener('click', function () { show(current + 1); schedule(); });
+  dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); schedule(); }); });
+  pauseBtn.addEventListener('click', function () { setStopped(!stopped); });
+  deck.addEventListener('mouseenter', function () { hovering = true; schedule(); });
+  deck.addEventListener('mouseleave', function () { hovering = false; schedule(); });
+  deck.addEventListener('focusin', function () { hovering = true; schedule(); });
+  deck.addEventListener('focusout', function () { hovering = false; schedule(); });
+  deck.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { show(current - 1); schedule(); }
+    if (e.key === 'ArrowRight') { show(current + 1); schedule(); }
+  });
+  document.addEventListener('visibilitychange', schedule);
+  setStopped(stopped);
+})();
+</script>
