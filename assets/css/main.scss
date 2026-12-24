@@ -1144,9 +1144,25 @@ a.live-badge:focus-visible,
     }
 
     &.is-active { width: 2.5rem; }
-    &.is-active::before { background: $purple; }
+    &.is-active::before { background: rgba($purple, 0.3); }
     &:focus-visible { outline: 2px solid $purple; outline-offset: -2px; }
   }
+
+  // Progress bar inside the active dot, drawn over its track by the deck script.
+  .hero-deck__dot-fill {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 0.45rem;
+    right: 0.45rem;
+    height: 0.6rem;
+    margin-top: -0.3rem;
+    border-radius: 999px;
+    background: $purple;
+    transform-origin: left center;
+  }
+
+  .hero-deck__dot.is-active .hero-deck__dot-fill { display: block; }
 
   .hero-deck__pause {
     position: relative;
