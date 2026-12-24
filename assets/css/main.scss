@@ -452,6 +452,8 @@ pre code {
   border: none;
   font-size: 2rem;
   cursor: pointer;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   padding: 0 0.75rem;
   color: $purple;
   flex-shrink: 0;
@@ -625,8 +627,8 @@ pre code {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.2rem;
-    height: 2.2rem;
+    width: 2.75rem;
+    height: 2.75rem;
     margin: 0;
     padding: 0;
     border: 0;
@@ -925,7 +927,7 @@ a.live-badge:focus-visible,
 
     p {
       margin: 0 0 0.55rem;
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       line-height: 1.45;
     }
 
@@ -953,7 +955,7 @@ a.live-badge:focus-visible,
 
   .hero-deck__viewport {
     position: relative;
-    height: 440px;
+    height: clamp(420px, 32vw, 480px);  // grows a little on wide screens
     overflow: hidden;
     border-radius: 12px;
     background: $dark;
@@ -1065,7 +1067,8 @@ a.live-badge:focus-visible,
 
   .hero-deck__link {
     display: inline-block;
-    margin-top: 0.6rem;
+    margin-top: 0.1rem;
+    padding: 0.75rem 0;
     color: #fff;
     font-size: 0.85rem;
     font-weight: 500;
@@ -1079,8 +1082,8 @@ a.live-badge:focus-visible,
     position: absolute;
     top: 42%;
     z-index: 2;
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.75rem;
+    height: 2.75rem;
     margin: 0;
     padding: 0;
     border: 0;
@@ -1104,38 +1107,66 @@ a.live-badge:focus-visible,
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.8rem;
-    margin-top: 0.7rem;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
   }
 
-  .hero-deck__dots { display: flex; gap: 0.45rem; }
+  .hero-deck__dots { display: flex; }
 
+  // Each dot is a 24 px tap target with the small visible dot drawn in its middle.
   .hero-deck__dot {
-    width: 0.6rem;
-    height: 0.6rem;
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
     margin: 0;
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: rgba(28,28,28,0.22);
+    background: transparent;
     cursor: pointer;
-    transition: width 0.25s ease, background 0.25s ease;
+    transition: width 0.25s ease;
 
-    &.is-active { width: 1.6rem; background: $purple; }
-    &:focus-visible { outline: 2px solid $purple; outline-offset: 2px; }
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0.45rem;
+      right: 0.45rem;
+      height: 0.6rem;
+      margin-top: -0.3rem;
+      border-radius: 999px;
+      background: rgba(28,28,28,0.22);
+      transition: background 0.25s ease;
+    }
+
+    &.is-active { width: 2.5rem; }
+    &.is-active::before { background: $purple; }
+    &:focus-visible { outline: 2px solid $purple; outline-offset: -2px; }
   }
 
   .hero-deck__pause {
-    width: 1.6rem;
-    height: 1.6rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
     margin: 0;
     padding: 0;
-    border: 1px solid rgba(28,28,28,0.25);
+    border: 0;
     border-radius: 50%;
     background: transparent;
     cursor: pointer;
 
-    &:focus-visible { outline: 2px solid $purple; outline-offset: 2px; }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0.575rem;
+      border: 1px solid rgba(28,28,28,0.25);
+      border-radius: 50%;
+    }
+
+    &:focus-visible { outline: 2px solid $purple; outline-offset: -4px; }
   }
 
   // Pause icon (two bars); becomes a play triangle when paused.
@@ -1143,7 +1174,6 @@ a.live-badge:focus-visible,
     display: block;
     width: 8px;
     height: 9px;
-    margin: 0 auto;
     border-left: 3px solid $dark;
     border-right: 3px solid $dark;
   }
@@ -1151,7 +1181,7 @@ a.live-badge:focus-visible,
   &.is-paused .hero-deck__pause-icon {
     width: 0;
     height: 0;
-    margin-left: 0.55rem;
+    margin-left: 2px;
     border-top: 5px solid transparent;
     border-bottom: 5px solid transparent;
     border-left: 8px solid $dark;
@@ -1159,11 +1189,11 @@ a.live-badge:focus-visible,
   }
 
   @media (max-width: 600px) {
-    .hero-deck__viewport { height: 300px; }
+    .hero-deck__viewport { height: 420px; }
     .hero-deck__caption { padding: 3rem 1rem 1rem; }
     .hero-deck__title { font-size: 1.15rem; }
     .hero-deck__fact { font-size: 0.82rem; }
-    .hero-deck__arrow { opacity: 1; width: 2rem; height: 2rem; font-size: 1.2rem; }
+    .hero-deck__arrow { opacity: 1; width: 2.75rem; height: 2.75rem; font-size: 1.3rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1175,3 +1205,29 @@ a.live-badge:focus-visible,
 
 @keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+// ── Readable text and tap targets on every screen size
+// The theme shrinks secondary text to 12 px or less (9 px in the contents box on wide
+// screens); keep it at 14 px or more.
+.sidebar .author__bio p,
+.archive__item-excerpt,
+#main table,
+.page__content figcaption,
+.page__content figure figcaption,
+.carousel figcaption {
+  font-size: 0.875rem;
+}
+
+.toc .toc__menu,
+.toc .toc__menu li,
+.toc .toc__menu a {
+  font-size: 0.875rem;
+}
+
+// Top bar links: at least 44 px tall to tap.
+.greedy-nav .site-title,
+.greedy-nav .visible-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
