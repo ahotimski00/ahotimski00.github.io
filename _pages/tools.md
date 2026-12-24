@@ -86,7 +86,7 @@ The code is typed with mypy and linted with ruff, and CI runs on GitHub Actions 
 
 ## parcel-lineage
 
-**A Python library that reconciles messy county parcel owner names into their true holdings and tracks ownership change over time.** County rolls record the same company under many spellings and bury the controlling entity under tiers of shell LLCs; parcel-lineage cuts through that to answer who actually owns what.
+**A Python library that reconciles messy county parcel owner names into their true holdings and tracks ownership change over time.** County rolls record the same company under many spellings and bury the controlling entity under tiers of shell LLCs; parcel-lineage resolves those to show who owns what.
 
 **Repository:** [github.com/ahotimski00/parcel-lineage](https://github.com/ahotimski00/parcel-lineage)
 
@@ -111,7 +111,7 @@ The ownership pipeline, end to end:
     36,192 ac  Whitney Industries LLC   [2 names merged]
 ```
 
-The merged-name counts are the point: Lyme Timber is recorded under 7 distinct LLC names ("Lyme Adirondack Timberlands II", "Lyme / LAT I, LLC", "Lyme Adk Timberlands II, LLC", and more), so without reconciliation it looks like several mid-sized owners instead of the single largest private holder in the county.
+Lyme Timber is recorded under 7 distinct LLC names ("Lyme Adirondack Timberlands II", "Lyme / LAT I, LLC", "Lyme Adk Timberlands II, LLC", and more), so without reconciliation it looks like several mid-sized owners instead of the single largest private holder in the county.
 
 ![Largest private landowners in Hamilton County, NY after owner-name reconciliation; owners whose names were merged are highlighted](/assets/img/parcel_lineage_hamilton.png){: loading="lazy"}
 
@@ -123,6 +123,6 @@ Fetching geometry as well maps where those holdings sit: the six largest private
 
 *Reconciliation has two knobs, and both are honest by design.* Fuzzy clustering (with legal suffixes ignored) collapses spelling variants of one name; a curated keyword alias rolls distinct names of a known corporate family up to one parent. The alias is a hand-supplied input, not inferred, so it groups the seven Lyme Timber names without fabricating relationships that a shared word alone cannot prove. The fully precise path, a corporate-family table from public filings, plugs into `resolve_owners`.
 
-*County-agnostic loader.* `ParcelSource` names the service URL and the owner, id, and acres fields, so pointing at another county or state is a config change, not code.
+*County-agnostic loader.* `ParcelSource` names the service URL and the owner, id, and acres fields, so pointing it at another county or state only means editing the config.
 
 *Public and verifiable.* Built on public data and public code, so it can be read and run end to end. Typed, ruff-linted, hermetic tests (no network in the suite), MIT-licensed.

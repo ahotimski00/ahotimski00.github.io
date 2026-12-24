@@ -343,7 +343,7 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 ## Bigger Apple: felt minutes across New York's rivers {#bigger-apple}
 
-**I'm building a model that measures how much farther rivers, borough lines and highways make places in the New York area feel than their transit time says, and puts that gap in minutes.** People don't believe me when I say I can meet them in Midtown in 30 minutes from New Jersey on a weekend. The model compares where people actually commute with how long the trip takes on transit. So far, the Hudson adds about 42 "felt minutes" on top of the ride itself.
+**I'm building a model that measures how much farther rivers, borough lines and highways make places in the New York area feel than their transit time says, and puts that gap in minutes.** Crossing the Hudson feels farther than the real schedules predict. The model compares where people actually commute with how long the trip takes on transit. So far, the Hudson adds about 42 "felt minutes" on top of the ride itself.
 
 **Status:** work in progress, on public data only. The code (MIT) and the interactive map will be linked here once they're public.
 
@@ -387,7 +387,7 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 *5. What-if timetables*: bus scenarios edit NJ Transit timetables (more frequent buses, a new route) and replan every trip from Hudson County's 183 tracts. A bus every 10 minutes on every route would put 12% more jobs within 30 minutes at the morning peak and 41% more at midday.
 
-**What it can't tell you:** felt minutes measure how much less people commute across a line than its travel time predicts. They don't say why: housing, the kinds of jobs on each side, habit and history all land in the same number. The timetables are schedules, so real delays aren't in the data, and LODES records where people live and work, not how they travel. Every result so far uses census tracts; a test with other zone shapes is planned before I call the numbers final.
+**Limits:** felt minutes measure how much less people commute across a line than its travel time predicts. They don't say why: housing, the kinds of jobs on each side, habit and history all land in the same number. The timetables are schedules, so real delays aren't in the data, and LODES records where people live and work, not how they travel. Every result so far uses census tracts; a test with other zone shapes is planned before I call the numbers final.
 
 </details>
 
