@@ -341,6 +341,58 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 ---
 
+## Bigger Apple: felt minutes across New York's rivers {#bigger-apple}
+
+**I'm building a model that measures how much farther rivers, borough lines and highways make places in the New York area feel than their transit time says, and puts that gap in minutes.** People don't believe me when I say I can meet them in Midtown in 30 minutes from New Jersey on a weekend. The model compares where people actually commute with how long the trip takes on transit. So far, the Hudson adds about 42 "felt minutes" on top of the ride itself.
+
+**Status:** work in progress, on public data only. The code (MIT) and the interactive map will be linked here once they're public.
+
+{% comment %}TODO(Al): add the repository link (github.com/ahotimski00/bigger-apple, MIT) once the repo is public.{% endcomment %}
+{% comment %}TODO(Al): add a "Live map" link here and on the home card once the map is deployed.{% endcomment %}
+
+<figure>
+  <img src="/assets/img/bigger_apple_stretched_map.webp" loading="lazy" alt="Screenshot of the Bigger Apple map in Stretched by time mode, starting from Downtown Jersey City at the 7 to 9 AM peak with felt transit. Hudson County sits in green rings around the starting dot, a wide gap opens where the Hudson is, and lower Manhattan sits beyond it in purple, past the 30, 45 and 60 minute rings, next to colored subway lines">
+  <figcaption>The interactive map, stretched by felt travel time from Downtown Jersey City at the morning peak. Every place sits at its felt time from the dot, with rings every 15 minutes, so the Hudson opens into a wide gap. Purple tracts are within 30 minutes by transit but clearly feel farther.</figcaption>
+</figure>
+
+**Stack:** Python · r5py · pyfixest · geopandas · pandas · pyosmium · MapLibre GL · OpenFreeMap · pytest
+
+**Results so far:**
+- **Hudson: 42 felt minutes** (95% range 38 to 46). A commute across it draws 26% (23 to 29%) of the commuters of an equally long trip that stays on one side.
+- East River: about 5 felt minutes. The Brooklyn-Queens border: 0.
+- Transfers and a second fare explain little of the Hudson gap. Counting transfers leaves it at 41.8 felt minutes, and counting a second fare leaves it at 40.0.
+- Residency rules show up strongly in state and local government jobs (124 felt minutes, against 34.5 for private jobs), but they explain only about 7 of the 42.
+- Driving doesn't close the gap either. With car times in the model, a Hudson crossing still keeps only 24 to 26% of commuters. For drivers, the toll would account for the whole barrier only if they valued their time at $15.05 an hour, below USDOT's standard $21.80.
+- Rent follows actual job access (2.2% higher for every 10% more jobs within reach), but the felt gap has no detectable effect on rent. Hudson County rents sit where its actual access predicts.
+
+<details class="deep-dive" markdown="1">
+<summary>How it's built</summary>
+
+**Sources:** Census LODES 2024 commuting flows between census tracts, 15 published GTFS timetables (MTA, PATH, NJ Transit, LIRR, Metro-North and three ferries), OpenStreetMap (ODbL), Census ACS and Zillow rents, and NYC taxi and Uber/Lyft trip records for October 2024. All of it is public.
+
+**Study area:** the five boroughs of New York City and Hudson County, NJ: 2,510 census tracts and 6.3 million tract pairs.
+
+<figure>
+  <img src="/assets/img/bigger_apple_model_diagram.webp" loading="lazy" alt="Diagram in three columns. Inputs: commuting counts, transit timetables, streets, tracts and barriers, household cars and taxi trip times. Process: 1. plan every trip, 2. count the barriers, 3. fit the gravity model, 4. turn effects into felt minutes. Outputs: felt minutes for each barrier, highlighted, then tests, the interactive map, a rent check and bus scenarios">
+  <figcaption>Inputs, process and outputs. Each test reruns the model with one more factor.</figcaption>
+</figure>
+
+*1. Every trip, every minute*: r5py plans the transit trip between every pair of tracts for each departure minute from 7 to 9 AM, walking to and between stops, and keeps the typical (median) time.
+
+*2. A gravity model with a term for every tract*: the model predicts commuters for each pair from trip time and the barriers crossed. It's a PPML regression (Poisson pseudo-maximum likelihood, which handles the many pairs with no commuters) fit with pyfixest, with a term for every home tract and every job tract, so a tract's size or job count can't pass for a barrier.
+
+*3. Minutes instead of coefficients*: each barrier's effect divided by the effect of one extra minute of travel is its felt minutes. The 95% ranges come from 200 reruns that resample home tracts.
+
+*4. One factor at a time*: each test reruns the model with one more factor: the transfers a trip needs, a second fare between transit systems, job type, and car times with rush-hour slowdowns measured from NYC taxi trips.
+
+*5. What-if timetables*: bus scenarios edit NJ Transit timetables (more frequent buses, a new route) and replan every trip from Hudson County's 183 tracts. A bus every 10 minutes on every route would put 12% more jobs within 30 minutes at the morning peak and 41% more at midday.
+
+**What it can't tell you:** felt minutes measure how much less people commute across a line than its travel time predicts. They don't say why: housing, the kinds of jobs on each side, habit and history all land in the same number. The timetables are schedules, so real delays aren't in the data, and LODES records where people live and work, not how they travel. Every result so far uses census tracts; a test with other zone shapes is planned before I call the numbers final.
+
+</details>
+
+---
+
 ## Land ownership and boundary change detection {#land-ownership}
 
 **County parcel owners are often shell LLCs, so my pipeline resolves them to their parent companies and flags ownership and boundary changes between snapshots.** It covers the Southeast U.S., one state per run.

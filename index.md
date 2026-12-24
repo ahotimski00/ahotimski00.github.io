@@ -161,6 +161,21 @@ Give this Python command-line tool a boundary file and it returns a 1 m canopy h
 ---
 
 <div class="project-row" markdown="1">
+<div class="project-row__thumb" markdown="0"><a href="/projects/#bigger-apple" tabindex="-1" aria-hidden="true"><img src="/assets/img/bigger_apple_thumb.webp" alt="" loading="lazy"></a></div>
+<div class="project-row__body" markdown="1">
+
+### [Bigger Apple](/projects/#bigger-apple)
+
+How much farther does Manhattan feel from New Jersey than the train ride says? I fit a gravity model (PPML) to Census commuting flows between 2,510 tracts in New York City and Hudson County, with r5py transit times for every departure minute of the morning peak. It turns each river, borough line and highway into "felt minutes". An interactive MapLibre map shows jobs within reach by walking, transit, ferry, car or felt minutes, and can stretch the city by travel time.
+**Work in progress. The Hudson adds about 42 felt minutes: a commute across it draws 26% of the commuters of an equally long trip on one side.** {% comment %}TODO(Al): add "Open source (MIT)", the GitHub link and a Live map link once the repo is public and the map is deployed.{% endcomment %}
+`Python` `r5py` `pyfixest` `geopandas` `MapLibre` `Spatial Statistics`
+
+</div>
+</div>
+
+---
+
+<div class="project-row" markdown="1">
 <div class="project-row__thumb project-row__thumb--contain" markdown="0"><a href="/tools/#parcel-lineage" tabindex="-1" aria-hidden="true"><img src="/assets/img/parcel_lineage_hamilton_thumb.webp" alt="" loading="lazy"></a></div>
 <div class="project-row__body" markdown="1">
 
