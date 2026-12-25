@@ -65,6 +65,5 @@
 <text x="110" y="880" font-family="Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="72" font-weight="800" fill="#5f4f9a" text-anchor="start" >108</text>
 <text x="268" y="858" font-family="Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1c1c1c" text-anchor="start" >staff hours saved a year</text>
 <text x="268" y="885" font-family="Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#55515f" text-anchor="start" >(estimate)</text>
-<g filter="url(#soft)"><rect x="860" y="832" width="280" height="58" rx="29" fill="#ffffff"/><circle cx="889" cy="861" r="21" fill="#8e7cc3"/><path d="M877,862 l8,8 l16,-17" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/><text x="920" y="869" font-family="Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1c1c1c" text-anchor="start" >Gap report every run</text></g>
 <rect x="1160" y="832" width="330" height="58" rx="29" fill="#2e8b57"/><text x="1325" y="869" font-family="Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle" >ArcGIS Pro toolbox</text>
 </svg>
