@@ -7,26 +7,29 @@ toc: true
 toc_sticky: true
 toc_label: "Projects"
 toc_icon: "map"
-classes: toc-left
+classes: toc-left projects-page
 ---
 
-## Screening 1.4 million parcels for USDA farmland easements {#farm-parcel}
+## Screening 1.4 million parcels for USDA farmland easements
+{: #farm-parcel data-toc="Farmland screening"}
 
 **Staff no longer run easement suitability analysis themselves: my ArcGIS Pro Python pipeline screens farm parcels across 482 counties in 5 states and publishes the results as a ready-to-use ArcGIS Online layer.** Site selection went from up to 25 hours by hand to about 10 minutes.
 
-**Tools:** Python (ArcPy) · ArcGIS Pro · ArcGIS Online · Arcade · ArcGIS REST services · Regrid · USDA SSURGO · NLCD
+`Python (ArcPy)` `ArcGIS Pro` `ArcGIS Online` `Arcade` `ArcGIS REST services` `Regrid` `USDA SSURGO` `NLCD`
+{: .project-tags}
 
-*Source code is internal to The Conservation Fund. The design is described below, and I can walk through the code on request.*
+Source code is internal to The Conservation Fund. The design is described below, and I can walk through the code on request.
+{: .project-status}
+
+<figure>
+  <img src="/assets/img/thumbs/farm_parcel.svg" alt="Diagram: Regrid parcels, USDA SSURGO soils and NLCD land cover go through a soils screen and a land cover screen. Of 1,462,204 parcels screened, 425,956 are suitable, and they become a ready-to-use layer in ArcGIS Online.">
+  <figcaption>Parcels, soils and land cover go in, and the parcels that pass both screens become an ArcGIS Online layer.</figcaption>
+</figure>
 
 **Outcomes:**
 - **1,462,204 parcels** of 20-300 acres screened across **482 counties in 5 states**, with **425,956** found suitable
 - **Site selection takes about 10 minutes instead of up to 25 hours by hand**, saving an estimated 300 staff hours a year
 - QA caught a land-cover service defaulting to an older NLCD year before release
-
-<figure class="process-diagram">
-{% include diagrams/farmland-screening.svg %}
-<figcaption>Process diagram of the screening pipeline.</figcaption>
-</figure>
 
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
@@ -36,6 +39,11 @@ classes: toc-left
 **What I Built:**
 
 A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-cover services and runs every county unattended.
+
+<figure class="process-diagram">
+{% include diagrams/farmland-screening.svg %}
+<figcaption>Process diagram of the screening pipeline.</figcaption>
+</figure>
 
 *1. Parcels*: Regrid parcels, kept to 20-300 acres.
 
@@ -53,17 +61,17 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 </details>
 
----
 
-## Agentic GIS pipeline {#ai-assisted-gis}
+## Agentic GIS pipeline
+{: #ai-assisted-gis data-toc="Agentic GIS pipeline"}
 
 **The agentic GIS pipeline I built at The Conservation Fund pairs an LLM orchestrator with a deterministic geospatial tool layer, connected to our systems of record.** By my estimates, active time per request dropped from about 60 hours to 10 for large analyses, 10 to 2 for mid-size ones and 1 hour to 5 minutes for quick requests. GIS staff who don't code can use it as well.
 
-**Status:** Rolling out to staff.
+**Status:** Rolling out to staff. **Time saved:** about 20 to 60 hours of my own time a month over the last 3 months (estimated).
+{: .project-status}
 
-**Time saved:** about 20 to 60 hours of my own time a month over the last 3 months (estimated).
-
-**Tools:** Python · ArcPy · ArcGIS Online · Salesforce · Claude Code
+`Python` `ArcPy` `ArcGIS Online` `Salesforce` `Claude Code`
+{: .project-tags}
 
 <figure class="demo-video" markdown="0">
   <video width="1920" height="1080" poster="/assets/video/agentic_gis_yellowstone_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Captioned replay of a Claude Code session, no sound: a staff member asks for the acreage and a map of Yellowstone National Park, Claude asks eight questions with suggested answers, sets up the project, calculates acres by state from NPS and Census boundaries, fixes three map drafts, checks the saved map, and shows the finished map at 2,219,791 acres">
@@ -86,13 +94,17 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 <figcaption>A person makes the request and a person reviews the draft.</figcaption>
 </figure>
 
----
 
-## Restoration Site Explorer {#restoration-sites}
+## Restoration Site Explorer
+{: #restoration-sites data-toc="Restoration Site Explorer"}
 
 **This interactive ArcGIS map scores 7,247 candidate ecological restoration sites in New Jersey from 2024 NLCD land cover and tags each with its PAD-US protection status.** Each site is a hexagon of about 74 ha where converted land sits next to forest or wetland. The filters, map and charts update together, and every site comes with a plain-English summary of why it was flagged.
 
-**Live demo:** [ahotimski00.github.io/restoration-site-explorer](https://ahotimski00.github.io/restoration-site-explorer/) · **Code:** [github.com/ahotimski00/restoration-site-explorer](https://github.com/ahotimski00/restoration-site-explorer) (MIT)
+[Live demo](https://ahotimski00.github.io/restoration-site-explorer/){: .project-btn .project-btn--main} [Code (MIT)](https://github.com/ahotimski00/restoration-site-explorer){: .project-btn}
+{: .project-links}
+
+`React` `TypeScript` `ArcGIS Maps SDK for JavaScript` `Chart.js` `Python` `H3` `cogsieve`
+{: .project-tags}
 
 <figure class="demo-video" markdown="0">
   <video width="1920" height="1080" poster="/assets/video/restoration_site_explorer_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of Restoration Site Explorer, no sound or captions: filtering by land type and protection status, raising the minimum score, the summary charts, picking a top site and reading why it was flagged, and the Ask the assistant panel">
@@ -101,8 +113,6 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
   </video>
   <figcaption>Captioned walkthrough, 61 seconds: the score legend, filters, charts, a top site and why it was flagged, and the assistant panel.</figcaption>
 </figure>
-
-**Stack:** React · TypeScript · ArcGIS Maps SDK for JavaScript · Chart.js · Python · H3 · cogsieve
 
 **What's in it:**
 - **7,247 candidate sites** out of 27,389 H3 hexagons covering the state, each colored by a 0-100 restoration opportunity score
@@ -137,13 +147,17 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 </details>
 
----
 
-## Trail Extractor {#trail-extractor}
+## Trail Extractor
+{: #trail-extractor data-toc="Trail Extractor"}
 
 **This web map finds every OpenStreetMap trail inside an area, clips the trails to the exact boundary and exports them as GeoJSON, a shapefile or KML.** It's for land trust and conservation staff planning trail access and recreation on their properties. Everything runs in the browser with no backend, so an uploaded boundary never leaves the computer.
 
-**Live demo:** [ahotimski00.github.io/trail-extractor](https://ahotimski00.github.io/trail-extractor/) · **Code:** [github.com/ahotimski00/trail-extractor](https://github.com/ahotimski00/trail-extractor) (MIT)
+[Live demo](https://ahotimski00.github.io/trail-extractor/){: .project-btn .project-btn--main} [Code (MIT)](https://github.com/ahotimski00/trail-extractor){: .project-btn}
+{: .project-links}
+
+`React` `TypeScript` `ArcGIS Maps SDK for JavaScript` `Calcite` `Turf` `Chart.js` `shpjs` `proj4` `JSZip` `Vitest`
+{: .project-tags}
 
 <figure class="demo-video" markdown="0">
   <video width="1920" height="1080" poster="/assets/video/trail_extractor_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of Trail Extractor with captions: uploading the Acadia National Park boundary, the trail search sped up, the trail statistics, hiding bridleways with a filter, opening Beehive Trail from the named-trail list, and the download buttons">
@@ -152,8 +166,6 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
   </video>
   <figcaption>Captioned walkthrough, 41 seconds: uploading a boundary, the search, the statistics, a filter, one trail's details and the downloads.</figcaption>
 </figure>
-
-**Stack:** React · TypeScript · ArcGIS Maps SDK for JavaScript · Calcite · Turf · Chart.js · shpjs · proj4 · JSZip · Vitest
 
 **What's in it:**
 - **Three ways to set the area:** draw a polygon or rectangle with a live area readout, upload a zipped shapefile (reprojected in the browser from its .prj), or upload GeoJSON. A file with several polygons can be used merged or one polygon at a time. Searches are capped at 2,500 km² (965 mi²).
@@ -190,13 +202,17 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
 
 </details>
 
----
 
-## Conservation Network Map: Maine {#conservation-network}
+## Conservation Network Map: Maine
+{: #conservation-network data-toc="Conservation Network Map"}
 
 **Where do Maine's conservation organizations hold land, how big are they, and how do they connect to each other, to funders and to federal, state and tribal governments? My interactive map shows all of it.** Every link on the map is a public record, and every record links back to its source. It covers organizations and public bodies only. No person names are collected or shown.
 
-**Live demo:** [ahotimski00.github.io/conservation-network-map](https://ahotimski00.github.io/conservation-network-map/) · **Code:** [github.com/ahotimski00/conservation-network-map](https://github.com/ahotimski00/conservation-network-map) (MIT)
+[Live demo](https://ahotimski00.github.io/conservation-network-map/){: .project-btn .project-btn--main} [Code (MIT)](https://github.com/ahotimski00/conservation-network-map){: .project-btn}
+{: .project-links}
+
+`TypeScript` `Vite` `sigma.js` `graphology` `3d-force-graph (three.js)` `MapLibre GL JS` `d3-sankey` `Python` `httpx` `polars` `geopandas` `rapidfuzz` `networkx` `DuckDB` `BigQuery` `MCP` `pytest`
+{: .project-tags}
 
 <figure class="demo-video" markdown="0">
   <video width="1920" height="1080" poster="/assets/video/conservation_network_demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Screen recording of the Conservation Network Map with captions: selecting Maine Coast Heritage Trust so its partners and land light up, the network turning in 3D with funding moving along its links, the federal money Sankey for that organization, then back to all federal conservation money in Maine">
@@ -205,8 +221,6 @@ A Python pipeline in ArcGIS Pro that reads live USDA SSURGO soils and NLCD land-
   </video>
   <figcaption>Captioned walkthrough, 22 seconds: selecting an organization, its funding links in 3D, and its federal money before returning to all of Maine.</figcaption>
 </figure>
-
-**Stack:** TypeScript · Vite · sigma.js · graphology · 3d-force-graph (three.js) · MapLibre GL JS · d3-sankey · Python · httpx · polars · geopandas · rapidfuzz · networkx · DuckDB · BigQuery · MCP · pytest
 
 **What's in it (December 2026 build):**
 - **473 organizations and public bodies**, with **3,969 evidence records** behind **1,099 collaboration links**
@@ -293,20 +307,22 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
   <button class="carousel-btn right" onclick="scrollCarousel('carousel3', 1)">&#10095;</button>
 </div>
 
----
 
-## chm-3dep: canopy height from USGS 3DEP lidar {#canopy-height}
+## chm-3dep: canopy height from USGS 3DEP lidar
+{: #canopy-height data-toc="chm-3dep canopy height"}
 
 **From a boundary file and free USGS 3DEP lidar, my Python command-line tool chm-3dep makes a 1 m canopy height map and a forest structure summary.** I ran it on the Smithsonian Conservation Biology Institute (SCBI) in Front Royal, Virginia, and compared the result with the global canopy height maps from Meta and WRI and from ETH Zurich. At this site, Meta's newest map reads 9 m short in the tallest forest and ETH's reads 13 to 15 m too tall over fields and young stands.
 
-**Live map:** [ahotimski00.github.io/chm-3dep](https://ahotimski00.github.io/chm-3dep/) · **Code:** [github.com/ahotimski00/chm-3dep](https://github.com/ahotimski00/chm-3dep) (MIT)
+[Live map](https://ahotimski00.github.io/chm-3dep/){: .project-btn .project-btn--main} [Code (MIT)](https://github.com/ahotimski00/chm-3dep){: .project-btn}
+{: .project-links}
+
+`Python` `PDAL` `rasterio` `geopandas` `scikit-image` `pystac` `OpenLayers` `pytest`
+{: .project-tags}
 
 <figure>
   <a class="live-figure" href="https://ahotimski00.github.io/chm-3dep/"><img src="/assets/img/chm_3dep_live_map.jpg" loading="lazy" alt="Open the live chm-3dep map. Screenshot: 1 m canopy heights in shades of green over aerial imagery of the Smithsonian Conservation Biology Institute, with the property outline, a stats panel showing 60% canopy cover and a readout of 36.3 m for the tree under the pointer"><span class="live-badge" aria-hidden="true">Live map ↗</span></a>
   <figcaption>The live map, zoomed in on SCBI's northern forest. Individual crowns show at 1 m, pale areas are fields and pasture, and hovering reads the height of any cell. Click the picture to open the live map.</figcaption>
 </figure>
-
-**Stack:** Python · PDAL · rasterio · geopandas · scikit-image · pystac · OpenLayers · pytest
 
 **Results at SCBI:**
 - **1,239 ha** mapped from 73 million lidar points (5.9 per m²) in about 25 minutes on an 8-core laptop
@@ -339,23 +355,25 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 </details>
 
----
 
-## Bigger Apple: felt minutes across New York's rivers {#bigger-apple}
+## Bigger Apple: felt minutes across New York's rivers
+{: #bigger-apple data-toc="Bigger Apple"}
 
 **I'm building a model that measures how much less people commute across New York's rivers, borough lines and highways than transit time alone predicts, and puts that gap in minutes.** The model compares where people actually commute with how long the trip takes on transit. So far, the gap at the Hudson is worth about 42 "felt minutes" on top of the ride itself. The model measures the gap, not what causes it.
 
 **Status:** work in progress, on public data only. The code (MIT) and the interactive map will be linked here once they're public.
+{: .project-status}
 
 {% comment %}TODO(Al): add the repository link (github.com/ahotimski00/bigger-apple, MIT) once the repo is public.{% endcomment %}
 {% comment %}TODO(Al): add a "Live map" link here and on the home card once the map is deployed.{% endcomment %}
+
+`Python` `r5py` `pyfixest` `geopandas` `pandas` `osmium-tool` `MapLibre GL` `OpenFreeMap` `pytest`
+{: .project-tags}
 
 <figure>
   <img src="/assets/img/bigger_apple_transit_vs_felt.webp" loading="lazy" alt="Two maps of Hudson County, Manhattan and Brooklyn side by side, both from Downtown Jersey City at the 7 to 9 AM peak. Left, transit time: nearly every tract is colored green to orange, within 90 minutes. Right, felt time: Manhattan, Brooklyn and Queens turn gray, and the tracts nearest the Hudson on both sides are purple">
   <figcaption>The interactive map from Downtown Jersey City at the morning peak, in transit time (left) and felt time (right). Green to orange is 0 to 90 minutes. Once the felt minutes of each river, borough line and highway are added, most of New York falls past 90, and the purple tracts are within 30 minutes by transit but past 30 in felt time.</figcaption>
 </figure>
-
-**Stack:** Python · r5py · pyfixest · geopandas · pandas · osmium-tool · MapLibre GL · OpenFreeMap · pytest
 
 **Results so far:**
 - **Hudson: 42 felt minutes** (95% range 38 to 46). A commute across it draws 26% (23 to 29%) of the commuters of an equally long trip that stays on one side.
@@ -392,18 +410,19 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 
 </details>
 
----
 
-## Land ownership and boundary change detection {#land-ownership}
+## Land ownership and boundary change detection
+{: #land-ownership data-toc="Land ownership changes"}
 
 **County parcel owners are often shell LLCs, so my pipeline resolves them to their parent companies and flags ownership and boundary changes between snapshots.** It covers the Southeast U.S., one state per run.
+
+`Python (ArcPy)` `ArcGIS Pro` `Relational Database` `Regrid` `Data Harmonization`
+{: .project-tags}
 
 <figure>
   <img src="/assets/img/thumbs/land_ownership.svg" loading="lazy" alt="Diagram: two parcel snapshots, an earlier and a later date, compared by owner and by boundary. Each parcel falls into one of four groups: owner change, boundary change, owner and boundary change (including partial sell-offs), or no change, which is filtered out.">
   <figcaption>How each parcel is sorted between two snapshots. Parcels with no change are filtered out.</figcaption>
 </figure>
-
-**Tools:** Python (arcpy) · ArcGIS Pro · Relational Database · Regrid · Data Harmonization
 
 **Outcomes:**
 - **93% less QA review effort per state run**, from about 2 analyst-weeks to under a day
@@ -481,35 +500,50 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
   <button class="carousel-btn right" onclick="scrollCarousel('carousel1', 1)">&#10095;</button>
 </div>
 
----
 
-## Salesforce → ArcGIS Online sync {#salesforce-sync}
+## Salesforce → ArcGIS Online sync
+{: #salesforce-sync data-toc="Salesforce sync"}
 
 **Our project layers in ArcGIS Online update from Salesforce project records through a scheduled one-way sync I built in-house.**
 
 **Status:** Moving to production.
+{: .project-status}
 
-**Tools:** Salesforce · ArcGIS Online {% comment %}TODO(Al): add the language and libraries used (Python? ArcGIS API for Python?).{% endcomment %}
+`Salesforce` `ArcGIS Online`
+{: .project-tags}
+
+{% comment %}TODO(Al): add the language and libraries used (Python? ArcGIS API for Python?).{% endcomment %}
+
+<figure>
+  <img src="/assets/img/thumbs/salesforce_sync.svg" loading="lazy" alt="Diagram in three steps: project records are read from Salesforce, a person reviews each proposed match between a record and a map feature, and the approved matches update the map in ArcGIS Online.">
+  <figcaption>Records move one way, from Salesforce to the map, and a person reviews each proposed match.</figcaption>
+</figure>
 
 **How it works:** The sync only reads from Salesforce and can't delete map features. It proposes which map feature each Salesforce record belongs to, and a person reviews those matches. It's tested, it picks up where it left off after a failure, and it logs what it changes.
+
+<details class="deep-dive" markdown="1">
+<summary>Process diagram</summary>
 
 <figure class="process-diagram">
 {% include diagrams/salesforce-sync.svg %}
 <figcaption>Process diagram of the sync.</figcaption>
 </figure>
 
----
+</details>
 
-## Habitat mitigation credit estimator {#habitat-credits}
+
+## Habitat mitigation credit estimator
+{: #habitat-credits data-toc="Habitat credit estimator"}
 
 **Conservation Fund staff use this ArcGIS Pro Python toolbox to estimate the mitigation credits a potential project could generate.** It classifies every acre of the property into a crediting type, and it saves an estimated 108 staff hours a year.
+
+`Python (ArcPy)` `ArcGIS Pro`
+{: .project-tags}
 
 <figure>
   <img src="/assets/img/thumbs/habitat_credits.svg" loading="lazy" alt="Diagram: three input layers (the property, PAD-US protected lands and USFWS high-probability warbler habitat) feed three priority rules (habitat interior, then edge zones, then distance from habitat), and each acre of the property gets one crediting type.">
   <figcaption>Three input layers go in, and each acre of the property gets one crediting type from the first priority rule that fits.</figcaption>
 </figure>
-
-**Tools:** Python (ArcPy) · ArcGIS Pro
 
 **Inputs:** the property boundary, PAD-US protected lands, and a U.S. Fish and Wildlife Service (USFWS) layer of high-probability golden-cheeked warbler habitat.
 
@@ -519,15 +553,17 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 - Every run writes a gap report. {% comment %}TODO(Al): what the gap report checks.{% endcomment %}
 {% comment %}Figure removed for now: _includes/diagrams/habitat-credits.svg. Re-add once the section is expanded.{% endcomment %}
 
----
 
-## Urban growth in LA County's Very High Fire Hazard Severity Zones {#fire-hazard}
+## Urban growth in LA County's Very High Fire Hazard Severity Zones
+{: #fire-hazard data-toc="Fire zone growth in LA"}
 
-**MS Capstone Project · CAS EE 644 · Boston University · Spring 2025**
-
-**Tools:** Google Earth Engine · Landsat 5 / Landsat 8 · Random Forest · CAL FIRE FHSZ · ArcGIS Pro
+MS Capstone Project · CAS EE 644 · Boston University · Spring 2025
+{: .project-status}
 
 **Finding:** New development spread into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised. Much of it came before the hazard designation meant to restrict it. My classification maps about 16,600 ha of new development, and a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction is clear; the size is uncertain.
+
+`Google Earth Engine` `Landsat 5` `Landsat 8` `Random Forest` `CAL FIRE FHSZ` `ArcGIS Pro`
+{: .project-tags}
 
 <figure>
   <img src="/assets/img/fhsz_map_comparison.webp" loading="lazy" alt="2007 vs 2025 FHSZ boundary comparison, LA County">

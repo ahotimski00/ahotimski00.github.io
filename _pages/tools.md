@@ -7,15 +7,22 @@ toc: true
 toc_sticky: true
 toc_label: "Tools"
 toc_icon: "wrench"
-classes: toc-left
+classes: toc-left projects-page
 ---
 Open-source libraries and interactive demos that stand on their own outside the longer case studies on the [Projects](/projects/) page.
-
----
 
 ## cogsieve
 
 **cogsieve is a Python library for screening parcels and other polygons by how much of their area falls in a given raster class.** It reads only the pixels it needs from remote Cloud-Optimized GeoTIFFs, so it never downloads a full scene. I built demos on public data for solar siting, tree equity and wildfire risk.
+
+[Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/){: .project-btn .project-btn--main} [Code (MIT)](https://github.com/ahotimski00/cogsieve){: .project-btn}
+{: .project-links}
+
+`Python` `rasterio` `geopandas` `exactextract` `pystac-client` `Planetary Computer` `Streamlit` `pytest` `GitHub Actions`
+{: .project-tags}
+
+The app has a tab for each demo. The threshold sliders re-filter coverage fractions that are already cached, so results update in milliseconds. The hosted app sleeps when nobody is using it, so it may take a minute to wake up.
+{: .project-status}
 
 <figure class="demo-video" markdown="0">
   <div class="demo-video__frame">
@@ -54,12 +61,6 @@ Open-source libraries and interactive demos that stand on their own outside the 
   <figcaption>Recorded walkthrough, 35 seconds. I zoom into candidate solar parcels near Otay Mesa, then move the land cover and slope thresholds, and the funnel counts and map update with each move. The wildfire and tree equity tabs follow.</figcaption>
 </figure>
 
-**Live demo:** [cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) has a tab for each demo. The threshold sliders re-filter coverage fractions that are already cached, so results update in milliseconds. The hosted app sleeps when nobody is using it, so it may take a minute to wake up.
-
-**Repository:** [github.com/ahotimski00/cogsieve](https://github.com/ahotimski00/cogsieve)
-
-**Stack:** Python · rasterio · geopandas · exactextract · pystac-client · Planetary Computer · Streamlit · pytest · GitHub Actions
-
 **What it does:** You pass in a GeoDataFrame of polygons and a categorical raster, such as land cover, slope class or burn severity. cogsieve computes the exact share of each polygon that falls in each class and keeps the polygons that meet a per-class threshold. Screens chain into a funnel, and each one is set up by a single `CoverageScreen` dataclass.
 
 **Speed:** On a single LCMAP land cover screen, cogsieve finishes in 10.7 seconds and `rasterstats`, the usual pure-Python tool, takes 320 seconds. That makes cogsieve 30x faster, measured back to back on the same machine against the same Planetary Computer COG. A two-screen funnel over 25,000 San Diego County parcels (buildable land cover from USGS LCMAP, then slope from USGS 3DEP elevation) runs end to end in 12 seconds.
@@ -70,7 +71,8 @@ Open-source libraries and interactive demos that stand on their own outside the 
 - Tree equity, Los Angeles County: low canopy in an urban setting marks 6,213 of 6,591 block groups as priority planting areas. The cutoffs are under 5% trees and at least 70% built area in the 10 m IO LULC 2023 land cover map.
 - Wildfire WUI (wildland-urban interface), San Diego County: a screen for any MTBS burn severity finds 45 parcels in the 2007 Witch Fire perimeter.
 
-**Approach:**
+<details class="deep-dive" markdown="1">
+<summary>How it's built</summary>
 
 I used `exactextract` for the coverage math. The textbook zonal statistics workflow vectorizes the raster, intersects it with the polygons and sums the area of each fragment. That miscounts pixels on polygon edges, because a pixel half inside the polygon is either counted whole or dropped, and it builds large intermediate vector tables along the way. `exactextract` computes each pixel's exact fractional overlap in C++, which gives cleaner numbers with less code.
 
@@ -82,15 +84,22 @@ The pipeline caches each screen's per-polygon coverage fractions in a content-ad
 
 The code is typed with mypy and linted with ruff, and CI runs on GitHub Actions for Python 3.11 and 3.12. It's MIT licensed with no proprietary dependencies. The tests run against a synthetic four-quadrant raster and never touch the network, so CI finishes in under a second and a contributor can check a change without network access.
 
----
+</details>
 
 ## parcel-lineage
 
 **A Python library that reconciles messy county parcel owner names into their true holdings and tracks ownership change over time.** County rolls record the same company under many spellings and bury the controlling entity under tiers of shell LLCs; parcel-lineage resolves those to show who owns what.
 
-**Repository:** [github.com/ahotimski00/parcel-lineage](https://github.com/ahotimski00/parcel-lineage)
+[Code (MIT)](https://github.com/ahotimski00/parcel-lineage){: .project-btn}
+{: .project-links}
 
-**Stack:** Python · pandas · rapidfuzz · shapely · requests · pytest · typed (mypy) · ruff-linted · MIT
+`Python` `pandas` `rapidfuzz` `shapely` `requests` `pytest` `mypy` `ruff`
+{: .project-tags}
+
+<figure>
+  <img src="/assets/img/thumbs/parcel_lineage.svg" loading="lazy" alt="Diagram of Hamilton County, NY parcels before and after reconciliation. Before, seven recorded spellings look like seven mid-sized owners. After, they are one owner, Lyme Timber, the largest private holder at 50,970 acres. Overall, 711 raw owner strings become 684 owners.">
+  <figcaption>In Hamilton County, NY, seven recorded names turn out to be one timberland owner.</figcaption>
+</figure>
 
 **What it does:**
 
@@ -98,9 +107,10 @@ The code is typed with mypy and linted with ruff, and CI runs on GitHub Actions 
 - **Entity resolution** against a corporate-family table: roll spelling-clean owners up to their ultimate parent, flagging low-confidence matches for human review.
 - **Change detection** between two time-stamped snapshots: classify each parcel as owner change, boundary change (including partial sell-offs), both, or no change, with an area threshold that filters survey noise.
 
-The ownership pipeline, end to end:
-
-<img src="/assets/img/parcel_lineage_workflow.png" loading="lazy" width="760" alt="parcel-lineage ownership reconciliation workflow: fetch parcels, normalize owner names, reconcile owners, aggregate acreage, rank and map">
+<figure>
+  <img src="/assets/img/parcel_lineage_workflow.png" loading="lazy" alt="parcel-lineage ownership reconciliation workflow: fetch parcels, normalize owner names, reconcile owners, aggregate acreage, rank and map">
+  <figcaption>The ownership pipeline, end to end.</figcaption>
+</figure>
 
 **Live on real data:** `fetch_parcels` pulls any public ArcGIS REST parcel layer via a `ParcelSource` config. Pointed at New York's statewide service for Hamilton County (Adirondack timberland), the reconciliation collapses 711 raw owner strings to 684, and a curated alias rolls a known timberland family together:
 
@@ -113,16 +123,23 @@ The ownership pipeline, end to end:
 
 Lyme Timber is recorded under 7 distinct LLC names ("Lyme Adirondack Timberlands II", "Lyme / LAT I, LLC", "Lyme Adk Timberlands II, LLC", and more), so without reconciliation it looks like several mid-sized owners instead of the single largest private holder in the county.
 
-![Largest private landowners in Hamilton County, NY after owner-name reconciliation; owners whose names were merged are highlighted](/assets/img/parcel_lineage_hamilton.png){: loading="lazy"}
+<figure>
+  <img src="/assets/img/parcel_lineage_hamilton.png" loading="lazy" alt="Largest private landowners in Hamilton County, NY after owner-name reconciliation; owners whose names were merged are highlighted">
+</figure>
 
 Fetching geometry as well maps where those holdings sit: the six largest private owners' parcels across Hamilton County, each named with its acreage, over state land, lakes and rivers.
 
-<img src="/assets/img/parcel_lineage_hamilton_map.webp" loading="lazy" width="480" alt="Map of Hamilton County, NY: the six largest private owners' parcels in plum, rose and lavender, each labeled with its name and acreage, over New York State land, lakes and rivers">
+<figure class="figure--tall">
+  <img src="/assets/img/parcel_lineage_hamilton_map.webp" loading="lazy" alt="Map of Hamilton County, NY: the six largest private owners' parcels in plum, rose and lavender, each labeled with its name and acreage, over New York State land, lakes and rivers">
+</figure>
 
-**Approach:**
+<details class="deep-dive" markdown="1">
+<summary>How it's built</summary>
 
 *Reconciliation has two knobs, and both are honest by design.* Fuzzy clustering (with legal suffixes ignored) collapses spelling variants of one name; a curated keyword alias rolls distinct names of a known corporate family up to one parent. The alias is a hand-supplied input, not inferred, so it groups the seven Lyme Timber names without fabricating relationships that a shared word alone cannot prove. The fully precise path, a corporate-family table from public filings, plugs into `resolve_owners`.
 
 *County-agnostic loader.* `ParcelSource` names the service URL and the owner, id, and acres fields, so pointing it at another county or state only means editing the config.
 
 *Public and verifiable.* Built on public data and public code, so it can be read and run end to end. Typed, ruff-linted, hermetic tests (no network in the suite), MIT-licensed.
+
+</details>
