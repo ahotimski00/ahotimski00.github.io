@@ -1157,9 +1157,16 @@ a.live-badge:focus-visible,
     right: 0.45rem;
     height: 0.6rem;
     margin-top: -0.3rem;
-    border-radius: 999px;
-    background: $purple;
-    transform-origin: left center;
+
+    // Grows by width from a round dot, so the ends stay rounded.
+    > span {
+      display: block;
+      width: 100%;
+      min-width: 0.6rem;
+      height: 100%;
+      border-radius: 999px;
+      background: $purple;
+    }
   }
 
   .hero-deck__dot.is-active .hero-deck__dot-fill { display: block; }
@@ -1257,4 +1264,178 @@ a.live-badge:focus-visible,
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
+}
+
+// ── Projects and Tools page look (body class projects-page)
+.projects-page .page__content {
+  $measure: 35rem;   // just under 80 characters a line
+  $media: 50rem;     // pictures, videos and carousels run wider than the text
+
+  font-weight: 400;
+
+  strong { font-weight: 500; }
+
+  > p,
+  > ul,
+  > ol,
+  > .deep-dive > p,
+  > .deep-dive > ul,
+  > .deep-dive > ol {
+    max-width: $measure;
+  }
+
+  > .deep-dive { max-width: $media; }
+
+  // The space above a title is padding, so a jumped-to title sits within 20px of the window top,
+  // where the theme's contents highlighter looks, while its text stays clear of the menu bar.
+  > h2 {
+    max-width: $media;
+    margin: 0 0 0.9rem;
+    padding: 5.25rem 0 0;
+    border-bottom: 0;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    scroll-margin-top: -4rem;
+
+    // The theme's hover link icon must not push a full-width title onto a second line.
+    .header-link { position: absolute; }
+  }
+
+  // Facts under each title: status, buttons, tags.
+  > .project-status {
+    font-size: 0.9rem;
+    color: rgba(28,28,28,0.75);
+  }
+
+  > .project-status,
+  > .project-links,
+  > .project-tags {
+    margin-bottom: 0.9rem;
+  }
+
+  > .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .project-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border: 1px solid $purple-text;
+    border-radius: 6px;
+    color: $purple-text;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover { background: rgba($purple, 0.14); }
+    &:focus-visible { outline: 2px solid $purple; outline-offset: 2px; }
+  }
+
+  .project-btn--main {
+    background: $purple-text;
+    color: #fff;
+
+    &:hover { background: $purple-text-hover; }
+  }
+
+  > .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+
+    code {
+      padding: 0.15em 0.5em;
+      color: $purple-text-hover;
+      font-size: 0.875rem;
+
+      @media (min-width: 64em) { font-size: 0.78rem; }
+    }
+  }
+
+  // Pictures, videos and carousels: one width, one frame, left edge in line with the text.
+  > figure,
+  > .carousel-wrapper {
+    display: block;
+    max-width: $media;
+    margin: 1.75rem 0 2rem;
+  }
+
+  > .carousel-wrapper { display: flex; }
+
+  > .figure--tall { max-width: 30rem; }   // portrait pictures
+
+  > .highlighter-rouge { max-width: $measure; }
+
+  figure img,
+  figure video {
+    display: block;
+    width: 100%;
+    margin-bottom: 0;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  .live-figure {
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .process-diagram svg,
+  .process-diagram figcaption {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  figure figcaption {
+    max-width: 32rem;
+    margin: 0.7rem 0 0;
+    color: rgba(28,28,28,0.75);
+    font-family: $sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .lightbox-caption { font-style: normal; }
+
+  > h2:first-of-type { margin-top: -2.75rem; }
+
+  @media (min-width: 64em) {
+    > h2:first-of-type { margin-top: -3.75rem; }
+  }
+
+  @media (max-width: 600px) {
+    > h2 { font-size: 1.5rem; }
+  }
+}
+
+// Contents list beside the text: regular weight and tight rows, so every project fits.
+@media (min-width: 64em) {
+  .projects-page .sidebar .toc {
+    .toc__menu a {
+      padding: 0.3rem 0.8rem;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .toc__menu .active a { font-weight: 500; }
+  }
+}
+
+// Laptop-height windows: a smaller photo and tighter rows keep the whole list in view.
+@media (min-width: 64em) and (max-height: 880px) {
+  .projects-page .sidebar {
+    .author__avatar img { max-width: 60px; }
+
+    .sidebar__right { margin-top: 0.6rem; }
+
+    .toc .toc__menu a {
+      padding-top: 0.17rem;
+      padding-bottom: 0.17rem;
+    }
+  }
 }

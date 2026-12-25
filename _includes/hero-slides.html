@@ -19,7 +19,7 @@
     <button type="button" class="hero-deck__pause" aria-label="Pause the slideshow"><span aria-hidden="true" class="hero-deck__pause-icon"></span></button>
     <div class="hero-deck__dots">
       {% for s in slides %}
-      <button type="button" class="hero-deck__dot{% if forloop.first %} is-active{% endif %}" aria-label="Show {{ s.title }}"{% if forloop.first %} aria-current="true"{% endif %}><span class="hero-deck__dot-fill"></span></button>
+      <button type="button" class="hero-deck__dot{% if forloop.first %} is-active{% endif %}" aria-label="Show {{ s.title }}"{% if forloop.first %} aria-current="true"{% endif %}><span class="hero-deck__dot-fill"><span></span></span></button>
       {% endfor %}
     </div>
   </div>
@@ -47,8 +47,8 @@
     });
     // The active dot fills up over DELAY; the slide changes when it is full.
     if (anim) anim.cancel();
-    anim = dots[current].querySelector('.hero-deck__dot-fill')
-      .animate([{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: DELAY, fill: 'forwards'});
+    anim = dots[current].querySelector('.hero-deck__dot-fill > span')
+      .animate([{width: '0%'}, {width: '100%'}], {duration: DELAY, fill: 'forwards'});
     anim.onfinish = function () { show(current + 1); };
     schedule();
   }
