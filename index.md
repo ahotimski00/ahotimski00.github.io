@@ -136,9 +136,9 @@ Land trust and conservation staff planning trail access can use this web map to 
 
 ### [Conservation Network Map: Maine](/projects/#conservation-network)
 
-How do Maine's conservation organizations connect to each other, to funders and to governments? My interactive map answers that using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests. It matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Claude can query it through eight read-only tools on DuckDB or BigQuery. Organizations only, no person names.
+How do Maine's conservation organizations connect to each other, to funders and to governments? My interactive map answers that using only public records. A Python pipeline reads single filings out of multi-gigabyte IRS archives with HTTP range requests. It matches organization names that carry no tax ID against the IRS master file. The TypeScript web app links a sigma.js network to a MapLibre parcel map, with a d3 Sankey of federal money and keyboard-accessible tables. Claude can query it through eight read-only tools on DuckDB or BigQuery. In its first full evaluation, run on DuckDB, it scored 40.5 out of 42. Organizations only, no person names.
 
-**Open source (MIT). 473 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% to 99.0% name-matching precision on held-out and hand-labeled checks.** [Live demo](https://ahotimski00.github.io/conservation-network-map/) · [GitHub](https://github.com/ahotimski00/conservation-network-map)
+**Open source (MIT). 473 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels, with 97.4% name-matching precision, checked against tax IDs that grant filers reported.** [Live demo](https://ahotimski00.github.io/conservation-network-map/) · [GitHub](https://github.com/ahotimski00/conservation-network-map)
 
 `TypeScript` `MapLibre` `sigma.js` `D3` `Python` `Entity Resolution` `DuckDB` `BigQuery` `MCP`
 </div>
