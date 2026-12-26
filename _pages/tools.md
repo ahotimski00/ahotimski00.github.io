@@ -26,7 +26,7 @@ The live demo maps 13,712 San Diego County parcels, with a tab for solar siting 
 
 <figure class="demo-video" markdown="0">
   <div class="demo-video__frame">
-    <video width="1280" height="848" poster="/assets/video/cogsieve_demo_poster.png" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the cogsieve demo: zooming into candidate solar parcels in San Diego County, moving the land cover and slope thresholds, then opening the wildfire and tree equity tabs">
+    <video width="1280" height="848" poster="/assets/video/cogsieve_demo_poster.png" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the cogsieve demo: moving the flat ground and open land cutoffs for San Diego County parcels, switching to the wildfire tab, then opening a parcel that passes and one that fails">
       <source src="/assets/video/cogsieve_demo.mp4" type="video/mp4">
       <a href="https://ahotimski00.github.io/cogsieve/">Open the live demo</a>
     </video>
@@ -58,7 +58,7 @@ The live demo maps 13,712 San Diego County parcels, with a tab for solar siting 
     sync();
   })();
   </script>
-  <figcaption>Recorded walkthrough of an earlier version, 35 seconds. I zoom into candidate solar parcels near Otay Mesa, then move the land cover and slope thresholds, and the funnel counts and map update with each move. The wildfire and tree equity tabs follow.</figcaption>
+  <figcaption>Recorded walkthrough, 28 seconds. I move the flat ground and open land cutoffs, and the counts and map update with each move. The wildfire tab follows, then two parcels near Borrego Springs: one that passes and one that is mostly cropland and drops out.</figcaption>
 </figure>
 
 **What it does:** You pass in a GeoDataFrame of polygons and a categorical raster, such as land cover, slope class or burn severity. cogsieve computes the exact share of each polygon that falls in each class and keeps the polygons that meet a per-class threshold. Screens chain into a funnel, and each one is set up by a single `CoverageScreen` dataclass.
