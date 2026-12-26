@@ -6,7 +6,7 @@ excerpt: "Geospatial Data Scientist"
 redirect_from:
   - /about/
 ---
-Geospatial Data Scientist at The Conservation Fund. I turn parcel records, lidar, satellite imagery and public filings into maps, pipelines and web apps. MS in Remote Sensing and Geospatial Sciences from Boston University.
+Geospatial Data Scientist at The Conservation Fund. I build maps, data pipelines and web apps from parcel records, lidar, satellite imagery and public filings. MS in Remote Sensing and Geospatial Sciences from Boston University.
 
 Outside of work I enjoy painting with watercolors, reading, and teaching friends to play pickleball.
 
@@ -178,7 +178,7 @@ How much farther does Manhattan feel from New Jersey than the train ride says? I
 
 ### [parcel-lineage](/tools/#parcel-lineage)
 
-An open-source library that reconciles messy county parcel owner names into their true holdings and tracks ownership change between snapshots. Runs live against public ArcGIS parcel services.
+This open-source library reconciles messy county parcel owner names into their true holdings and tracks ownership change between snapshots. It runs live against public ArcGIS parcel services.
 
 **Open source (MIT), typed and tested. On real Adirondack data, it collapses 711 raw owner strings to surface the largest true timberland holders.** [GitHub](https://github.com/ahotimski00/parcel-lineage)
 
@@ -192,7 +192,7 @@ An open-source library that reconciles messy county parcel owner names into thei
 
 ### [Land ownership and boundary change detection](/projects/#land-ownership)
 
-An automated pipeline that resolves LLC ownership structures in county parcel records and detects ownership and boundary changes between time-stamped snapshots using spatial overlay analysis and symmetric difference.
+This pipeline resolves LLC ownership structures in county parcel records and detects ownership and boundary changes between time-stamped snapshots using spatial overlay analysis and symmetric difference.
 
 **93% reduction in manual QA review per state run, from about 2 analyst-weeks to under a day. A versioned record of ownership changes across the Southeast U.S.**
 

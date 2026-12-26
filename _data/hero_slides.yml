@@ -28,7 +28,7 @@
   image: /assets/img/conservation_network_overview.webp
   layout: split
   kind: Open source
-  fact: 476 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels.
+  fact: 473 organizations and public bodies, 1,099 sourced links and 12,851 conserved parcels.
 - title: chm-3dep canopy height from lidar
   url: /projects/#canopy-height
   image: /assets/img/thumbs/chm_3dep.jpg

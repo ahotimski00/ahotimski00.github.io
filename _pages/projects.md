@@ -434,7 +434,7 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
 
-**Context:** Timberland companies often hold land through several layers of LLCs, so it's hard to see who controls a large block of forest. I built this system to see through those layers. It tracks the trends that matter most for conservation: who is buying land, who is selling it off in pieces and how fast the landscape is changing. It focuses on the Southeast U.S., where timber harvesting pressure and forest loss are most acute. Each run covers one state by design, and it can run on any area where Regrid has parcel data.
+**Context:** Timberland companies often hold land through several layers of LLCs, so it's hard to see who controls a large block of forest. I built this system to see through those layers. It tracks who is buying land, who is selling it off in pieces and how fast that is happening. It focuses on the Southeast U.S., where timber harvesting pressure and forest loss are most acute. Each run covers one state by design, and it can run on any area where Regrid has parcel data.
 
 **Problem:** Counties record owner names inconsistently. The same company shows up under dozens of spellings, such as "Company IIX" and "Conpany IX", and layered LLCs hide the company in control. Resolving these names and finding real changes between snapshots by hand was slow and error-prone at this scale.
 
@@ -455,12 +455,12 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 **Versioning:** Each state has its own geodatabase, with a date-stamped feature class from every pipeline run. The schema is the same in every run, so runs can be compared in code without manual alignment. The archive can answer "who owned this parcel on this date?" It also supports trend analysis over any span the snapshots cover.
 
 **What the change output is for:**
-- **Habitat fragmentation:** large contiguous blocks being subdivided and sold off in smaller pieces
-- **Parcelization rate:** how fast forest tracts are being split up in a region
-- **Consolidation and divestment:** one owner quietly assembling adjacent parcels, or steadily selling off its holdings
-- **Transfer velocity:** how often parcels in sensitive areas change hands, an early sign of development pressure
-- **Industrial-to-private conversion:** corporate timberland passing to residential developers or extractive operators
-- **Conservation targeting:** parcels next to protected land that are at higher risk, to prioritize easement outreach
+- Habitat fragmentation: large contiguous blocks being subdivided and sold off in smaller pieces
+- Parcelization rate: how fast forest tracts are being split up in a region
+- Consolidation and divestment: one owner assembling adjacent parcels, or steadily selling off its holdings
+- Transfer velocity: how often parcels in sensitive areas change hands, an early sign of development pressure
+- Industrial-to-private conversion: corporate timberland passing to residential developers or extractive operators
+- Conservation targeting: parcels next to protected land that are at higher risk, to prioritize easement outreach
 
 **Limits:** A parent company shows up only where an LLC filing records the link, and fuzzy matches still need a person to verify them. The area threshold that removes survey noise can also hide small real changes. Snapshot dates differ by county, and each run is started by hand, one state at a time.
 
@@ -559,7 +559,7 @@ One command loads the same data into BigQuery and runs 30 checks against DuckDB.
 MS Capstone Project · CAS EE 644 · Boston University · Spring 2025
 {: .project-status}
 
-**Finding:** New development spread into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised. Much of it came before the hazard designation meant to restrict it. My classification maps about 16,600 ha of new development, and a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty. The direction is clear; the size is uncertain.
+**Finding:** New development spread into LA County's Very High Fire Hazard Severity Zones during the 14 years the maps went unrevised. Much of it came before the hazard designation meant to restrict it. My classification maps about 16,600 ha of new development, and a formal accuracy assessment (below) corrects that to about 5,700 ha with wide uncertainty.
 
 `Google Earth Engine` `Landsat 5` `Landsat 8` `Random Forest` `CAL FIRE FHSZ` `ArcGIS Pro`
 {: .project-tags}
@@ -604,9 +604,9 @@ MS Capstone Project · CAS EE 644 · Boston University · Spring 2025
 - **Rolling Hills** in southern LA County showed the largest FHSZ loss between the maps. There the 2025 update moved established developed areas to a lower hazard class.
 - The stable classes classified reliably: Stable Developed, Stable Herbaceous and Stable Tree all have strong accuracy. The weakness is in the rare development-conversion classes.
 
-**Accuracy assessment, reproduced and stress-tested.** I rebuilt the assessment from the 317 map and reference points and applied Olofsson et al. (2014) good-practice estimation. The code and results are in a separate repo: [github.com/ahotimski00/fhsz-accuracy-assessment](https://github.com/ahotimski00/fhsz-accuracy-assessment). Area-adjusted overall accuracy is **67% (± 5%)**. The assessment makes two things explicit:
+**Accuracy assessment, reproduced and stress-tested.** I rebuilt the assessment from the 317 map and reference points and applied Olofsson et al. (2014) good-practice estimation. The code and results are in a separate repo: [github.com/ahotimski00/fhsz-accuracy-assessment](https://github.com/ahotimski00/fhsz-accuracy-assessment). Area-adjusted overall accuracy is **67% (± 5%)**. Two cautions:
 - The three development classes rest on only 3 to 30 reference points each, so their individual accuracies have wide confidence intervals.
-- Bare to Developed has low user's accuracy. That's why the raw mapped area of new development (about 16,600 ha) corrects to a design-based estimate near 5,700 ha.
+- Bare to Developed has low user's accuracy, which is why the raw mapped area of new development shrinks so much in the corrected estimate.
 
 A class-merge sensitivity test shows where most of the remaining error sits. Merging the two spectrally similar stable-vegetation classes raises overall accuracy to 79%. So most of the error is confusion between kinds of green vegetation, not errors in detecting development.
 
@@ -616,7 +616,7 @@ A class-merge sensitivity test shows where most of the remaining error sits. Mer
 
 **Takeaway:** The communities now living in Very High Fire Hazard Severity Zones were mostly built before the hazard designation existed or was enforced. Hazard zoning lagged behind land cover change, and municipal planning and insurance regulation lagged with it.
 
-**The 2025 Palisades fire.** This classification shows where and when development happened, but not whether a building can survive a fire. After the January 2025 Palisades fire, blocks inside the Very High zone burned while individual homes came through intact. In one pair of neighbors, a house built in 1951 survived, and the house next door, built in 2006, burned. The older house had been updated with modern fire-resistant materials. The newer one was built to code but not hardened to the same standard. Owners can retrofit their own homes, but system-wide change usually waits for a top-down fire code, and the FHSZ map defines where that code applies. The missing piece is a parcel-level risk layer, the kind property insurers now build. Hazard layers aren't updated often enough to keep up with a fast-changing environment.
+**The 2025 Palisades fire.** This classification shows where and when development happened, but not whether a building can survive a fire. After the January 2025 Palisades fire, blocks inside the Very High zone burned while individual homes came through intact. In one pair of neighbors, a house built in 1951 survived, and the house next door, built in 2006, burned. The older house had been updated with modern fire-resistant materials. The newer one was built to code but not hardened to the same standard. Owners can retrofit their own homes, but system-wide change usually waits for a top-down fire code, and the FHSZ map defines where that code applies. A parcel-level risk layer, like the ones property insurers now build, would show differences like the one between those two houses. Hazard layers aren't updated often enough to keep up with a fast-changing environment.
 
 ![Post-fire aerial of the Palisades burn zone, with boxes marking homes that survived amid destroyed blocks](/assets/img/fhsz_burn_context.webp){: loading="lazy"}
 

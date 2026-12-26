@@ -136,10 +136,10 @@ Fetching geometry as well maps where those holdings sit: the six largest private
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
 
-*Reconciliation has two knobs, and both are honest by design.* Fuzzy clustering (with legal suffixes ignored) collapses spelling variants of one name; a curated keyword alias rolls distinct names of a known corporate family up to one parent. The alias is a hand-supplied input, not inferred, so it groups the seven Lyme Timber names without fabricating relationships that a shared word alone cannot prove. The fully precise path, a corporate-family table from public filings, plugs into `resolve_owners`.
+*Reconciliation has two settings.* Fuzzy clustering (with legal suffixes ignored) collapses spelling variants of one name; a curated keyword alias rolls distinct names of a known corporate family up to one parent. You supply the alias by hand, because a shared word doesn't prove two companies are related. Here it groups the seven Lyme Timber names. The fully precise path, a corporate-family table from public filings, plugs into `resolve_owners`.
 
 *County-agnostic loader.* `ParcelSource` names the service URL and the owner, id, and acres fields, so pointing it at another county or state only means editing the config.
 
-*Public and verifiable.* Built on public data and public code, so it can be read and run end to end. Typed, ruff-linted, hermetic tests (no network in the suite), MIT-licensed.
+*Code and tests.* The data and code are public, so you can run it end to end. The code is typed, linted with ruff and MIT licensed, and the tests run without network access.
 
 </details>

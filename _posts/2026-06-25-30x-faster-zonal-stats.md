@@ -6,9 +6,7 @@ layout: single
 sitemap: false
 ---
 
-Most working GIS code runs about 30 times slower than it has to.
-
-I know because I measured it on my own workflow last week.
+I timed my parcel screening last week, and the usual tool took 30 times longer than it had to.
 
 I'm building a small open-source library called [cogsieve](https://github.com/ahotimski00/cogsieve) that filters polygons by fractional coverage of categorical rasters. Standard zonal-statistics work: given a set of parcels and a land-cover raster, tell me which parcels are mostly cropland, mostly forest, or mostly developed. The kind of screening land trusts and utilities run constantly.
 
@@ -21,13 +19,13 @@ I wrote a fair benchmark against `rasterstats`, the standard pure-Python alterna
 
 cogsieve is 30 times faster on the same data, against the same remote raster, doing more accurate per-pixel math.
 
-The point of this post is not that cogsieve is clever. It isn't. cogsieve uses the right C++ library (`exactextract`) and the right IO pattern (Cloud-Optimized GeoTIFF range reads). Both have been publicly available and MIT-licensed for years. The 30x gap is what working GIS shops give up when they reach for the familiar tool first.
+cogsieve gets its speed from two existing pieces: a C++ library (`exactextract`) and Cloud-Optimized GeoTIFF range reads. Both have been publicly available and MIT-licensed for years. The 30x gap is what working GIS shops give up when they reach for the familiar tool first.
 
 ## Why the gap is so large
 
 Three factors multiply.
 
-**One: rasterstats answers 25,000 questions; exactextract answers all 25,000 in one sweep.**
+### One pass over the raster
 
 rasterstats iterates per polygon. For each one it builds an in-memory rasterized mask of the polygon's shape, reads the raster window for that polygon's bounding box, applies the mask, and counts pixels. Separate read, separate GDAL `rasterize` call, separate numpy operation for each of the 25,000 polygons.
 
@@ -35,11 +33,11 @@ exactextract iterates per raster tile. For each tile it asks which polygons over
 
 Algorithmically: one pass through the data versus N passes. Worth roughly 3 to 5 times the speed.
 
-**Two: the inner loop runs in C++, not Python.**
+### C++ inner loop
 
 The per-pixel math runs millions of times. In rasterstats that loop is Python orchestrating numpy. Each iteration pays Python interpreter overhead, which adds up over millions of pixels. exactextract is C++ end to end. The same conceptual work runs roughly 50 times faster per inner-loop step. After amortization across the parts of the workflow that aren't inner-loop, you net out at maybe 5 to 10 times the speed.
 
-**Three: COG range reads batch better than per-polygon reads.**
+### Batched reads
 
 A Cloud-Optimized GeoTIFF supports HTTP range requests for sub-file reads. The speed advantage comes from batching: pull several adjacent tiles in one HTTP round trip when you know you'll need them.
 
@@ -49,22 +47,20 @@ Multiplied together: 3-5 × 5-10 × 2-3 ≈ 30.
 
 ## When the gap shrinks
 
-Honest caveats. The 30x is not universal.
+The gap is smaller in some cases:
 
-- **Tiny rasters held in memory.** HTTP overhead disappears, factor three vanishes. The gap drops to roughly 10x.
+- **Tiny rasters held in memory.** HTTP overhead disappears, so batched reads stop helping. The gap drops to roughly 10x.
 - **A handful of huge polygons.** Per-polygon orchestration matters less when there are fewer iterations. The gap drops to 5-10x.
 - **Local rather than remote rasters.** Range-read batching matters less. The gap drops to roughly 15x.
-- **Polygons sparsely scattered across the raster.** Tile sharing doesn't help exactextract as much. Factor one weakens.
+- **Polygons sparsely scattered across the raster.** Tile sharing doesn't help exactextract as much.
 
-For the typical working-GIS shape (thousands of polygons over a remote categorical raster) 20-50x speedups are common in published exactextract benchmarks. The 30x I measured sits in the middle of that range, not at the edge.
+I measured the 30x on one setup: thousands of polygons over a remote categorical raster.
 
 ## Why the gap exists at all
 
-There is a real industry-level explanation, and it is not "GIS people are bad at code."
-
 ArcGIS Pro is the dominant working environment. Most GIS analysts learn ArcPy first, not modern Python. Most enterprise GIS shops carry ArcGIS licenses through their employer. The standard zonal-stats workflow (`RasterToPolygon` then `Intersect` then `Statistics`) is the standard workflow because it is what the documentation shows, the YouTube tutorials demonstrate, and the textbook describes. Matt Forrest writes about this directly in [Stuck in Legacy GIS](https://forrest.nyc/stuck-in-legacy-gis-a-practical-roadmap-to-modern-gis-and-cloud-native-geospatial/): the technology has moved on, but the muscle memory and the training pipeline have not.
 
-The Cloud-Native Geospatial movement is the institutional response. The [Cloud-Native Geospatial Forum](https://cloudnativegeo.org) is tracking the shift toward COG, STAC, GeoParquet, and the modern stack. It is a real movement with a real organization behind it, not one open-source maintainer's opinion.
+The Cloud-Native Geospatial movement is the institutional response. The [Cloud-Native Geospatial Forum](https://cloudnativegeo.org) is tracking the shift toward COG, STAC, GeoParquet, and the modern stack.
 
 But for most working GIS shops, the path of least resistance is still the legacy workflow. The 30x hasn't reached them yet because nothing forces them to measure it.
 
@@ -74,10 +70,8 @@ If you are doing zonal statistics on more than a few thousand polygons, try `exa
 
 Daniel Baston (the author of `exactextract`) gave [the canonical talk at FOSS4G NA 2024](https://talks.osgeo.org/foss4g-na-2024/talk/RLJJN7/). The library has Python bindings (`exactextract` on PyPI) that don't require any C++ tooling on your machine. It is a `pip install` and three lines of code.
 
-If you want to see the whole pattern end to end (cloud-native raster reads, exactextract-based screens, content-addressed caching, and an interactive Streamlit demo) the [cogsieve repo](https://github.com/ahotimski00/cogsieve) is the demonstration. The benchmark script that produced the 30x number is committed and reproducible: `python scripts/bench_rasterstats.py` from a fresh clone, and you get your own measurement on your own hardware.
+If you want to see the whole pattern end to end (cloud-native raster reads, exactextract-based screens, content-addressed caching, and an [interactive map demo](https://ahotimski00.github.io/cogsieve/)) the [cogsieve repo](https://github.com/ahotimski00/cogsieve) is the demonstration. The benchmark script that produced the 30x number is committed and reproducible: `python scripts/bench_rasterstats.py` from a fresh clone, and you get your own measurement on your own hardware.
 
-## What I am not saying
+## Where ArcGIS still fits
 
-I am not saying ArcGIS is bad. I work in it every day. The visualization layer is excellent, the cartographic output is the industry standard, and the ecosystem of analysts who know how to use it is enormous. None of that goes away because exactextract is fast.
-
-I am saying that for the specific workload of summarizing categorical raster coverage over a lot of polygons, the standard tools are leaving an order of magnitude on the table. If that workload is on your critical path (and for parcel-screening work like mine, it is), the fix is one Python package away.
+I work in ArcGIS every day. Its maps are excellent, and a huge number of analysts know how to use it. For summarizing categorical raster coverage over a lot of polygons, which is most of my parcel screening, `exactextract` is much faster.
