@@ -82,9 +82,9 @@ Across 482 counties in 5 states, my ArcGIS Pro Python pipeline screened 1,462,20
 
 This library finds which parcels are mostly forested, buildable or high-risk without downloading whole raster scenes. It reads only the pixels it needs from rasters stored in the cloud and measures each parcel's exact coverage. A county's parcels can go through several screens in seconds. The demos run on public data for solar siting, tree equity and wildfire risk.
 
-**Open source (MIT) and 30x faster than rasterstats, the usual pure-Python tool, in my benchmark.** [Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/) (may take a minute to wake up) · [GitHub](https://github.com/ahotimski00/cogsieve)
+**Open source (MIT) and 30x faster than rasterstats, the usual pure-Python tool, in my benchmark.** [Live demo](https://ahotimski00.github.io/cogsieve/) · [GitHub](https://github.com/ahotimski00/cogsieve)
 
-`Python` `rasterio` `geopandas` `exactextract` `COG` `Streamlit`
+`Python` `rasterio` `geopandas` `exactextract` `COG` `MapLibre GL`
 </div>
 </div>
 

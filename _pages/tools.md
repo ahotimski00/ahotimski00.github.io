@@ -15,20 +15,20 @@ Open-source libraries and interactive demos that stand on their own outside the 
 
 **cogsieve is a Python library for screening parcels and other polygons by how much of their area falls in a given raster class.** It reads only the pixels it needs from remote Cloud-Optimized GeoTIFFs, so it never downloads a full scene. I built demos on public data for solar siting, tree equity and wildfire risk.
 
-[Live demo](https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/){: .project-btn .project-btn--main} [Code (MIT)](https://github.com/ahotimski00/cogsieve){: .project-btn}
+[Live demo](https://ahotimski00.github.io/cogsieve/){: .project-btn .project-btn--main} [Code (MIT)](https://github.com/ahotimski00/cogsieve){: .project-btn}
 {: .project-links}
 
-`Python` `rasterio` `geopandas` `exactextract` `pystac-client` `Planetary Computer` `Streamlit` `pytest` `GitHub Actions`
+`Python` `rasterio` `geopandas` `exactextract` `pystac-client` `Planetary Computer` `MapLibre GL` `TypeScript` `pytest` `GitHub Actions`
 {: .project-tags}
 
-The app has a tab for each demo. The threshold sliders re-filter coverage fractions that are already cached, so results update in milliseconds. The hosted app sleeps when nobody is using it, so it may take a minute to wake up.
+The live demo maps 13,712 San Diego County parcels, with a tab for solar siting and one for wildfire. Move a cutoff and the parcels that fail drop out right away. Click one to see why it passed or failed.
 {: .project-status}
 
 <figure class="demo-video" markdown="0">
   <div class="demo-video__frame">
     <video width="1280" height="848" poster="/assets/video/cogsieve_demo_poster.png" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of the cogsieve demo: zooming into candidate solar parcels in San Diego County, moving the land cover and slope thresholds, then opening the wildfire and tree equity tabs">
       <source src="/assets/video/cogsieve_demo.mp4" type="video/mp4">
-      <a href="https://cogsieve-vir5swvkd2a5fypnpyqlnn.streamlit.app/">Open the live demo</a>
+      <a href="https://ahotimski00.github.io/cogsieve/">Open the live demo</a>
     </video>
     <button type="button" class="demo-video__toggle" aria-label="Pause the demo video" aria-pressed="false">
       <svg class="demo-video__icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
@@ -58,7 +58,7 @@ The app has a tab for each demo. The threshold sliders re-filter coverage fracti
     sync();
   })();
   </script>
-  <figcaption>Recorded walkthrough, 35 seconds. I zoom into candidate solar parcels near Otay Mesa, then move the land cover and slope thresholds, and the funnel counts and map update with each move. The wildfire and tree equity tabs follow.</figcaption>
+  <figcaption>Recorded walkthrough of an earlier version, 35 seconds. I zoom into candidate solar parcels near Otay Mesa, then move the land cover and slope thresholds, and the funnel counts and map update with each move. The wildfire and tree equity tabs follow.</figcaption>
 </figure>
 
 **What it does:** You pass in a GeoDataFrame of polygons and a categorical raster, such as land cover, slope class or burn severity. cogsieve computes the exact share of each polygon that falls in each class and keeps the polygons that meet a per-class threshold. Screens chain into a funnel, and each one is set up by a single `CoverageScreen` dataclass.
@@ -67,9 +67,9 @@ The app has a tab for each demo. The threshold sliders re-filter coverage fracti
 
 **Demo results:**
 
-- Solar siting, San Diego County: buildable land cover and low slope leave 113 utility-scale candidates out of 25,000 parcels.
-- Tree equity, Los Angeles County: low canopy in an urban setting marks 6,213 of 6,591 block groups as priority planting areas. The cutoffs are under 5% trees and at least 70% built area in the 10 m IO LULC 2023 land cover map.
-- Wildfire WUI (wildland-urban interface), San Diego County: a screen for any MTBS burn severity finds 45 parcels in the 2007 Witch Fire perimeter.
+- Solar siting, San Diego County: of 7,400 taxable parcels of 20 acres or more, 420 are at least 60% open land and 80% nearly flat.
+- Tree equity, Los Angeles County (not in the live demo): low canopy in an urban setting marks 6,213 of 6,591 block groups as priority planting areas. The cutoffs are under 5% trees and at least 70% built area in the 10 m IO LULC 2023 land cover map.
+- Wildfire, San Diego County: 1,084 of the same 7,400 parcels burned at moderate or high severity in 2007 across at least 10% of their area.
 
 <details class="deep-dive" markdown="1">
 <summary>How it's built</summary>
@@ -80,7 +80,7 @@ I read rasters remotely as Cloud-Optimized GeoTIFFs. The LCMAP and MTBS rasters 
 
 Each screen is one frozen `CoverageScreen` dataclass that holds the raster URL, pass classes, track classes, threshold and an `invert` flag. Solar siting looks for parcels with high buildable land cover and tree equity looks for block groups with low canopy cover, and the only difference between the two is the class codes and the flag. That kept the wildfire and tree equity demos to a few hundred lines each, with no changes to the engine.
 
-The pipeline caches each screen's per-polygon coverage fractions in a content-addressed GeoParquet file, keyed by polygon hash, screen name, classes and threshold. A re-run with the same inputs replays from the cache, and each screen in a funnel only sees the polygons that passed the one before. In the Streamlit demo, moving a slider reuses the cached fractions and only recomputes a true/false filter, which is why the map responds right away.
+The pipeline caches each screen's per-polygon coverage fractions in a content-addressed GeoParquet file, keyed by polygon hash, screen name, classes and threshold. A re-run with the same inputs replays from the cache, and each screen in a funnel only sees the polygons that passed the one before. The live demo scores every parcel ahead of time, so moving a slider only compares those scores with the new cutoff in the browser. Tests check its counts against the Python results.
 
 The code is typed with mypy and linted with ruff, and CI runs on GitHub Actions for Python 3.11 and 3.12. It's MIT licensed with no proprietary dependencies. The tests run against a synthetic four-quadrant raster and never touch the network, so CI finishes in under a second and a contributor can check a change without network access.
 
